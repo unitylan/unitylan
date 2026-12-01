@@ -12,6 +12,17 @@
 }
 
 @layer base {
+  /* No elastic "rubber-band" gap above the hero when scrolling past the top.
+     The dark html background covers browsers that still bounce (older Safari);
+     body keeps its own background from the layout. */
+  html {
+    overscroll-behavior-y: none;
+    background-color: #030712;
+  }
+  body {
+    overscroll-behavior-y: none;
+  }
+
   h1, h2, h3 {
     @apply font-display tracking-tight;
   }
