@@ -5,29 +5,19 @@ description: "Transform your business with custom web development services. We b
 permalink: /services
 preload_image: /images/chip3.webp
 ---
-<!-- Hero Section -->
-<section class="relative bg-cover bg-center h-[450px] flex items-center justify-center text-center" style="background-image: url('/images/chip3.webp');">
-  <!-- Dark Overlay -->
-  <div class="absolute inset-0 bg-black bg-opacity-40"></div>
-
-  <!-- Content -->
-  <div class="relative z-10 text-white px-4 md:px-12">
-    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
-      Custom Websites.<br class="hidden sm:inline"> Real Results.
-    </h1>
-    <p class="text-sm sm:text-base md:text-lg mt-3 mb-6 max-w-xl mx-auto">
-      From sleek front-ends to powerful back-ends, we build tailored websites that deliver performance, engagement, and business value.    
-    </p>
-  </div>
-</section>  
+{% include page-hero.html
+    image='/images/chip3.webp'
+    title='Custom Websites.<br class="hidden sm:inline"> Real Results.'
+    text='From sleek front-ends to powerful back-ends, we build tailored websites that deliver performance, engagement, and business value.' %}  
 
 <!-- Web Services -->
-<div class="container mx-auto px-6 py-12">
-    <div class="text-center mb-10">
+<section class="section">
+  <div class="container-site">
+    <div class="text-center mb-12">
       <div class="geometric-heading-container">
         <h2 class="geometric-heading">Our Web Development Services</h2>
      </div>
-      <p class="text-gray-600 mt-2">We offer a range of services tailored to your business needs.</p>
+      <p class="lead mt-3">We offer a range of services tailored to your business needs.</p>
     </div>
 
     <!-- Services Section -->
@@ -36,15 +26,15 @@ preload_image: /images/chip3.webp
       <!-- Left Side: Basic & Standard Services -->
       <div class="flex flex-col space-y-6 w-full md:w-1/3">
         <!-- 1 page Service -->
-        <div class="relative bg-cover bg-center h-96 rounded-lg shadow-lg" style="background-image: url('/images/plan5.avif');">
-          <div class="absolute inset-0 bg-black opacity-80 rounded-lg"></div>
+        <div class="relative bg-cover bg-center h-96 rounded-2xl shadow-lg overflow-hidden ring-1 ring-gray-900/5" style="background-image: url('/images/plan5.avif');">
+          <div class="absolute inset-0 bg-gradient-to-b from-gray-950/90 to-gray-950/75"></div>
           <div class="relative p-6">
             <!-- Icon -->
-            <div class="absolute top-4 right-4 text-white bg-black rounded-full p-3 shadow-md transform translate-x-1/2 translate-y-[-50%]">
-              <i class="fas fa-star text-xl"></i>
+            <div class="absolute top-6 right-6 text-white bg-brand-500 rounded-full w-11 h-11 flex items-center justify-center shadow-md shadow-brand-500/30">
+              <i class="fas fa-star text-base"></i>
             </div>
             <h3 class="text-xl font-semibold text-white">1 Page Package</h3>
-            <ul class="list-disc pl-5 mt-4 text-white">
+            <ul class="list-disc marker:text-brand-500 pl-5 mt-5 space-y-1.5 text-white/90">
             <li>Single custom landing page</li>
             <li>Mobile-friendly design</li>
             <li>Contact form or CTA button</li>
@@ -54,15 +44,15 @@ preload_image: /images/chip3.webp
         </div>
 
         <!-- Standard Service -->
-        <div class="relative bg-cover bg-center h-96 rounded-lg shadow-lg" style="background-image: url('/images/plan2.avif');">
-          <div class="absolute inset-0 bg-black opacity-80 rounded-lg"></div>
+        <div class="relative bg-cover bg-center h-96 rounded-2xl shadow-lg overflow-hidden ring-1 ring-gray-900/5" style="background-image: url('/images/plan2.avif');">
+          <div class="absolute inset-0 bg-gradient-to-b from-gray-950/90 to-gray-950/75"></div>
           <div class="relative p-6">
             <!-- Icon -->
-            <div class="absolute top-4 right-4 text-white bg-black rounded-full p-3 shadow-md transform translate-x-1/2 translate-y-[-50%]">
-              <i class="fas fa-cogs text-xl"></i>
+            <div class="absolute top-6 right-6 text-white bg-brand-500 rounded-full w-11 h-11 flex items-center justify-center shadow-md shadow-brand-500/30">
+              <i class="fas fa-cogs text-base"></i>
             </div>
             <h3 class="text-xl font-semibold text-white">Basic Package</h3>
-            <ul class="list-disc pl-5 mt-4 text-white">
+            <ul class="list-disc marker:text-brand-500 pl-5 mt-5 space-y-1.5 text-white/90">
                 <li>Up to 5 custom-designed pages</li>
                 <li>Mobile-responsive design</li>
                 <li>Basic on-page SEO</li>
@@ -77,21 +67,21 @@ preload_image: /images/chip3.webp
 
       <!-- Center Image: Computer -->
       <div class="relative w-full md:w-1/3">
-        <img width="1200" height="1800" src="/images/comp5.webp" alt="Computer Image" class="mx-auto rounded-lg shadow-lg object-cover lg:h-[550px]">
+        <img width="1200" height="1800" src="/images/comp5.webp" alt="Computer Image" class="mx-auto rounded-2xl shadow-lg ring-1 ring-gray-900/5 object-cover lg:h-[550px]">
       </div>
 
       <!-- Right Side: Standard Services -->
       <div class="flex flex-col space-y-6 w-full md:w-1/3">
         <!-- standard Service -->
-        <div class="relative bg-cover bg-center h-96 rounded-lg shadow-lg" style="background-image: url('/images/plan3.avif');">
-          <div class="absolute inset-0 bg-black opacity-80 rounded-lg"></div>
+        <div class="relative bg-cover bg-center h-96 rounded-2xl shadow-lg overflow-hidden ring-1 ring-gray-900/5" style="background-image: url('/images/plan3.avif');">
+          <div class="absolute inset-0 bg-gradient-to-b from-gray-950/90 to-gray-950/75"></div>
           <div class="relative p-6">
             <!-- Icon -->
-            <div class="absolute top-4 right-4 text-white bg-black rounded-full p-3 shadow-md transform translate-x-1/2 translate-y-[-50%]">
-              <i class="fas fa-briefcase text-xl"></i>
+            <div class="absolute top-6 right-6 text-white bg-brand-500 rounded-full w-11 h-11 flex items-center justify-center shadow-md shadow-brand-500/30">
+              <i class="fas fa-briefcase text-base"></i>
             </div>
             <h3 class="text-xl font-semibold text-white">Standard Package</h3>
-            <ul class="list-disc pl-5 mt-4 text-white">
+            <ul class="list-disc marker:text-brand-500 pl-5 mt-5 space-y-1.5 text-white/90">
                 <li>Up to 10 pages</li>
                 <li>Blog or news section</li>
                 <li>Image galleries or portfolio</li>
@@ -104,15 +94,15 @@ preload_image: /images/chip3.webp
         </div>
 
         <!-- Professional Service -->
-        <div class="relative bg-cover bg-center h-96 rounded-lg shadow-lg" style="background-image: url('/images/plan4.avif');">
-          <div class="absolute inset-0 bg-black opacity-80 rounded-lg"></div>
+        <div class="relative bg-cover bg-center h-96 rounded-2xl shadow-lg overflow-hidden ring-1 ring-gray-900/5" style="background-image: url('/images/plan4.avif');">
+          <div class="absolute inset-0 bg-gradient-to-b from-gray-950/90 to-gray-950/75"></div>
           <div class="relative p-6">
             <!-- Icon -->
-            <div class="absolute top-4 right-4 text-white bg-black rounded-full p-3 shadow-md transform translate-x-1/2 translate-y-[-50%]">
-              <i class="fas fa-gem text-xl"></i>
+            <div class="absolute top-6 right-6 text-white bg-brand-500 rounded-full w-11 h-11 flex items-center justify-center shadow-md shadow-brand-500/30">
+              <i class="fas fa-gem text-base"></i>
             </div>
             <h3 class="text-xl font-semibold text-white">Professional Package</h3>
-            <ul class="list-disc pl-5 mt-4 text-white">
+            <ul class="list-disc marker:text-brand-500 pl-5 mt-5 space-y-1.5 text-white/90">
                 <li>Up to 20 fully custom pages</li>
                 <li>Copy refinement & content support</li>
                 <li>Conversion-focused layout design</li>
@@ -126,20 +116,22 @@ preload_image: /images/chip3.webp
       </div>
     </div>
   </div>
+</section>
 
 <!-- Add On Timeline -->
-<div class=" mx-auto px-4 sm:px-6 py-8 sm:py-12 bg-gray-50 ">
-  <div class="text-center mb-6 sm:mb-8" data-aos="fade-up" data-aos-duration="800">
+<section class="section-alt">
+ <div class="container-site">
+  <div class="text-center mb-10 sm:mb-14" data-aos="fade-up" data-aos-duration="800">
     <div class="geometric-heading-container">
       <h2 class="geometric-heading">Add-On Services</h2>
    </div>
-    <p class="text-gray-600 mt-2 px-2">
+    <p class="lead mt-3 px-2 max-w-2xl mx-auto">
       Enhance your website with valuable features designed to boost functionality, performance, and online presence.
     </p>
   </div>
 
   <!-- Timeline Container -->
-  <div class="relative flex flex-col md:flex-row  max-w-7xl mx-auto">
+  <div class="relative flex flex-col md:flex-row">
     <ul class="flex flex-col md:flex-row w-full relative z-10">
       <!-- Service Item -->
       <li class="relative mb-8 sm:mb-12 md:mb-0 w-full md:w-1/6 flex md:flex-col items-start md:items-center group" 
@@ -147,7 +139,7 @@ preload_image: /images/chip3.webp
           data-aos-delay="100"
           data-aos-duration="800">
         <!-- Mobile Dot -->
-        <div class="absolute left-0 top-0 md:static md:mb-4 w-8 h-8 bg-black text-white rounded-full flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
+        <div class="absolute left-0 top-0 md:static md:mb-4 w-8 h-8 bg-brand-500 text-white rounded-full shadow-md shadow-brand-500/30 flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
           <i class="fas fa-check-circle text-xl"></i>
         </div>
         <!-- Content -->
@@ -158,14 +150,14 @@ preload_image: /images/chip3.webp
           </p>
         </div>
         <!-- Divider -->
-        <div class="hidden md:block absolute right-0 top-0 bottom-0 w-px bg-gray-300"></div>
+        <div class="hidden md:block absolute right-0 top-0 bottom-0 w-px bg-gray-200"></div>
       </li>
 
       <li class="relative mb-8 sm:mb-12 md:mb-0 w-full md:w-1/6 flex md:flex-col items-start md:items-center group" 
           data-aos="fade-up" 
           data-aos-delay="200"
           data-aos-duration="800">
-        <div class="absolute left-0 top-0 md:static md:mb-4 w-8 h-8 bg-black text-white rounded-full flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
+        <div class="absolute left-0 top-0 md:static md:mb-4 w-8 h-8 bg-brand-500 text-white rounded-full shadow-md shadow-brand-500/30 flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
           <i class="fas fa-check-circle text-xl"></i>
         </div>
         <div class="ml-12 md:ml-0 mt-2 md:mt-0 text-left md:text-center px-2 sm:px-4 group-hover:translate-y-[-5px] transition-transform duration-300">
@@ -175,14 +167,14 @@ preload_image: /images/chip3.webp
           </p>
         </div>
         <!-- Divider -->
-        <div class="hidden md:block absolute right-0 top-0 bottom-0 w-px bg-gray-300"></div>
+        <div class="hidden md:block absolute right-0 top-0 bottom-0 w-px bg-gray-200"></div>
       </li>
 
       <li class="relative mb-8 sm:mb-12 md:mb-0 w-full md:w-1/6 flex md:flex-col items-start md:items-center group" 
           data-aos="fade-up" 
           data-aos-delay="300"
           data-aos-duration="800">
-        <div class="absolute left-0 top-0 md:static md:mb-4 w-8 h-8 bg-black text-white rounded-full flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
+        <div class="absolute left-0 top-0 md:static md:mb-4 w-8 h-8 bg-brand-500 text-white rounded-full shadow-md shadow-brand-500/30 flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
           <i class="fas fa-check-circle text-xl"></i>
         </div>
         <div class="ml-12 md:ml-0 mt-2 md:mt-0 text-left md:text-center px-2 sm:px-4 group-hover:translate-y-[-5px] transition-transform duration-300">
@@ -192,14 +184,14 @@ preload_image: /images/chip3.webp
           </p>          
         </div>
         <!-- Divider -->
-        <div class="hidden md:block absolute right-0 top-0 bottom-0 w-px bg-gray-300"></div>
+        <div class="hidden md:block absolute right-0 top-0 bottom-0 w-px bg-gray-200"></div>
       </li>
 
       <li class="relative mb-8 sm:mb-12 md:mb-0 w-full md:w-1/6 flex md:flex-col items-start md:items-center group" 
           data-aos="fade-up" 
           data-aos-delay="400"
           data-aos-duration="800">
-        <div class="absolute left-0 top-0 md:static md:mb-4 w-8 h-8 bg-black text-white rounded-full flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
+        <div class="absolute left-0 top-0 md:static md:mb-4 w-8 h-8 bg-brand-500 text-white rounded-full shadow-md shadow-brand-500/30 flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
           <i class="fas fa-check-circle text-xl"></i>
         </div>
         <div class="ml-12 md:ml-0 mt-2 md:mt-0 text-left md:text-center px-2 sm:px-4 group-hover:translate-y-[-5px] transition-transform duration-300">
@@ -209,14 +201,14 @@ preload_image: /images/chip3.webp
           </p>
         </div>
         <!-- Divider -->
-        <div class="hidden md:block absolute right-0 top-0 bottom-0 w-px bg-gray-300"></div>
+        <div class="hidden md:block absolute right-0 top-0 bottom-0 w-px bg-gray-200"></div>
       </li>
 
       <li class="relative mb-8 sm:mb-12 md:mb-0 w-full md:w-1/6 flex md:flex-col items-start md:items-center group" 
           data-aos="fade-up" 
           data-aos-delay="500"
           data-aos-duration="800">
-        <div class="absolute left-0 top-0 md:static md:mb-4 w-8 h-8 bg-black text-white rounded-full flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
+        <div class="absolute left-0 top-0 md:static md:mb-4 w-8 h-8 bg-brand-500 text-white rounded-full shadow-md shadow-brand-500/30 flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
           <i class="fas fa-check-circle text-xl"></i>
         </div>
         <div class="ml-12 md:ml-0 mt-2 md:mt-0 text-left md:text-center px-2 sm:px-4 group-hover:translate-y-[-5px] transition-transform duration-300">
@@ -226,14 +218,14 @@ preload_image: /images/chip3.webp
           </p>
         </div>
         <!-- Divider -->
-        <div class="hidden md:block absolute right-0 top-0 bottom-0 w-px bg-gray-300"></div>
+        <div class="hidden md:block absolute right-0 top-0 bottom-0 w-px bg-gray-200"></div>
       </li>
 
       <li class="relative mb-8 md:mb-0 w-full md:w-1/6 flex md:flex-col items-start md:items-center group" 
           data-aos="fade-up" 
           data-aos-delay="600"
           data-aos-duration="800">
-        <div class="absolute left-0 top-0 md:static md:mb-4 w-8 h-8 bg-black text-white rounded-full flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
+        <div class="absolute left-0 top-0 md:static md:mb-4 w-8 h-8 bg-brand-500 text-white rounded-full shadow-md shadow-brand-500/30 flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
           <i class="fas fa-check-circle text-xl"></i>
         </div>
         <div class="ml-12 md:ml-0 mt-2 md:mt-0 text-left md:text-center px-2 sm:px-4 group-hover:translate-y-[-5px] transition-transform duration-300">
@@ -245,84 +237,86 @@ preload_image: /images/chip3.webp
       </li>
     </ul>
   </div>
-</div>
+ </div>
+</section>
 
 <!-- Maintenance & Support Plans - Web Development -->
-<section class="py-14 ">
+<section class="section">
+ <div class="container-site">
   <div class="text-center mb-3">
     <div class="geometric-heading-container">
       <h2 class="geometric-heading">Maintenance & Support Plans</h2>
    </div>
-    <p class="text-gray-600 mt-2">Keep your website secure, fast and up to date after launch with a monthly or annual plan.</p>
+    <p class="lead mt-3">Keep your website secure, fast and up to date after launch with a monthly or annual plan.</p>
   </div>
 
   <!-- Make this div scrollable on small screens -->
-  <div class="max-w-6xl mx-auto mt-10 overflow-x-auto">
+  <div class="max-w-5xl mx-auto mt-10 card overflow-x-auto">
     <div class="min-w-[600px] sm:min-w-full">
       <table class="w-full text-left border-collapse">
         <thead>
           <tr>
-            <th class="p-4 border-b-2"></th>
-            <th class="p-4 border-b-2 text-center">Basic</th>
-            <th class="p-4 border-b-2 text-center relative">
+            <th class="p-4 border-b border-gray-200"></th>
+            <th class="p-4 border-b border-gray-200 text-center font-display font-semibold text-gray-900">Basic</th>
+            <th class="p-4 border-b border-gray-200 text-center relative bg-brand-50 font-display font-semibold text-gray-900">
               <div class="flex flex-col items-center gap-1 sm:flex-row sm:justify-center sm:gap-2">
                 <span>Standard</span>
-                <span class="bg-blue-500 text-white text-xs sm:text-xs px-2 py-1 rounded-full whitespace-nowrap">Best Value</span>
+                <span class="bg-brand-500 text-white text-xs px-2.5 py-1 rounded-full whitespace-nowrap">Best Value</span>
               </div>
             </th>
-            <th class="p-4 border-b-2 text-center">Premium</th>
+            <th class="p-4 border-b border-gray-200 text-center font-display font-semibold text-gray-900">Premium</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="border-t">
-            <td class="p-4 font-semibold">Performance Optimization</td>
-            <td class="p-4 text-center"><i class="fas fa-check text-gray-700"></i></td>
-            <td class="p-4 text-center bg-blue-100"><i class="fas fa-check text-gray-700"></i></td>
-            <td class="p-4 text-center"><i class="fas fa-check text-gray-700"></i></td>
+          <tr class="border-t border-gray-100">
+            <td class="p-4 font-medium text-gray-800">Performance Optimization</td>
+            <td class="p-4 text-center"><i class="fas fa-check text-brand-500"></i></td>
+            <td class="p-4 text-center bg-brand-50"><i class="fas fa-check text-brand-500"></i></td>
+            <td class="p-4 text-center"><i class="fas fa-check text-brand-500"></i></td>
           </tr>
-          <tr class="border-t">
-            <td class="p-4 font-semibold">Security & Bug Fixes</td>
-            <td class="p-4 text-center"><i class="fas fa-check text-gray-700"></i></td>
-            <td class="p-4 text-center bg-blue-100"><i class="fas fa-check text-gray-700"></i></td>
-            <td class="p-4 text-center"><i class="fas fa-check text-gray-700"></i></td>
+          <tr class="border-t border-gray-100">
+            <td class="p-4 font-medium text-gray-800">Security & Bug Fixes</td>
+            <td class="p-4 text-center"><i class="fas fa-check text-brand-500"></i></td>
+            <td class="p-4 text-center bg-brand-50"><i class="fas fa-check text-brand-500"></i></td>
+            <td class="p-4 text-center"><i class="fas fa-check text-brand-500"></i></td>
           </tr>
-          <tr class="border-t">
-            <td class="p-4 font-semibold">Content Updates</td>
-            <td class="p-4 text-center"><i class="fas fa-check text-gray-700"></i></td>
-            <td class="p-4 text-center bg-blue-100"><i class="fas fa-check text-gray-700"></i></td>
-            <td class="p-4 text-center"><i class="fas fa-check text-gray-700"></i></td>
+          <tr class="border-t border-gray-100">
+            <td class="p-4 font-medium text-gray-800">Content Updates</td>
+            <td class="p-4 text-center"><i class="fas fa-check text-brand-500"></i></td>
+            <td class="p-4 text-center bg-brand-50"><i class="fas fa-check text-brand-500"></i></td>
+            <td class="p-4 text-center"><i class="fas fa-check text-brand-500"></i></td>
           </tr>
-          <tr class="border-t">
-            <td class="p-4 font-semibold">Monthly Backups</td>
-            <td class="p-4 text-center"><i class="fas fa-xmark text-gray-700"></i></td>
-            <td class="p-4 text-center bg-blue-100"><i class="fas fa-check text-gray-700"></i></td>
-            <td class="p-4 text-center"><i class="fas fa-check text-gray-700"></i></td>
+          <tr class="border-t border-gray-100">
+            <td class="p-4 font-medium text-gray-800">Monthly Backups</td>
+            <td class="p-4 text-center"><i class="fas fa-xmark text-gray-300"></i></td>
+            <td class="p-4 text-center bg-brand-50"><i class="fas fa-check text-brand-500"></i></td>
+            <td class="p-4 text-center"><i class="fas fa-check text-brand-500"></i></td>
           </tr>
-          <tr class="border-t">
-            <td class="p-4 font-semibold">24/7 Support</td>
-            <td class="p-4 text-center"><i class="fas fa-xmark text-gray-700"></i></td>
-            <td class="p-4 text-center bg-blue-100"><i class="fas fa-xmark text-gray-700"></i></td>
-            <td class="p-4 text-center"><i class="fas fa-check text-gray-700"></i></td>
+          <tr class="border-t border-gray-100">
+            <td class="p-4 font-medium text-gray-800">24/7 Support</td>
+            <td class="p-4 text-center"><i class="fas fa-xmark text-gray-300"></i></td>
+            <td class="p-4 text-center bg-brand-50"><i class="fas fa-xmark text-gray-300"></i></td>
+            <td class="p-4 text-center"><i class="fas fa-check text-brand-500"></i></td>
           </tr>
-          <tr class="border-t">
-            <td class="p-4 font-semibold">Advanced Reporting & Analytics</td>
-            <td class="p-4 text-center"><i class="fas fa-xmark text-gray-700"></i></td>
-            <td class="p-4 text-center bg-blue-100"><i class="fas fa-xmark text-gray-700"></i></td>
-            <td class="p-4 text-center"><i class="fas fa-check text-gray-700"></i></td>
+          <tr class="border-t border-gray-100">
+            <td class="p-4 font-medium text-gray-800">Advanced Reporting & Analytics</td>
+            <td class="p-4 text-center"><i class="fas fa-xmark text-gray-300"></i></td>
+            <td class="p-4 text-center bg-brand-50"><i class="fas fa-xmark text-gray-300"></i></td>
+            <td class="p-4 text-center"><i class="fas fa-check text-brand-500"></i></td>
           </tr>
-          <tr class="border-t">
-            <td class="p-4 font-semibold">Dedicated Account Manager</td>
-            <td class="p-4 text-center"><i class="fas fa-xmark text-gray-700"></i></td>
-            <td class="p-4 text-center bg-blue-100"><i class="fas fa-xmark text-gray-700"></i></td>
-            <td class="p-4 text-center"><i class="fas fa-check text-gray-700"></i></td>
+          <tr class="border-t border-gray-100">
+            <td class="p-4 font-medium text-gray-800">Dedicated Account Manager</td>
+            <td class="p-4 text-center"><i class="fas fa-xmark text-gray-300"></i></td>
+            <td class="p-4 text-center bg-brand-50"><i class="fas fa-xmark text-gray-300"></i></td>
+            <td class="p-4 text-center"><i class="fas fa-check text-brand-500"></i></td>
           </tr>
           <!-- Uncomment this section if you want to add a Contact Us row at the bottom
-          <tr class="border-t">
-            <td class="p-4 font-semibold"></td>
+          <tr class="border-t border-gray-100">
+            <td class="p-4 font-medium text-gray-800"></td>
             <td class="p-4 text-center">
               <a href="/contact" class="inline-block bg-gray-300 text-sm px-3 py-2 rounded-lg whitespace-nowrap">Contact Us</a>
             </td>
-            <td class="p-4 text-center bg-blue-100">
+            <td class="p-4 text-center bg-brand-50">
               <a href="/contact" class="inline-block bg-blue-500 text-white text-sm px-3 py-2 rounded-lg whitespace-nowrap">Contact Us</a>
             </td>
             <td class="p-4 text-center">
@@ -335,17 +329,18 @@ preload_image: /images/chip3.webp
         </tbody>
       </table>
     </div>
-    <p class="text-gray-800 text-xs mt-2">*Memberships are offered monthly or annually*</p>
   </div>
+  <p class="max-w-5xl mx-auto text-gray-500 text-xs mt-3">*Memberships are offered monthly or annually*</p>
+ </div>
 </section>
 
 <!-- Web Development CTA -->
-<section class="py-12 md:py-24 bg-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class="section bg-white">
+  <div class="container-site">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
       <!-- Left Text -->
       <div class="text-left">
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
           Build Stunning Websites That <span class="relative inline-block">
             Convert
             <svg class="absolute -bottom-1 sm:-bottom-2 left-0 w-full" height="3" viewBox="0 0 200 4" fill="none"
@@ -355,19 +350,19 @@ preload_image: /images/chip3.webp
             </svg>
           </span>
         </h2>
-        <p class="text-base sm:text-lg text-gray-600 mb-6">
+        <p class="lead mb-6">
           From concept to launch, we design and develop websites that drive results.
         </p>
       </div>
       <!-- Right Form -->
-      <div class="bg-blue-50 rounded-2xl p-6 sm:p-8">
-        <h3 class="text-lg sm:text-xl font-semibold text-gray-800 mb-4">Start Your Web Project</h3>
+      <div class="card p-6 sm:p-8 shadow-lg">
+        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-5">Start Your Web Project</h3>
         <form action="https://formspree.io/f/mblknrav" method="POST" class="space-y-4 cta-form" data-fbevent="Lead">
           <input type="hidden" name="subject" value="New Web Development Lead">
-          <input type="text" name="name" placeholder="Your Name"  class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
-          <input type="email" name="email" placeholder="Your Email"  class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
-          <textarea name="message" placeholder="Tell us about your website idea..." rows="3" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
-          <button type="submit" class="w-full bg-blue-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+          <input type="text" name="name" placeholder="Your Name"  class="input" required>
+          <input type="email" name="email" placeholder="Your Email"  class="input" required>
+          <textarea name="message" placeholder="Tell us about your website idea..." rows="3" required class="input"></textarea>
+          <button type="submit" class="btn-primary w-full">
             Get Started
           </button>
         </form>

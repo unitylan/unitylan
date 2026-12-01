@@ -5,42 +5,31 @@ description: "Elevate your business with tailored digital marketing strategies. 
 permalink: /marketing
 preload_image: /images/chip5.webp
 ---
-<!-- Hero Section -->
-<section class="relative bg-cover bg-center h-[450px] flex items-center justify-center text-center" style="background-image: url('/images/chip5.webp');">
-  <!-- Dark Overlay -->
-  <div class="absolute inset-0 bg-black bg-opacity-40"></div>
-
-  <!-- Content -->
-  <div class="relative z-10 text-white px-4 md:px-12">
-    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
-      Limitless Growth.<br class="hidden sm:inline"> Unmatched Impact.
-    </h1>
-    <p class="text-sm sm:text-base md:text-lg mt-3 mb-6 max-w-xl mx-auto">
-      SEO, social media and paid ads that get your business found by the right customers, with clear reporting on what is working.
-    </p>    
-    </p>
-  </div>
-</section>  
+{% include page-hero.html
+    image='/images/chip5.webp'
+    title='Limitless Growth.<br class="hidden sm:inline"> Unmatched Impact.'
+    text='SEO, social media and paid ads that get your business found by the right customers, with clear reporting on what is working.' %}  
 
 <!-- Services Overview Section: Digital Marketing -->
-<div class="container mx-auto px-4 sm:px-6 py-12">
-  <div class="text-center mb-10">
+<section class="section">
+ <div class="container-site">
+  <div class="text-center mb-12">
     <div class="geometric-heading-container">
-      <h2 class="geometric-heading text-2xl sm:text-3xl lg:text-4xl font-bold">Our Digital Marketing Services</h2>
+      <h2 class="geometric-heading">Our Digital Marketing Services</h2>
     </div>
-    <p class="text-gray-600 mt-2 text-base sm:text-lg">Unlock your business potential with our comprehensive digital marketing solutions.</p>
+    <p class="lead mt-3">Unlock your business potential with our comprehensive digital marketing solutions.</p>
   </div>
 
-  <div class="space-y-6">
+  <div class="max-w-5xl mx-auto space-y-6">
     <!-- Service Row -->
-    <div class="bg-white rounded-xl shadow-md p-6 sm:p-8 flex flex-col sm:flex-row items-start text-left">
-      <div class="text-black mb-4 sm:mb-0 sm:mr-6 text-3xl sm:text-4xl">
+    <div class="card card-hover p-6 sm:p-8 flex flex-col sm:flex-row items-start text-left">
+      <div class="shrink-0 w-14 h-14 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center text-2xl mb-4 sm:mb-0 sm:mr-6">
         <i class="fas fa-search"></i>
       </div>
       <div>
-        <h3 class="text-lg sm:text-xl font-semibold mb-2">Search Engine Optimization (SEO)</h3>
+        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2">Search Engine Optimization (SEO)</h3>
         <p class="text-gray-600 mb-4">Boost your website's visibility and ranking on search engines with proven SEO strategies that drive organic traffic and long-term growth.</p>
-        <ul class="list-disc pl-6 space-y-2 text-sm text-gray-600">
+        <ul class="list-disc marker:text-brand-500 pl-6 space-y-2 text-sm text-gray-600">
           <li><strong>Step 1:</strong> Website Audit & Keyword Research</li>
           <li><strong>Step 2:</strong> On-Page Optimization</li>
           <li><strong>Step 3:</strong> Link Building & Authority Growth</li>
@@ -49,14 +38,14 @@ preload_image: /images/chip5.webp
       </div>
     </div>
 
-    <div class="bg-white rounded-xl shadow-md p-6 sm:p-8 flex flex-col sm:flex-row items-start text-left">
-      <div class="text-black mb-4 sm:mb-0 sm:mr-6 text-3xl sm:text-4xl">
+    <div class="card card-hover p-6 sm:p-8 flex flex-col sm:flex-row items-start text-left">
+      <div class="shrink-0 w-14 h-14 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center text-2xl mb-4 sm:mb-0 sm:mr-6">
         <i class="fab fa-instagram"></i>
       </div>
       <div>
-        <h3 class="text-lg sm:text-xl font-semibold mb-2">Social Media Marketing</h3>
+        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2">Social Media Marketing</h3>
         <p class="text-gray-600 mb-4">Engage your audience and build your brand across platforms with creative campaigns and targeted ads.</p>
-        <ul class="list-disc pl-6 space-y-2 text-sm text-gray-600">
+        <ul class="list-disc marker:text-brand-500 pl-6 space-y-2 text-sm text-gray-600">
           <li><strong>Step 1:</strong> Audience & Competitor Research</li>
           <li><strong>Step 2:</strong> Content Calendar & Creative Design</li>
           <li><strong>Step 3:</strong> Ad Campaign Setup & Optimization</li>
@@ -65,14 +54,14 @@ preload_image: /images/chip5.webp
       </div>
     </div>
 
-    <div class="bg-white rounded-xl shadow-md p-6 sm:p-8 flex flex-col sm:flex-row items-start text-left">
-      <div class="text-black mb-4 sm:mb-0 sm:mr-6 text-3xl sm:text-4xl">
+    <div class="card card-hover p-6 sm:p-8 flex flex-col sm:flex-row items-start text-left">
+      <div class="shrink-0 w-14 h-14 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center text-2xl mb-4 sm:mb-0 sm:mr-6">
         <i class="fas fa-pen-nib"></i>
       </div>
       <div>
-        <h3 class="text-lg sm:text-xl font-semibold mb-2">Content Creation</h3>
+        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2">Content Creation</h3>
         <p class="text-gray-600 mb-4">Attract, inform, and convert with high-quality content—blogs, articles, videos, and more—tailored to your audience and business goals.</p>
-        <ul class="list-disc pl-6 space-y-2 text-sm text-gray-600">
+        <ul class="list-disc marker:text-brand-500 pl-6 space-y-2 text-sm text-gray-600">
           <li><strong>Step 1:</strong> Content Strategy & Planning</li>
           <li><strong>Step 2:</strong> Content Production (blogs, videos, etc.)</li>
           <li><strong>Step 3:</strong> SEO & Platform Optimization</li>
@@ -81,14 +70,14 @@ preload_image: /images/chip5.webp
       </div>
     </div>
 
-    <div class="bg-white rounded-xl shadow-md p-6 sm:p-8 flex flex-col sm:flex-row items-start text-left">
-      <div class="text-black mb-4 sm:mb-0 sm:mr-6 text-3xl sm:text-4xl">
+    <div class="card card-hover p-6 sm:p-8 flex flex-col sm:flex-row items-start text-left">
+      <div class="shrink-0 w-14 h-14 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center text-2xl mb-4 sm:mb-0 sm:mr-6">
         <i class="fas fa-bullseye"></i>
       </div>
       <div>
-        <h3 class="text-lg sm:text-xl font-semibold mb-2">Pay-Per-Click (PPC) Advertising</h3>
+        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2">Pay-Per-Click (PPC) Advertising</h3>
         <p class="text-gray-600 mb-4">Drive instant traffic and measurable results with expertly managed PPC campaigns on Facebook Ads, Instagram, and Google Ads.</p>
-        <ul class="list-disc pl-6 space-y-2 text-sm text-gray-600">
+        <ul class="list-disc marker:text-brand-500 pl-6 space-y-2 text-sm text-gray-600">
           <li><strong>Step 1:</strong> Market Research & Campaign Setup</li>
           <li><strong>Step 2:</strong> Keyword & Audience Targeting</li>
           <li><strong>Step 3:</strong> Ad Copy & Creative Optimization</li>
@@ -97,27 +86,29 @@ preload_image: /images/chip5.webp
       </div>
     </div>
   </div>
-</div>
+ </div>
+</section>
 
 <!-- Additional Services Section: Google Setup -->
-<div class="px-4 sm:px-6 py-12 bg-gray-50">
-  <div class="text-center mb-10">
+<section class="section-alt">
+ <div class="container-site">
+  <div class="text-center mb-12">
     <div class="geometric-heading-container">
-      <h2 class="geometric-heading text-2xl sm:text-3xl lg:text-4xl font-bold">Additional Services</h2>
+      <h2 class="geometric-heading">Additional Services</h2>
     </div>
-    <p class="text-gray-600 mt-2 text-base sm:text-lg">Enhance your online presence with essential tools for visibility and analytics.</p>
+    <p class="lead mt-3">Enhance your online presence with essential tools for visibility and analytics.</p>
   </div>
 
-  <div class="max-w-7xl mx-auto space-y-6">
+  <div class="max-w-5xl mx-auto space-y-6">
     <!-- Google Business Account Setup -->
-    <div class="bg-white rounded-xl shadow-md p-6 sm:p-8 flex flex-col sm:flex-row items-start text-left">
-      <div class="text-black mb-4 sm:mb-0 sm:mr-6 text-3xl sm:text-4xl">
+    <div class="card card-hover p-6 sm:p-8 flex flex-col sm:flex-row items-start text-left">
+      <div class="shrink-0 w-14 h-14 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center text-2xl mb-4 sm:mb-0 sm:mr-6">
         <i class="fas fa-business-time"></i>
       </div>
       <div>
-        <h3 class="text-lg sm:text-xl font-semibold mb-2">Google Business Account Setup</h3>
+        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2">Google Business Account Setup</h3>
         <p class="text-gray-600 mb-4">Set up and optimize your Google Business Profile to improve local visibility, attract customers, and manage your online reputation effectively.</p>
-        <ul class="list-disc pl-6 space-y-2 text-sm text-gray-600">
+        <ul class="list-disc marker:text-brand-500 pl-6 space-y-2 text-sm text-gray-600">
           <li><strong>Step 1:</strong> Claim or create your Google Business Account</li>
           <li><strong>Step 2:</strong> Add accurate business information & photos</li>
           <li><strong>Step 3:</strong> Optimize categories, services, and descriptions</li>
@@ -127,14 +118,14 @@ preload_image: /images/chip5.webp
     </div>
 
     <!-- Google Search Console Setup -->
-    <div class="bg-white rounded-xl shadow-md p-6 sm:p-8 flex flex-col sm:flex-row items-start text-left">
-      <div class="text-black mb-4 sm:mb-0 sm:mr-6 text-3xl sm:text-4xl">
+    <div class="card card-hover p-6 sm:p-8 flex flex-col sm:flex-row items-start text-left">
+      <div class="shrink-0 w-14 h-14 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center text-2xl mb-4 sm:mb-0 sm:mr-6">
         <i class="fab fa-google"></i>
       </div>
       <div>
-        <h3 class="text-lg sm:text-xl font-semibold mb-2">Google Search Console Setup</h3>
+        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2">Google Search Console Setup</h3>
         <p class="text-gray-600 mb-4">Connect your website to Google Search Console to track performance, submit sitemaps, monitor indexing, and gain valuable SEO insights.</p>
-        <ul class="list-disc pl-6 space-y-2 text-sm text-gray-600">
+        <ul class="list-disc marker:text-brand-500 pl-6 space-y-2 text-sm text-gray-600">
           <li><strong>Step 1:</strong> Verify website ownership in Search Console</li>
           <li><strong>Step 2:</strong> Submit sitemap & check index coverage</li>
           <li><strong>Step 3:</strong> Monitor search performance & queries</li>
@@ -144,14 +135,14 @@ preload_image: /images/chip5.webp
     </div>
 
     <!-- Social Media Management -->
-    <div class="bg-white rounded-xl shadow-md p-6 sm:p-8 flex flex-col sm:flex-row items-start text-left">
-      <div class="text-black mb-4 sm:mb-0 sm:mr-6 text-3xl sm:text-4xl">
+    <div class="card card-hover p-6 sm:p-8 flex flex-col sm:flex-row items-start text-left">
+      <div class="shrink-0 w-14 h-14 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center text-2xl mb-4 sm:mb-0 sm:mr-6">
         <i class="fas fa-share-alt"></i>
       </div>
       <div>
-        <h3 class="text-lg sm:text-xl font-semibold mb-2">Social Media Management</h3>
+        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2">Social Media Management</h3>
         <p class="text-gray-600 mb-4">Strengthen your brand and connect with your audience through consistent, strategic social media management across key platforms.</p>
-        <ul class="list-disc pl-6 space-y-2 text-sm text-gray-600">
+        <ul class="list-disc marker:text-brand-500 pl-6 space-y-2 text-sm text-gray-600">
           <li><strong>Step 1:</strong> Audit and optimize your social profiles</li>
           <li><strong>Step 2:</strong> Develop a monthly content calendar</li>
           <li><strong>Step 3:</strong> Schedule and publish engaging posts</li>
@@ -160,54 +151,57 @@ preload_image: /images/chip5.webp
       </div>
     </div>
   </div>
-</div>
+ </div>
+</section>
 
     <!-- What to Expect Section -->
-    <section class="max-w-7xl mx-auto px-6 py-16 overflow-x-hidden">
-        <div class="text-center mb-10">
+    <section class="section overflow-x-hidden">
+     <div class="container-site">
+        <div class="text-center mb-12">
             <div class="geometric-heading-container">
               <h2 class="geometric-heading">What to Expect</h2>
             </div>
-            <p class="text-gray-600 mt-2">Partnering with UnityLan means a transparent, results-driven process designed to help your business thrive online.</p>
+            <p class="lead mt-3 max-w-2xl mx-auto">Partnering with UnityLan means a transparent, results-driven process designed to help your business thrive online.</p>
         </div>   
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 overflow-x-hidden">
-          <div class="flex items-start space-x-4" data-aos="fade-right" data-aos-delay="100">
-            <span class="text-blue-500 mt-1"><i class="fas fa-check-circle text-2xl"></i></span>
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 overflow-x-hidden">
+          <div class="card p-6 flex items-start space-x-4" data-aos="fade-right" data-aos-delay="100">
+            <span class="text-brand-500 mt-0.5"><i class="fas fa-check-circle text-2xl" aria-hidden="true"></i></span>
             <div>
-              <h3 class="font-semibold text-lg mb-1">Personalized Strategy</h3>
+              <h3 class="font-semibold text-lg text-gray-900 mb-1">Personalized Strategy</h3>
               <p class="text-gray-600">We tailor every campaign to your unique goals, industry, and audience for maximum impact.</p>
             </div>
           </div>
-          <div class="flex items-start space-x-4" data-aos="fade-left" data-aos-delay="200">
-            <span class="text-blue-500 mt-1"><i class="fas fa-check-circle text-2xl"></i></span>
+          <div class="card p-6 flex items-start space-x-4" data-aos="fade-left" data-aos-delay="200">
+            <span class="text-brand-500 mt-0.5"><i class="fas fa-check-circle text-2xl" aria-hidden="true"></i></span>
             <div>
-              <h3 class="font-semibold text-lg mb-1">Transparent Communication</h3>
+              <h3 class="font-semibold text-lg text-gray-900 mb-1">Transparent Communication</h3>
               <p class="text-gray-600">Stay informed with regular updates, clear reporting, and open lines of communication at every step.</p>
             </div>
           </div>
-          <div class="flex items-start space-x-4" data-aos="fade-right" data-aos-delay="300">
-            <span class="text-blue-500 mt-1"><i class="fas fa-check-circle text-2xl"></i></span>
+          <div class="card p-6 flex items-start space-x-4" data-aos="fade-right" data-aos-delay="300">
+            <span class="text-brand-500 mt-0.5"><i class="fas fa-check-circle text-2xl" aria-hidden="true"></i></span>
             <div>
-              <h3 class="font-semibold text-lg mb-1">Expert Execution</h3>
+              <h3 class="font-semibold text-lg text-gray-900 mb-1">Expert Execution</h3>
               <p class="text-gray-600">Our experienced team implements best practices and the latest techniques to deliver measurable results.</p>
             </div>
           </div>
-          <div class="flex items-start space-x-4" data-aos="fade-left" data-aos-delay="400">
-            <span class="text-blue-500 mt-1"><i class="fas fa-check-circle text-2xl"></i></span>
+          <div class="card p-6 flex items-start space-x-4" data-aos="fade-left" data-aos-delay="400">
+            <span class="text-brand-500 mt-0.5"><i class="fas fa-check-circle text-2xl" aria-hidden="true"></i></span>
             <div>
-              <h3 class="font-semibold text-lg mb-1">Ongoing Optimization</h3>
+              <h3 class="font-semibold text-lg text-gray-900 mb-1">Ongoing Optimization</h3>
               <p class="text-gray-600">We continuously monitor, analyze, and refine your campaigns to ensure ongoing growth and success.</p>
             </div>
           </div>
         </div>
+     </div>
     </section>
 
 <!-- Digital Marketing CTA -->
-<section class="py-12 md:py-24 bg-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class="section bg-white">
+  <div class="container-site">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
       <div class="text-left">
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
           Drive <span class="relative inline-block">
             More Traffic
             <svg class="absolute -bottom-1 sm:-bottom-2 left-0 w-full" height="3" viewBox="0 0 200 4" fill="none"
@@ -217,19 +211,19 @@ preload_image: /images/chip5.webp
             </svg>
           </span> & Conversions
         </h2>
-        <p class="text-base sm:text-lg text-gray-600 mb-6">
+        <p class="lead mb-6">
           Grow your business with tailored digital marketing strategies that work.
         </p>
       </div>
-      <div class="bg-blue-50 rounded-2xl p-6 sm:p-8">
-        <h3 class="text-lg sm:text-xl font-semibold text-gray-800 mb-4">Request a Free Marketing Audit</h3>
+      <div class="card p-6 sm:p-8 shadow-lg">
+        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-5">Request a Free Marketing Audit</h3>
         <form action="https://formspree.io/f/mjkonbab" method="POST" class="space-y-4 cta-form" data-fbevent="Lead">
           <input type="hidden" name="subject" value="New Digital Marketing Lead">
-          <input type="text" name="name" placeholder="Your Name"  class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
-          <input type="email" name="email" placeholder="Your Email"  class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
-          <input type="text" name="website" placeholder="Your Website URL" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none">
-          <input type="text" name="social" placeholder="Your Social Media Name" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none">
-          <button type="submit" class="w-full bg-blue-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+          <input type="text" name="name" placeholder="Your Name"  class="input" required>
+          <input type="email" name="email" placeholder="Your Email"  class="input" required>
+          <input type="text" name="website" placeholder="Your Website URL" class="input">
+          <input type="text" name="social" placeholder="Your Social Media Name" class="input">
+          <button type="submit" class="btn-primary w-full">
             Get My Audit
           </button>
         </form>

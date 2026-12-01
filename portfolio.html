@@ -5,38 +5,28 @@ description: "Browse UnityLan's portfolio of successful web development, ecommer
 permalink: /portfolio
 preload_image: /images/chip.webp
 ---
-<!-- Hero Section -->
-<section class="relative bg-cover bg-center h-[450px] flex items-center justify-center text-center" style="background-image: url('/images/chip.webp');">
-    <!-- Dark Overlay -->
-    <div class="absolute inset-0 bg-black bg-opacity-40"></div>
-  
-    <!-- Content -->
-    <div class="relative z-10 text-white px-4 md:px-12">
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
-        Results You Can See.<br class="hidden sm:inline"> Projects That Perform.
-      </h1>
-      <p class="text-sm sm:text-base md:text-lg mt-3 mb-6 max-w-xl mx-auto">
-        Explore a curated selection of projects where strategy meets execution.       
-      </p>
-    </div>
-</section>  
+{% include page-hero.html
+    image='/images/chip.webp'
+    title='Results You Can See.<br class="hidden sm:inline"> Projects That Perform.'
+    text='Explore a curated selection of projects where strategy meets execution.' %}  
 
 <!-- Portfolio Section -->
-<section id="portfolio" class="p-10 text-center">
+<section id="portfolio" class="section text-center">
+  <div class="container-site">
     <div class="geometric-heading-container">
         <h2 class="geometric-heading">Featured Projects</h2>
     </div>    
 
     <!-- Buttons: Wrapped on mobile, spaced on all devices, original layout on desktop -->
-    <div class="mt-4 flex flex-wrap justify-center gap-2 sm:gap-0 sm:space-x-4">
-        <button id="all-btn" class="filter-btn bg-blue-600 text-white px-5 py-2 rounded-full shadow-lg transform transition hover:scale-110" onclick="filterPortfolio('all')">All</button>
-        <button id="ecommerce-btn" class="filter-btn px-5 py-2 rounded-full shadow-lg bg-blue-300 transform transition hover:scale-110" onclick="filterPortfolio('ecommerce')">E-commerce</button>
-        <button id="digital-marketing-btn" class="filter-btn px-5 py-2 rounded-full shadow-lg bg-blue-300 transform transition hover:scale-110" onclick="filterPortfolio('digital-marketing')">Digital Marketing</button>
-        <button id="websites-btn" class="filter-btn px-5 py-2 rounded-full shadow-lg bg-blue-300 transform transition hover:scale-110" onclick="filterPortfolio('websites')">Websites</button>
-        <button id="consulting-btn" class="filter-btn px-5 py-2 rounded-full shadow-lg bg-blue-300 transform transition hover:scale-110" onclick="filterPortfolio('consulting')">Consulting</button>
+    <div class="mt-8 flex flex-wrap justify-center gap-2 sm:gap-3">
+        <button id="all-btn" class="filter-btn px-5 py-2 rounded-full font-semibold ring-1 ring-brand-500 bg-brand-500 text-white transition-colors" onclick="filterPortfolio('all')">All</button>
+        <button id="ecommerce-btn" class="filter-btn px-5 py-2 rounded-full font-semibold ring-1 ring-gray-200 bg-white text-gray-700 hover:text-brand-600 transition-colors" onclick="filterPortfolio('ecommerce')">E-commerce</button>
+        <button id="digital-marketing-btn" class="filter-btn px-5 py-2 rounded-full font-semibold ring-1 ring-gray-200 bg-white text-gray-700 hover:text-brand-600 transition-colors" onclick="filterPortfolio('digital-marketing')">Digital Marketing</button>
+        <button id="websites-btn" class="filter-btn px-5 py-2 rounded-full font-semibold ring-1 ring-gray-200 bg-white text-gray-700 hover:text-brand-600 transition-colors" onclick="filterPortfolio('websites')">Websites</button>
+        <button id="consulting-btn" class="filter-btn px-5 py-2 rounded-full font-semibold ring-1 ring-gray-200 bg-white text-gray-700 hover:text-brand-600 transition-colors" onclick="filterPortfolio('consulting')">Consulting</button>
     </div>
 
-    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 text-left">
         <!-- Portfolio Items  
         <div class="portfolio-item ecommerce bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:scale-105 cursor-pointer" onclick="togglePopup('project1')">
             <img width="1920" height="1093" src="/images/store.webp" alt="E-commerce Project" class="w-full h-48 object-cover">
@@ -60,80 +50,81 @@ preload_image: /images/chip.webp
             </div>
         </div> -->
 <!-- Portfolio Item -->
-<div class="portfolio-item websites bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:scale-105 cursor-pointer" onclick="openPopup('hrConsulting')">
+<div class="portfolio-item websites card card-hover overflow-hidden cursor-pointer" onclick="openPopup('hrConsulting')">
     <img width="1920" height="1103" loading="lazy" src="/images/hr.webp" alt="Fatsolelo HR Consulting website" class="w-full h-48 object-cover">
     <div class="p-6">
-        <h3 class="text-xl font-semibold">Fatsolelo HR Consulting</h3>
+        <h3 class="text-xl font-semibold text-gray-900">Fatsolelo HR Consulting</h3>
         <p class="text-gray-600 mt-2">A service-focused website to showcase offerings, enable easy appointment bookings and content management system.</p>
     </div>
 </div>
-<div class="portfolio-item websites bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:scale-105 cursor-pointer" onclick="openPopup('lefika')">
+<div class="portfolio-item websites card card-hover overflow-hidden cursor-pointer" onclick="openPopup('lefika')">
             <img width="1920" height="1049" loading="lazy" src="/images/lefika.webp" alt="LefikaHearts NPC website" class="w-full h-48 object-cover">
             <div class="p-6">
-                <h3 class="text-xl font-semibold">LefikaHearts NPC</h3>
+                <h3 class="text-xl font-semibold text-gray-900">LefikaHearts NPC</h3>
                 <p class="text-gray-600 mt-2">A platform designed to raise awareness, showcase initiatives, and provide a seamless way for individuals to get involved, donate, or book appointments.</p>
             </div>
         </div>
 <p id="portfolio-empty" class="hidden col-span-full text-center text-gray-600 py-10">
-    No projects in this category yet. <button type="button" class="text-blue-600 hover:text-blue-800 underline" onclick="filterPortfolio('all')">See all projects</button>
+    No projects in this category yet. <button type="button" class="text-brand-600 hover:text-brand-700 underline" onclick="filterPortfolio('all')">See all projects</button>
 </p>
 
 <!-- Reusable Modal -->
-<div id="projectModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
-    <div class="bg-white rounded-2xl w-11/12 md:w-2/3 lg:w-1/2 p-6 relative overflow-y-auto max-h-[90vh]">
+<div id="projectModal" class="fixed inset-0 bg-gray-950/60 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-3xl shadow-2xl w-11/12 md:w-2/3 lg:w-1/2 p-6 relative overflow-y-auto max-h-[90vh]">
         <!-- Close Button
         <button class="absolute top-4 right-4 text-gray-600 hover:text-gray-900 text-3xl" onclick="closePopup()">&times;</button> -->
         <div id="modalContent"></div>
     </div>
-</div>    
 </div>
+</div>
+  </div>
 </section>
     
 <!-- Why Us Section -->
-<section id="why-us" class="p-6 md:p-12 bg-white overflow-hidden bg-gray-50">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
+<section id="why-us" class="section-alt overflow-hidden">
+    <div class="container-site grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
         <!-- Left Side - Content -->
         <div class="text-left overflow-hidden" data-aos="fade-right" data-aos-duration="1000">
             <div class="geometric-heading-container">
                 <h2 class="geometric-heading">Why Choose Us</h2>
             </div>  
-            <p class="text-gray-600 text-base md:text-lg mb-6 md:mb-8">We combine technical expertise with a deep understanding of business needs to deliver solutions that drive real results.</p>
+            <p class="lead mt-3 mb-8">We combine technical expertise with a deep understanding of business needs to deliver solutions that drive real results.</p>
             
             <!-- Icons with Descriptions -->
-            <div class="space-y-4 md:space-y-6 pl-4 border-l-4 border-blue-500 overflow-hidden">
+            <div class="space-y-5 md:space-y-6 pl-5 border-l-4 border-brand-500 overflow-hidden">
                 <div class="flex items-start space-x-4 overflow-hidden" data-aos="fade-up" data-aos-delay="100">
-                    <div class="text-blue-500 text-xl md:text-2xl">
+                    <div class="shrink-0 w-11 h-11 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center text-lg">
                         <i class="fas fa-rocket"></i>
                     </div>
                     <div>
-                        <h3 class="text-base md:text-lg font-semibold text-gray-800">Fast Delivery</h3>
+                        <h3 class="text-base md:text-lg font-semibold text-gray-900">Fast Delivery</h3>
                         <p class="text-sm md:text-base text-gray-600">Quick turnaround times without compromising on quality</p>
                     </div>
                 </div>
                 <div class="flex items-start space-x-4 overflow-hidden" data-aos="fade-up" data-aos-delay="200">
-                    <div class="text-blue-500 text-xl md:text-2xl">
+                    <div class="shrink-0 w-11 h-11 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center text-lg">
                         <i class="fas fa-users"></i>
                     </div>
                     <div>
-                        <h3 class="text-base md:text-lg font-semibold text-gray-800">Expert Team</h3>
+                        <h3 class="text-base md:text-lg font-semibold text-gray-900">Expert Team</h3>
                         <p class="text-sm md:text-base text-gray-600">Seasoned professionals with years of industry experience</p>
                     </div>
                 </div>
                 <div class="flex items-start space-x-4 overflow-hidden" data-aos="fade-up" data-aos-delay="300">
-                    <div class="text-blue-500 text-xl md:text-2xl">
+                    <div class="shrink-0 w-11 h-11 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center text-lg">
                         <i class="fas fa-handshake"></i>
                     </div>
                     <div>
-                        <h3 class="text-base md:text-lg font-semibold text-gray-800">Customer Centric</h3>
+                        <h3 class="text-base md:text-lg font-semibold text-gray-900">Customer Centric</h3>
                         <p class="text-sm md:text-base text-gray-600">Your success is our priority in every project</p>
                     </div>
                 </div>
                 <div class="flex items-start space-x-4 overflow-hidden" data-aos="fade-up" data-aos-delay="400">
-                    <div class="text-blue-500 text-xl md:text-2xl">
+                    <div class="shrink-0 w-11 h-11 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center text-lg">
                         <i class="fas fa-tags"></i>
                     </div>
                     <div>
-                        <h3 class="text-base md:text-lg font-semibold text-gray-800">Flexible Pricing</h3>
+                        <h3 class="text-base md:text-lg font-semibold text-gray-900">Flexible Pricing</h3>
                         <p class="text-sm md:text-base text-gray-600">Customized solutions to fit your budget</p>
                     </div>
                 </div>
@@ -142,52 +133,52 @@ preload_image: /images/chip.webp
 
         <!-- Right Side - Image -->
         <div class="relative h-[300px] md:h-[500px] w-full overflow-hidden" data-aos="fade-left" data-aos-duration="1000">
-            <img width="1200" height="1800" loading="lazy" src="/images/work6.webp" alt="Our Team" class="w-full h-full object-cover rounded-lg shadow-xl">
+            <img width="1200" height="1800" loading="lazy" src="/images/work6.webp" alt="Our Team" class="w-full h-full object-cover rounded-2xl shadow-xl ring-1 ring-gray-900/5">
         </div>
     </div>
 </section>
 
 <!-- FAQ section -->
-<section class="faq-section p-4 md:p-10">
-    <div class="max-w-6xl mx-auto">
+<section class="faq-section section">
+    <div class="container-site">
         <div class="geometric-heading-container">
             <h2 class="geometric-heading">Frequently Asked Questions</h2>
         </div>    
         
         <!-- Mobile Tabs -->
-        <div class="md:hidden mb-6">
+        <div class="md:hidden mt-8 mb-6">
             <div class="flex items-center space-x-2 overflow-x-auto pb-2">
                 <button 
                     id="mobile-web-dev-btn" 
-                    class="faq-btn whitespace-nowrap px-4 py-2 rounded-lg transition-all duration-300 font-medium text-gray-800 "
+                    class="faq-btn whitespace-nowrap px-4 py-2 rounded-full transition-all duration-300 font-medium text-gray-800 "
                     onclick="showFAQContent('web-dev', this)">
                     Web Development
                 </button>
                 <div class="h-8 w-px bg-gray-300"></div>
                 <button 
                     id="mobile-ecom-btn" 
-                    class="faq-btn whitespace-nowrap px-4 py-2 rounded-lg transition-all duration-300 font-medium text-gray-800"
+                    class="faq-btn whitespace-nowrap px-4 py-2 rounded-full transition-all duration-300 font-medium text-gray-800"
                     onclick="showFAQContent('ecom', this)">
                     E-Commerce
                 </button>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 md:mt-10">
             <!-- FAQ Navigation (Desktop) -->
             <div class="hidden md:block md:col-span-1">
-                <div class="bg-white rounded-xl shadow-lg p-4 sticky top-24">
+                <div class="card p-3 sticky top-28">
                     <div class="flex flex-col space-y-2">
                         <button 
                             id="web-dev-btn" 
-                            class="faq-btn w-full px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-gray-800 hover:bg-blue-200"
+                            class="faq-btn w-full px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-gray-800 hover:bg-brand-50"
                             onclick="showFAQContent('web-dev', this)">
                             Web Development
                         </button>
                         <div class="h-px w-full bg-gray-300"></div>
                         <button 
                             id="ecom-btn" 
-                            class="faq-btn w-full px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-gray-800 hover:bg-blue-200"
+                            class="faq-btn w-full px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-gray-800 hover:bg-brand-50"
                             onclick="showFAQContent('ecom', this)">
                             E-Commerce
                         </button>
@@ -216,11 +207,11 @@ preload_image: /images/chip.webp
 </section>
 
 <!-- Minimalist CTA Section -->
-<section class="py-12 md:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class="section bg-white">
+    <div class="container-site">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div class="text-left">
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
                     Bring <span class="relative inline-block">
                         Your Idea
                         <svg class="absolute -bottom-1 sm:-bottom-2 left-0 w-full" height="3" viewBox="0 0 200 4" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -228,23 +219,23 @@ preload_image: /images/chip.webp
                         </svg>
                     </span> to Life—Let's Talk
                 </h2>
-                <p class="text-base sm:text-lg text-gray-600 mb-6">
+                <p class="lead mb-6">
                     Your vision, our expertise. Together we create digital excellence.
                 </p>
-                <a href="/contact" class="inline-flex items-center text-blue-600 font-semibold text-base sm:text-lg hover:text-blue-800 transition-colors">
+                <a href="/contact" class="btn-ghost text-brand-600 text-base sm:text-lg hover:text-brand-700">
                     Get Started
                     <svg class="w-4 h-4 sm:w-5 sm:h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                     </svg>
                 </a>
             </div>
-            <div class="bg-blue-50 rounded-2xl p-6 sm:p-8 text-center">
+            <div class="card p-6 sm:p-8 shadow-lg text-center">
                 <div class="flex justify-center mb-4">
                     <img width="612" height="407" loading="lazy" src="/images/vision.webp" alt="Team Collaboration" class="w-24 h-24 sm:w-32 sm:h-32 object-cover">
                 </div>
-                <h3 class="text-lg sm:text-xl font-semibold text-gray-800 mb-2">Unleash Your Vision</h3>
+                <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2">Unleash Your Vision</h3>
                 <p class="text-sm sm:text-base text-gray-600 mb-4">Schedule a free consultation today</p>
-                <a href="/contact" class="inline-block bg-blue-600 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors text-sm sm:text-base">
+                <a href="/contact" class="btn-primary text-sm sm:text-base">
                     Schedule a Meeting
                 </a>
             </div>
