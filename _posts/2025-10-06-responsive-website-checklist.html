@@ -1,61 +1,177 @@
 ---
 layout: post
-title: "Building Responsive Websites: A Developer's Checklist"
-description: "Essential steps and tools every developer should know when creating mobile-first, responsive websites that work perfectly across all devices."
+title: "Responsive Website Checklist: Mobile-First Design That Works"
+description: "A responsive website checklist for business owners and developers: mobile-first layouts, breakpoints, images, touch targets, testing and Core Web Vitals."
 category: "Web Development"
 topic: web-development
 badge_class: "bg-blue-100 text-blue-600"
 image: /images/post2.webp
 author: "UNITYLAN"
-read_time: 6
-tags: ["Responsive", "CSS", "Performance"]
+tags: ["Responsive", "Mobile-First", "CSS", "Performance", "Core Web Vitals"]
 last_modified_at: 2026-12-01
 legacy_id: 2
 ---
 <div class="prose max-w-none mx-auto">
-      <p>Responsive design ensures that your website provides an optimal viewing experience across all devices, from smartphones to desktops. Today, a mobile-first approach is crucial for usability, SEO, and user retention. This checklist guides developers through the essential steps to build responsive, high-performing websites.</p>
+  <p>A responsive website is one that rearranges itself to fit whatever screen it is viewed on, from a small Android phone to a wide office monitor. If you run a business, most of the people who find you on Google will probably see your site on a phone first. If you are the developer building it, you are the one who has to make that phone experience fast, readable and easy to tap.</p>
 
-      <h2>1. Start with Mobile-First Design</h2>
-      <p>Designing for mobile first forces you to prioritize essential content and functionality. Use flexible layouts, concise navigation, and clear calls to action. Then progressively enhance for larger screens with additional features, animations, or content blocks.</p>
+  <p>This responsive website checklist is written for both of you. Business owners can use it to ask the right questions and judge a quote or a finished site. Developers can use it as a practical build-and-review list. We cover mobile-first thinking, breakpoints, fluid layouts, images, typography, touch targets, navigation, real-device testing and Google's Core Web Vitals, explained in plain language.</p>
 
-      <h2>2. Use Flexible Grids and Layouts</h2>
-      <p>CSS Grid and Flexbox allow layouts to adjust seamlessly to different screen sizes. Avoid fixed-width containers; instead, use relative units like percentages or <code>rem</code> to ensure scalability. Example:</p>
-      <pre><code>.container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }</code></pre>
+  <h2>Why responsive design matters</h2>
+  <p>Google uses mobile-first indexing, which means it primarily looks at the mobile version of your site when deciding how to rank it. A site that only works properly on a desktop is effectively being judged on its weakest version.</p>
 
-      <h2>3. Implement Media Queries Strategically</h2>
-      <p>Media queries allow you to adjust design elements like font size, spacing, or column layout at different breakpoints. Common breakpoints include:</p>
-      <ul class="list-disc list-inside text-gray-700">
-        <li>Small devices: < 640px</li>
-        <li>Medium devices: 641–1024px</li>
-        <li>Large devices: 1025–1440px</li>
-        <li>Extra-large devices: > 1440px</li>
-          </ul>
-      <p>Test breakpoints on real devices for accuracy; emulators can miss subtle issues.</p>
+  <p>There is also a simple human reason. When someone in Pretoria searches for a plumber, a bakery or an accountant, they usually want an answer quickly: a phone number, opening hours, a price or a way to book. If they have to pinch, zoom and scroll sideways to find it, many will tap the back button and choose the next result. In South Africa, where many people browse on prepaid mobile data, a heavy page also costs your visitor real money, which makes speed part of good manners as well as good design.</p>
 
-      <h2>4. Optimize Images and Media</h2>
-      <p>Use responsive images with <code>srcset</code> and <code>sizes</code> attributes to serve different resolutions based on device size. Compress images to improve load time and use modern formats like WebP. Videos should be optimized and lazy-loaded to prevent slowing down the page.</p>
+  <h2>1. Start mobile-first</h2>
+  <p><strong>What it means:</strong> mobile-first means you design and code the small-screen version first, then add layout and extras as the screen gets bigger. In CSS, your base styles target phones, and media queries using <code>min-width</code> add enhancements for tablets and desktops.</p>
 
-      <h2>5. Typography and Readability</h2>
-      <p>Use scalable fonts and proper line height ratios. Ensure headings, paragraphs, and buttons are legible on small screens. Avoid tiny fonts and cramped spacing, which can hurt user experience and SEO metrics like dwell time.</p>
+  <h3>What to do</h3>
+  <ul>
+    <li>List the three or four things a mobile visitor most needs (for example: call, WhatsApp, get directions, see prices) and make them visible without hunting.</li>
+    <li>Write base CSS for the smallest screen, then layer on wider layouts with <code>@media (min-width: …)</code>.</li>
+  </ul>
 
-      <h2>6. Navigation and Touch-Friendly Elements</h2>
-      <p>Menus, buttons, and interactive elements should be touch-friendly on mobile devices. Ensure adequate spacing and consider using collapsible menus or sticky navigation bars to maintain usability on smaller screens.</p>
+  <p><strong>Local example:</strong> a hair salon in Montana Park gets most of its bookings from people scrolling Instagram and tapping through to the website. A mobile-first homepage puts the "Book now" button and the price list near the top, rather than a large slideshow that pushes them below the fold.</p>
 
-      <h2>7. Accessibility Considerations</h2>
-      <p>Accessibility improves usability and SEO. Use semantic HTML, ARIA labels, alt tags for images, proper contrast ratios, and keyboard navigation support. Screen reader testing ensures that your site is inclusive for all users.</p>
+  <p><strong>Common mistake:</strong> designing a beautiful desktop mock-up and then "squashing" it onto mobile at the end. The result is usually a long, cluttered page with the important actions buried.</p>
 
-      <h2>8. Performance Optimization</h2>
-      <p>Responsive design is not just visual; it impacts performance. Minify CSS/JS, leverage browser caching, and reduce HTTP requests. Lazy-load offscreen images and prioritize above-the-fold content to improve Core Web Vitals.</p>
+  <h2>2. Choose breakpoints based on your content</h2>
+  <p><strong>What it means:</strong> a breakpoint is the screen width at which the layout changes, such as going from one column to two. Framework defaults, such as Tailwind CSS's 640px, 768px, 1024px and 1280px, are a good starting point.</p>
 
-      <h2>9. SEO Best Practices</h2>
-      <p>Responsive design is favored by search engines. Use mobile-friendly testing tools to check usability and indexability. Ensure that URLs, meta tags, and structured data work seamlessly across devices.</p>
+  <h3>What to check</h3>
+  <ul>
+    <li>Slowly drag your browser window from narrow to wide. Wherever the layout starts to look awkward, that is where a breakpoint belongs.</li>
+    <li>Keep the number of breakpoints small. Fewer breakpoints means less code and fewer things to test.</li>
+  </ul>
 
-      <h2>10. Testing Across Devices and Browsers</h2>
-      <p>Continuously test your site on multiple devices, orientations, and browsers. Use tools like BrowserStack, real devices, and emulators. Check for visual consistency, functionality, and performance issues.</p>
+  <p><strong>Common mistake:</strong> designing for specific device models. New screen sizes arrive every year; a layout that responds to its content keeps working.</p>
 
-      <h2>11. Continuous Monitoring and Updates</h2>
-      <p>Web technologies evolve rapidly. Monitor your site for responsiveness issues after updates, new features, or plugin installations. Regularly audit your CSS, JS, and layout to ensure everything adapts perfectly across devices.</p>
+  <h2>3. Build fluid layouts</h2>
+  <p><strong>What it means:</strong> a fluid layout stretches and shrinks smoothly instead of jumping between fixed widths. Modern CSS tools such as Flexbox and Grid make this straightforward.</p>
 
-      <h2>Conclusion</h2>
-      <p>Responsive design is essential for user satisfaction, SEO, and conversion optimization. <strong>UnityLan</strong> builds websites that adapt seamlessly across devices, combining aesthetics, performance, and accessibility. <a href="/contact" class="text-blue-600 hover:text-blue-800 font-semibold">Contact us</a> to create a website that looks perfect everywhere.</p>
-    </div>
+  <h3>What to do</h3>
+  <ul>
+    <li>Avoid fixed pixel widths on containers. Use percentages, <code>max-width</code> and relative units such as <code>rem</code>.</li>
+    <li>Let grids decide how many columns fit, for example <code>grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))</code>.</li>
+    <li>Make sure nothing causes sideways scrolling on a phone. Wide tables, long URLs and embedded maps are the usual culprits.</li>
+    <li>Use the viewport meta tag: <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>. Without it, phones render the page as a shrunken desktop site.</li>
+  </ul>
+
+  <p><strong>Common mistake:</strong> fixing the overall layout but forgetting the content inside it, such as a pricing table or a third-party booking widget that is wider than the screen.</p>
+
+  <h2>4. Serve responsive, optimised images</h2>
+  <p><strong>What it means:</strong> images are usually the heaviest part of a page. Responsive images let the browser download a smaller file on a small screen and a larger one only where it is needed.</p>
+
+  <h3>What to do</h3>
+  <ul>
+    <li>Use <code>srcset</code> and <code>sizes</code> on <code>&lt;img&gt;</code> so the browser can pick an appropriately sized file.</li>
+    <li>Use modern formats such as WebP or AVIF, and compress images before uploading.</li>
+    <li>Always set <code>width</code> and <code>height</code> attributes (or a CSS <code>aspect-ratio</code>) so the browser reserves space and the page does not jump as images load.</li>
+    <li>Add <code>loading="lazy"</code> to images further down the page, but not to the main image at the top, which should load as early as possible.</li>
+  </ul>
+
+  <p><strong>Local example:</strong> a furniture shop in Centurion uploads product photos straight from a camera, each several megabytes. On a prepaid data bundle, a visitor browsing ten products could burn through a noticeable chunk of data. Resizing and converting those photos to WebP keeps the catalogue sharp while making it far lighter.</p>
+
+  <p><strong>Common mistake:</strong> lazy-loading the hero image. It is the first thing visitors see, so delaying it makes the page feel slower and hurts your Largest Contentful Paint score.</p>
+
+  <h2>5. Make typography readable on every screen</h2>
+  <p><strong>What it means:</strong> text should be comfortable to read without zooming, on any device, in any light.</p>
+
+  <h3>What to check</h3>
+  <ul>
+    <li>Body text of around 16px is a sensible minimum on mobile.</li>
+    <li>Line height of roughly 1.5 for body text, and line lengths that do not stretch across a whole desktop screen.</li>
+    <li>Headings that scale down on phones so a single word does not wrap awkwardly. CSS <code>clamp()</code> is useful for fluid font sizes.</li>
+    <li>Enough colour contrast between text and background. The W3C's <a href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" rel="noopener" target="_blank">WCAG contrast guidance</a> explains the minimum ratios.</li>
+  </ul>
+
+  <p><strong>Common mistake:</strong> light grey text on a white background. It may look elegant on a bright studio monitor but becomes hard to read on a phone outdoors in the Highveld sun.</p>
+
+  <h2>6. Design touch-friendly targets</h2>
+  <p><strong>What it means:</strong> a touch target is anything a visitor taps: buttons, links, menu items, form fields. Fingers are far less precise than a mouse pointer.</p>
+
+  <h3>What to do</h3>
+  <ul>
+    <li>Make key buttons at least around 44 by 44 CSS pixels, with space between neighbouring links.</li>
+    <li>Use proper link types: <code>tel:</code> for phone numbers and <code>mailto:</code> for email, so a tap starts a call or a message.</li>
+    <li>Use the right input types (<code>type="tel"</code>, <code>type="email"</code>) so phones show the correct keyboard.</li>
+  </ul>
+
+  <p><strong>Local example:</strong> a tow-truck or emergency electrician service in Pretoria North should have a large, tappable "Call now" button. Someone standing next to a broken-down car will not copy a number from a block of text.</p>
+
+  <h2>7. Keep navigation simple</h2>
+  <p><strong>What it means:</strong> navigation is how people move around your site. On a phone, there is room for only a few items before things become cramped.</p>
+
+  <h3>What to check</h3>
+  <ul>
+    <li>Keep the main menu short and use clear labels ("Services", "Prices", "Contact"), not clever ones.</li>
+    <li>If you use a collapsible "hamburger" menu, make sure it can be opened and closed with a keyboard and that it is announced properly to screen readers.</li>
+  </ul>
+
+  <p><strong>Common mistake:</strong> deep, multi-level drop-down menus copied from the desktop design, which are fiddly to use with a thumb.</p>
+
+  <h2>8. Test on real devices</h2>
+  <p><strong>What it means:</strong> browser developer tools can simulate phone screens, but they cannot fully reproduce a real device's processor, network, touch behaviour or browser quirks.</p>
+
+  <h3>What to do</h3>
+  <ul>
+    <li>Test on at least one budget Android phone, one iPhone, a tablet and a desktop browser.</li>
+    <li>Test on a slower mobile connection, not just office fibre. Developer tools can throttle the network to simulate this.</li>
+    <li>Fill in every form, tap every button and try the site in both portrait and landscape.</li>
+  </ul>
+
+  <p><strong>Common mistake:</strong> only testing on the developer's own high-end phone. Many of your visitors will be on entry-level devices, where heavy JavaScript and large images are much more noticeable.</p>
+
+  <h2>9. Measure Core Web Vitals</h2>
+  <p><strong>What it means:</strong> Core Web Vitals are three measurements Google uses to describe how a page feels to real users. They form part of Google's page experience signals, and more importantly, they reflect whether visitors have a good time on your site. Google's published "good" thresholds are:</p>
+
+  <ul>
+    <li><strong>LCP (Largest Contentful Paint) — 2.5 seconds or less.</strong> How long it takes for the main content, usually the biggest image or heading at the top, to appear. Slow LCP feels like "this site takes forever to load".</li>
+    <li><strong>INP (Interaction to Next Paint) — 200 milliseconds or less.</strong> How quickly the page responds visually when someone taps, clicks or types. Poor INP feels like "I tapped the button and nothing happened".</li>
+    <li><strong>CLS (Cumulative Layout Shift) — 0.1 or less.</strong> How much the page jumps around while loading. High CLS is when you go to tap a link and an advert or image loads above it, so you tap something else.</li>
+  </ul>
+
+  <h3>How to improve them</h3>
+  <ul>
+    <li><strong>LCP:</strong> compress and correctly size the hero image, avoid lazy-loading it, use good hosting and caching, and reduce render-blocking CSS and scripts.</li>
+    <li><strong>INP:</strong> reduce and defer JavaScript, remove unused plugins and third-party scripts, and avoid long tasks that freeze the page.</li>
+    <li><strong>CLS:</strong> set image dimensions, reserve space for embeds and banners, and load web fonts carefully.</li>
+  </ul>
+
+  <p>You can check these in Google Search Console and PageSpeed Insights. Google's <a href="https://web.dev/articles/vitals" rel="noopener" target="_blank">web.dev guide to Web Vitals</a> explains each metric in more depth. For hosting choices that affect speed, see our guide to <a href="/blog/choosing-web-hosting">choosing web hosting</a>.</p>
+
+  <p><strong>Common mistake:</strong> chasing a perfect lab score while ignoring field data from real visitors, which is what Search Console reports.</p>
+
+  <h2>Responsive website checklist</h2>
+  <table>
+    <thead>
+      <tr><th>Area</th><th>Check</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Mobile-first</td><td>Key actions visible on a phone without hunting</td></tr>
+      <tr><td>Viewport</td><td>Viewport meta tag present; no sideways scrolling</td></tr>
+      <tr><td>Breakpoints</td><td>Layout looks right at every width, not just common ones</td></tr>
+      <tr><td>Images</td><td>Compressed, modern format, <code>srcset</code>, dimensions set, hero not lazy-loaded</td></tr>
+      <tr><td>Typography</td><td>Readable size, line height and contrast on mobile</td></tr>
+      <tr><td>Touch targets</td><td>Large, well-spaced buttons; tap-to-call works</td></tr>
+      <tr><td>Navigation</td><td>Short menu, clear labels, keyboard accessible</td></tr>
+      <tr><td>Forms</td><td>Correct input types; easy to complete on a phone</td></tr>
+      <tr><td>Testing</td><td>Real Android and iOS devices, slow network, several browsers</td></tr>
+      <tr><td>Core Web Vitals</td><td>LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 in field data</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Frequently asked questions</h2>
+  <h3>What is the difference between responsive and mobile-friendly?</h3>
+  <p>"Mobile-friendly" simply means a site is usable on a phone. "Responsive" describes how that is achieved: one site whose layout adapts fluidly to any screen size. A responsive site should be mobile-friendly, but a site can be technically responsive and still be awkward to use if the content and touch targets are not planned for mobile.</p>
+
+  <h3>How do I check if my website is responsive?</h3>
+  <p>Open it on your own phone and try to complete the most important task, such as contacting you or buying something. Then, on a desktop, drag the browser window narrower and watch for overlapping or cut-off content. PageSpeed Insights and Google Search Console will also flag speed and usability issues.</p>
+
+  <h3>Can an old website be made responsive without a full rebuild?</h3>
+  <p>Sometimes. If the underlying code is reasonably modern, a developer may be able to retrofit responsive layouts. If the site is built on outdated tables, fixed widths or an old theme, a redesign is often more cost-effective. Our article on <a href="/blog/signs-you-need-website-redesign">signs you need a website redesign</a> can help you decide.</p>
+
+  <h2>Conclusion</h2>
+  <p>A responsive website is not a single feature; it is a set of decisions made from the first sketch to the final test. Start mobile-first, let your content guide your breakpoints, keep images light, make text readable and buttons tappable, test on real devices and keep an eye on Core Web Vitals.</p>
+
+  <p>UnityLan is a Pretoria-based team that builds custom-coded and WordPress websites with mobile-first, performance-focused development as standard. Explore our <a href="/services">web development services</a>, see examples in our <a href="/portfolio">portfolio</a>, or <a href="/contact">contact us</a> for a responsive review of your current site.</p>
+</div>
