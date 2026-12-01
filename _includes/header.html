@@ -2,22 +2,22 @@
     <div class="w-full max-w-7xl mx-auto flex justify-between items-center px-4">
         <!-- Business Logo -->
         <a href="/" class="h-full flex items-center">
-            <img id="logo" src="/images/logo2.webp" alt="Business Logo" class="w-[270px] max-h-full object-contain">
+            <img id="logo" src="/images/logo2.webp" alt="UnityLan home" class="w-[270px] max-h-full object-contain">
         </a>
 
         <!-- Desktop Navigation (Restored Original with Right Aligned) -->
-        <nav class="lg:flex flex-1 items-center hidden">
+        <nav class="lg:flex flex-1 items-center hidden" aria-label="Main">
             <ul class="flex space-x-6 font-semibold items-center ml-auto">
                 <li><a href="/" class="text-white nav-link">Home</a></li>
-                <li class="relative group flex items-center">
+                <li class="relative group flex items-center focus-within:z-20">
                     <!-- Service Dropdown Menu with Dropdown Icon -->
-                    <a href="#" class="text-white nav-link flex items-center">
+                    <a href="/services" class="text-white nav-link flex items-center" aria-haspopup="true">
                         Services 
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
                         </svg>
                     </a>
-                    <ul class="absolute left-0 hidden mt-2 bg-white text-black shadow-lg rounded-lg w-48 space-y-2 py-2 z-10 group-hover:block">
+                    <ul class="absolute left-0 hidden mt-2 bg-white text-black shadow-lg rounded-lg w-48 space-y-2 py-2 z-10 group-hover:block group-focus-within:block">
                         <li><a href="/services" class="block px-4 py-2 dropdown-link transition">Web Development</a></li>
                         <li><a href="/marketing" class="block px-4 py-2 dropdown-link transition">Digital Marketing</a></li>
                         <li><a href="/ecommerce" class="block px-4 py-2 dropdown-link transition">E-commerce</a></li>
@@ -26,7 +26,7 @@
                 </li>
                 <li><a href="/portfolio" class="text-white nav-link">Portfolio</a></li>
                 <li><a href="/about" class="text-white nav-link">About Us</a></li>
-                <li><a href="/blog" class="text-white nav-link">News</a></li>
+                <li><a href="/blog/" class="text-white nav-link">News</a></li>
 
                 <li class="ml-auto pl-12">
                     <a href="/contact" class="bg-blue-500 text-white px-8 py-3 rounded-full text-lg hover:bg-blue-600 transition">Contact</a>
@@ -35,18 +35,18 @@
         </nav>
 
         <!-- Mobile Drawer Button (Increased size) -->
-        <button id="mobile-menu-toggle" class="lg:hidden text-white p-3 nav-link">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <button id="mobile-menu-toggle" type="button" class="lg:hidden text-white p-3 nav-link" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
             </svg>
         </button>
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="lg:hidden fixed top-0 right-0 w-[80%] h-full bg-white shadow-lg transform translate-x-full transition-transform duration-300">
+    <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" class="lg:hidden fixed top-0 right-0 w-[80%] h-full bg-white shadow-lg transform translate-x-full transition-transform duration-300">
         <div class="flex justify-end p-4">
-            <button id="mobile-menu-close" class="text-black">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <button id="mobile-menu-close" type="button" class="text-black" aria-label="Close menu">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
                 </svg>
             </button>
@@ -57,12 +57,12 @@
                 
                 <!-- Services Accordion with Subheadings -->
                 <li class="relative">
-                    <div class="flex items-center justify-between cursor-pointer" id="services-heading">
-                        <a href="#" class="block">Services</a>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <button type="button" class="flex w-full items-center justify-between cursor-pointer font-semibold" id="services-heading" aria-expanded="false" aria-controls="services-subheadings">
+                        <span class="block">Services</span>
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"></path>
                         </svg>
-                    </div>
+                    </button>
                     <!-- Service subheadings (hidden by default) -->
                     <ul id="services-subheadings" class="accordion-content hidden space-y-2 pl-4 mt-2">
                         <li><a href="/services" class="block">Web Development</a></li>
@@ -74,7 +74,7 @@
                 
                 <li><a href="/portfolio" class="block">Portfolio</a></li>
                 <li><a href="/about" class="block">About Us</a></li>
-                <li><a href="/blog" class="block">News</a></li>
+                <li><a href="/blog/" class="block">News</a></li>
                 <li><a href="/contact" class="block">Contact</a></li>
             </ul>
         </div>

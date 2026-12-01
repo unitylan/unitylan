@@ -13,7 +13,7 @@
     {%- endif %}
 
     <!-- Open Graph / Twitter -->
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{{ page.og_type | default: 'website' }}">
     <meta property="og:site_name" content="{{ site.site_name }}">
     <meta property="og:title" content="{{ page.title }}">
     <meta property="og:description" content="{{ page.description }}">
@@ -34,7 +34,7 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/tailwind.css">
     <link rel="stylesheet" href="/styles.css">
     {%- if page.preload_image %}
     <link rel="preload" as="image" href="{{ page.preload_image }}" />
@@ -69,14 +69,22 @@
     <!-- End Meta Pixel Code -->
     {%- if page.url == "/" %}
 
-    <!-- Organization Schema -->
+    <!-- Local business schema (ProfessionalService is a LocalBusiness type).
+         Add "telephone" and "openingHours" here once confirmed. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
+      "@type": "ProfessionalService",
       "name": "UnityLan",
+      "description": "Web development, ecommerce, digital marketing and IT consulting in Pretoria.",
       "url": "{{ site.url }}",
       "logo": "{{ site.url }}/images/logo.png",
+      "image": "{{ site.url }}{{ site.default_image }}",
+      "email": "info@unitylan.co.za",
+      "areaServed": [
+        { "@type": "City", "name": "Pretoria" },
+        { "@type": "Country", "name": "South Africa" }
+      ],
       "sameAs": [
         "https://www.instagram.com/unitylan/",
         "https://www.facebook.com/unitylan/"
