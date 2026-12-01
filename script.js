@@ -336,7 +336,7 @@ document.addEventListener("DOMContentLoaded", function() {
         button.addEventListener("click", function(event) {
             buttons.forEach(btn => deactivateTab(btn));
             activateTab(event.currentTarget);
-            showTab(event.currentTarget.getAttribute("onclick").match(/'([^']+)'/)[1]);
+            showTab(event.currentTarget.dataset.tab);
         });
     });
 
@@ -353,14 +353,42 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     function activateTab(button) {
-        button.classList.add("bg-blue-500", "text-white", "scale-105", "shadow-lg", "transition-all", "duration-300", "ease-in-out");
-        button.classList.remove("bg-blue-300", "text-gray-800");
+        button.classList.add("bg-brand-500", "text-white", "shadow-md", "shadow-brand-500/30", "hover:text-white");
+        button.classList.remove("text-gray-700", "hover:text-brand-600");
+        button.setAttribute("aria-pressed", "true");
     }
 
     function deactivateTab(button) {
-        button.classList.remove("bg-blue-500", "text-white", "scale-105", "shadow-lg", "transition-all", "duration-300", "ease-in-out");
-        button.classList.add("bg-blue-300", "text-gray-800");
+        button.classList.remove("bg-brand-500", "text-white", "shadow-md", "shadow-brand-500/30", "hover:text-white");
+        button.classList.add("text-gray-700", "hover:text-brand-600");
+        button.setAttribute("aria-pressed", "false");
     }
+
+    // Scroll dots under each carousel (mobile only)
+    document.querySelectorAll(".scroll-dots").forEach(group => {
+        const scrollContainer = document.querySelector(`#${group.dataset.target} .overflow-x-auto`);
+        const cards = scrollContainer ? scrollContainer.querySelectorAll(".snap-center") : [];
+        if (!cards.length) return;
+
+        const dots = Array.from(cards, (_, i) => {
+            const dot = document.createElement("span");
+            dot.className = "h-2 rounded-full transition-all duration-300 " + (i === 0 ? "w-6 bg-brand-500" : "w-2 bg-gray-300");
+            group.appendChild(dot);
+            return dot;
+        });
+
+        scrollContainer.addEventListener("scroll", () => {
+            const cardWidth = cards[0].offsetWidth + (parseInt(getComputedStyle(scrollContainer).columnGap) || 16);
+            const activeIndex = Math.round(scrollContainer.scrollLeft / cardWidth);
+            dots.forEach((dot, i) => {
+                const active = i === activeIndex;
+                dot.classList.toggle("w-6", active);
+                dot.classList.toggle("bg-brand-500", active);
+                dot.classList.toggle("w-2", !active);
+                dot.classList.toggle("bg-gray-300", !active);
+            });
+        }, { passive: true });
+    });
 
     // Carousel Functionality
     document.querySelectorAll(".tab-content").forEach(tab => {
@@ -392,6 +420,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
     const mobileMenu = document.getElementById("mobile-menu");
     const mobileMenuClose = document.getElementById("mobile-menu-close");
+    const mobileMenuBackdrop = document.getElementById("mobile-menu-backdrop");
 
     const transitionDuration = 300; // ms, should match Tailwind's duration-300
 
@@ -399,6 +428,7 @@ document.addEventListener("DOMContentLoaded", function() {
         mobileMenuToggle.addEventListener("click", () => {
             mobileMenu.classList.remove("invisible", "translate-x-full", "opacity-0", "pointer-events-none");
             mobileMenu.classList.add("translate-x-0", "opacity-100", "pointer-events-auto");
+            mobileMenuBackdrop?.classList.remove("opacity-0", "pointer-events-none");
             mobileMenuToggle.setAttribute("aria-expanded", "true");
             mobileMenuClose.focus();
         });
@@ -407,6 +437,7 @@ document.addEventListener("DOMContentLoaded", function() {
             // Start closing transition
             mobileMenu.classList.remove("translate-x-0", "opacity-100", "pointer-events-auto");
             mobileMenu.classList.add("translate-x-full");
+            mobileMenuBackdrop?.classList.add("opacity-0", "pointer-events-none");
             mobileMenuToggle.setAttribute("aria-expanded", "false");
             mobileMenuToggle.focus();
 
@@ -418,6 +449,7 @@ document.addEventListener("DOMContentLoaded", function() {
         };
 
         mobileMenuClose.addEventListener("click", closeMobileMenu);
+        mobileMenuBackdrop?.addEventListener("click", closeMobileMenu);
         document.addEventListener("keydown", (event) => {
             if (event.key === "Escape" && mobileMenuToggle.getAttribute("aria-expanded") === "true") {
                 closeMobileMenu();
@@ -445,30 +477,25 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 });
 
-// Header scroll effect
-window.addEventListener("scroll", function () {
+// Header scroll effect (no backdrop-filter on the header: it would trap the fixed mobile drawer)
+function updateHeaderOnScroll() {
     const header = document.getElementById("site-header");
     if (!header || header.hasAttribute("data-solid")) return; // solid headers stay white
     const links = header.querySelectorAll(".nav-link");
-    
-    if (window.scrollY > 50) {
-        header.classList.add("bg-white", "shadow-md");
-        header.classList.remove("bg-transparent");
-        
-        links.forEach(link => {
-            link.classList.add("text-gray-900");
-            link.classList.remove("text-white");
-        });
-    } else {
-        header.classList.remove("bg-white", "shadow-md");
-        header.classList.add("bg-transparent");
-        
-        links.forEach(link => {
-            link.classList.remove("text-gray-900");
-            link.classList.add("text-white");
-        });
-    }
-});
+    const scrolled = window.scrollY > 50;
+
+    header.classList.toggle("is-scrolled", scrolled);
+    header.classList.toggle("bg-white", scrolled);
+    header.classList.toggle("shadow-md", scrolled);
+    header.classList.toggle("bg-transparent", !scrolled);
+
+    links.forEach(link => {
+        link.classList.toggle("text-gray-900", scrolled);
+        link.classList.toggle("text-white", !scrolled);
+    });
+}
+window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
+updateHeaderOnScroll(); // page may load already scrolled (refresh, anchor link)
 
 // Services dropdown hover effect
 const servicesMenu = document.querySelector("#site-header .group");
@@ -595,4 +622,5 @@ AOS.init({
     duration: 800,
     offset: 100,
     once: true, // ensures animation happens only once per element
+    disable: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   });

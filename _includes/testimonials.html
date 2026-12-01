@@ -1,17 +1,17 @@
 {%- if site.data.testimonials.size > 0 %}
 <!-- Testimonials (edit _data/testimonials.yml) -->
-<section class="py-12 md:py-20 px-4 bg-gray-50">
-    <div class="max-w-7xl mx-auto">
+<section class="section-alt">
+    <div class="container-site">
         <div class="geometric-heading-container">
             <h2 class="geometric-heading">What Our Clients Say</h2>
         </div>
         <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {%- for t in site.data.testimonials %}
-            <figure class="bg-white rounded-xl shadow-lg p-6 flex flex-col">
-                <i class="fas fa-quote-left text-blue-500 text-2xl mb-4" aria-hidden="true"></i>
+            <figure class="card card-hover p-7 flex flex-col">
+                <i class="fas fa-quote-left text-brand-500/80 text-2xl mb-4" aria-hidden="true"></i>
                 <blockquote class="text-gray-700 leading-relaxed flex-1">{{ t.quote }}</blockquote>
-                <figcaption class="mt-6">
-                    <div class="font-semibold text-gray-900">{% if t.url %}<a href="{{ t.url }}" class="hover:text-blue-600" target="_blank" rel="noopener">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</div>
+                <figcaption class="mt-6 pt-5 border-t border-gray-100">
+                    <div class="font-display font-semibold text-gray-900">{% if t.url %}<a href="{{ t.url }}" class="hover:text-brand-600" target="_blank" rel="noopener">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</div>
                     {%- if t.role %}<div class="text-sm text-gray-500">{{ t.role }}</div>{% endif %}
                 </figcaption>
             </figure>
