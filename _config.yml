@@ -1,0 +1,31 @@
+# Jekyll config for GitHub Pages: shared layout/includes and clean URLs.
+url: "https://unitylan.co.za"
+site_name: "UnityLan"
+default_image: /images/chip82.webp
+
+plugins:
+  - jekyll-sitemap
+
+# Articles live at /blog/<slug>; the listing page is /blog/ (blog.html).
+permalink: /blog/:title
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
+      header: false
+      body_class: bg-gray-50
+      og_type: article
+
+exclude:
+  - .enola
+  - "*.md"
+  - Gemfile
+  - Gemfile.lock
+  - tailwind.config.js
+  - assets/css/tailwind.input.css
+  - package.json
+  - package-lock.json
+  - node_modules

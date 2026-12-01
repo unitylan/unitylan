@@ -1,0 +1,119 @@
+{%- assign canonical = page.url | replace: 'index.html', '' | prepend: site.url -%}
+{%- assign share_image = page.image | default: site.default_image | prepend: site.url -%}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}">
+    {%- unless page.canonical == false %}
+    <link rel="canonical" href="{{ canonical }}">
+    {%- endunless %}
+    <meta name="application-name" content="{{ site.site_name }}">
+    {%- if page.noindex %}
+    <meta name="robots" content="noindex">
+    {%- endif %}
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="{{ page.og_type | default: 'website' }}">
+    <meta property="og:site_name" content="{{ site.site_name }}">
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description" content="{{ page.description }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:image" content="{{ share_image }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page.title }}">
+    <meta name="twitter:description" content="{{ page.description }}">
+    <meta name="twitter:image" content="{{ share_image }}">
+
+    <!-- Favicon and Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="/images/favicon_io/site.webmanifest">
+
+    <!-- Stylesheets and External Libraries -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/tailwind.css">
+    <link rel="stylesheet" href="/styles.css">
+    {%- if page.preload_image %}
+    <link rel="preload" as="image" href="{{ page.preload_image }}" />
+    {%- endif %}
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPZMT5KH47"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-LPZMT5KH47');
+    </script>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1136462284993288');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1136462284993288&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    {%- if page.url == "/" %}
+
+    <!-- Local business schema (ProfessionalService is a LocalBusiness type).
+         Add "telephone" and "openingHours" here once confirmed. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "UnityLan",
+      "description": "Web development, ecommerce, digital marketing and IT consulting in Pretoria.",
+      "url": "{{ site.url }}",
+      "logo": "{{ site.url }}/images/logo.png",
+      "image": "{{ site.url }}{{ site.default_image }}",
+      "email": "info@unitylan.co.za",
+      "areaServed": [
+        { "@type": "City", "name": "Pretoria" },
+        { "@type": "Country", "name": "South Africa" }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/unitylan/",
+        "https://www.facebook.com/unitylan/"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "info@unitylan.co.za",
+        "contactType": "Customer Service",
+        "areaServed": "ZA",
+        "availableLanguage": "English"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 Silvergrass St, Montana",
+        "addressLocality": "Pretoria",
+        "addressRegion": "Gauteng",
+        "postalCode": "0182",
+        "addressCountry": "ZA"
+      }
+    }
+    </script>
+
+    <!-- Website Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "UnityLan",
+      "url": "{{ site.url }}"
+    }
+    </script>
+    {%- endif %}

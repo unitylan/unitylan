@@ -92,7 +92,7 @@ const projects = {
         keyFeatures: ["Service showcase with clear layout", "Easy appointment booking form", "Responsive design for mobile & desktop", "Enabling the client to update content directly without needing technical help", "Making it easy for users to connect with the business across platforms like Facebook, LinkedIn, and Twitter"],
         challenges: "One of the challenges was integrating a user-friendly booking form with real-time validation. We focused on ensuring that the form was easy to complete, mobile-friendly, and error-free. Plus, We learned a lot about making the site responsive across various devices to ensure a seamless experience for all users.",
         screenshots: [
-            { src: "images/hr.webp", alt: "Fatsolelo Screenshot" }
+            { src: "/images/hr.webp", alt: "Fatsolelo Screenshot" }
         ],
         links: [
             { url: "https://fatsolelo.co.za", text: "View Live Demo" },
@@ -114,7 +114,7 @@ const projects = {
 
         challenges: "One of the challenges was creating a custom theme that housed the website developed in html. We focused on ensuring that the theme was a child of a main theme while still making sure it uses wordpress elements as well as html. In future we plan on intergrating a payment gateway for donrs to make donation securely and with ease.",
         screenshots: [
-            { src: "images/lefika.webp", alt: "LefikaHeart Screenshot" }
+            { src: "/images/lefika.webp", alt: "LefikaHeart Screenshot" }
         ],
         links: [
             { url: "https://lefikahearts.org.za", text: "View Live Demo" },
@@ -280,6 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Set initial state without transitions
     const webDevBtn = document.getElementById('web-dev-btn');
     const mobileWebDevBtn = document.getElementById('mobile-web-dev-btn');
+    if (!webDevBtn || !mobileWebDevBtn) return; // page has no FAQ section
     
     // Set initial active state
     webDevBtn.classList.add('bg-blue-500', 'text-white');
@@ -371,14 +372,6 @@ document.addEventListener("DOMContentLoaded", function() {
         //tab.appendChild(nextBtn);
         //tab.appendChild(prevBtn);
 
-        nextBtn.addEventListener("click", () => {
-            carousel.scrollBy({ left: 300, behavior: "smooth" });
-        });
-
-        prevBtn.addEventListener("click", () => {
-            carousel.scrollBy({ left: -300, behavior: "smooth" });
-        });
-
         // Optional: Keyboard Navigation
         carousel.addEventListener("keydown", (event) => {
              if (event.key === "ArrowRight") {
@@ -400,12 +393,16 @@ document.addEventListener("DOMContentLoaded", function() {
         mobileMenuToggle.addEventListener("click", () => {
             mobileMenu.classList.remove("translate-x-full", "opacity-0", "pointer-events-none");
             mobileMenu.classList.add("translate-x-0", "opacity-100", "pointer-events-auto");
+            mobileMenuToggle.setAttribute("aria-expanded", "true");
+            mobileMenuClose.focus();
         });
 
         mobileMenuClose.addEventListener("click", () => {
             // Start closing transition
             mobileMenu.classList.remove("translate-x-0", "opacity-100", "pointer-events-auto");
             mobileMenu.classList.add("translate-x-full");
+            mobileMenuToggle.setAttribute("aria-expanded", "false");
+            mobileMenuToggle.focus();
 
             // Wait for the slide transition to finish, then hide it completely
             setTimeout(() => {
@@ -423,6 +420,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         servicesHeading.addEventListener('click', () => {
             servicesSubheadings.classList.toggle('hidden');
+            servicesHeading.setAttribute('aria-expanded', String(!servicesSubheadings.classList.contains('hidden')));
 
             if (servicesIcon) {
                 servicesIcon.style.transform = servicesSubheadings.classList.contains('hidden')
@@ -436,6 +434,7 @@ document.addEventListener("DOMContentLoaded", function() {
 // Header scroll effect
 window.addEventListener("scroll", function () {
     const header = document.getElementById("site-header");
+    if (!header) return; // article pages have no site header
     const links = header.querySelectorAll(".nav-link");
     
     if (window.scrollY > 50) {
@@ -458,20 +457,23 @@ window.addEventListener("scroll", function () {
 });
 
 // Services dropdown hover effect
-const servicesMenu = document.querySelector(".group");
-const servicesDropdown = servicesMenu.querySelector("ul");
+const servicesMenu = document.querySelector("#site-header .group");
+const servicesDropdown = servicesMenu && servicesMenu.querySelector("ul");
 
-servicesMenu.addEventListener("mouseenter", () => {
-    servicesDropdown.classList.remove("hidden");
-});
+if (servicesDropdown) {
+    servicesMenu.addEventListener("mouseenter", () => {
+        servicesDropdown.classList.remove("hidden");
+    });
 
-servicesMenu.addEventListener("mouseleave", () => {
-    servicesDropdown.classList.add("hidden");
-});
+    servicesMenu.addEventListener("mouseleave", () => {
+        servicesDropdown.classList.add("hidden");
+    });
+}
 
 // Contact Form Validation & Reset
 document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("contactForm");
+    if (!form) return;
 
     form.addEventListener("submit", function (event) {
         event.preventDefault(); // Prevent default form submission
@@ -575,26 +577,3 @@ AOS.init({
     offset: 100,
     once: true, // ensures animation happens only once per element
   });
-
-  //infographic animation
-  module.exports = {
-    theme: {
-      extend: {
-        keyframes: {
-          fadeInLeft: {
-            '0%': { opacity: '0', transform: 'translateX(-40px)' },
-            '100%': { opacity: '1', transform: 'translateX(0)' },
-          },
-          fadeInRight: {
-            '0%': { opacity: '0', transform: 'translateX(40px)' },
-            '100%': { opacity: '1', transform: 'translateX(0)' },
-          },
-        },
-        animation: {
-          'fade-in-left': 'fadeInLeft 0.8s ease-out both',
-          'fade-in-right': 'fadeInRight 0.8s ease-out both',
-        },
-      },
-    },
-    plugins: [],
-  }
