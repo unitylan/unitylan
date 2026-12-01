@@ -6,24 +6,14 @@ permalink: /contact
 preload_image: /images/chip10.webp
 footer_margin: mt-8
 ---
-<!-- Hero Section -->
-<section class="relative bg-cover bg-center h-[450px] flex items-center justify-center text-center" style="background-image: url('/images/chip10.webp');">
-    <!-- Dark Overlay -->
-    <div class="absolute inset-0 bg-black bg-opacity-40"></div>
-  
-    <!-- Content -->
-    <div class="relative z-10 text-white px-4 md:px-12">
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
-        Reach Out.
-      </h1>
-      <p class="text-sm sm:text-base md:text-lg mt-3 mb-6 max-w-xl mx-auto">
-        See what we can do for you.
-      </p>
-    </div>
-</section>  
+{% include page-hero.html
+    image='/images/chip10.webp'
+    title='Reach Out.'
+    text='See what we can do for you.' %}  
 
 <!-- form Section -->
-<div  class="form-container max-w-7xl mx-auto p-8 bg-white shadow-lg rounded-lg flex flex-col md:flex-row items-center md:items-start">
+<div class="container-site">
+<div class="form-container p-4 sm:p-8 bg-white shadow-xl ring-1 ring-gray-900/5 rounded-3xl flex flex-col md:flex-row items-center md:items-start">
         
 <!-- Left Section: Get In Touch -->
 <div class="md:w-1/2 p-6 text-center md:text-left">
@@ -34,11 +24,11 @@ footer_margin: mt-8
   <div class="space-y-6">
     <!-- Address -->
     <div class="flex flex-col sm:flex-row sm:items-start sm:space-x-4 space-y-4 sm:space-y-0">
-      <div class="bg-blue-500 w-12 h-12 rounded-full flex items-center justify-center mx-auto sm:mx-0">
-        <i class="fas fa-map-marker-alt text-white text-xl"></i>
+      <div class="bg-brand-50 w-12 h-12 rounded-xl flex items-center justify-center mx-auto sm:mx-0 shrink-0">
+        <i class="fas fa-map-marker-alt text-brand-500 text-xl" aria-hidden="true"></i>
       </div>
       <div class="text-center sm:text-left">
-        <h3 class="text-xl font-semibold text-gray-700 mb-1">Address</h3>
+        <h3 class="text-lg font-semibold text-gray-900 mb-1">Address</h3>
         <address class="not-italic text-gray-700">
           640 Stephan Road, Magalieskruin<br>
           Pretoria, Gauteng, 0182, South Africa
@@ -48,22 +38,22 @@ footer_margin: mt-8
 
     <!-- Email -->
     <div class="flex flex-col sm:flex-row sm:items-start sm:space-x-4 space-y-4 sm:space-y-0">
-      <div class="bg-blue-500 w-12 h-12 rounded-full flex items-center justify-center mx-auto sm:mx-0">
-        <i class="fas fa-envelope text-white text-xl"></i>
+      <div class="bg-brand-50 w-12 h-12 rounded-xl flex items-center justify-center mx-auto sm:mx-0 shrink-0">
+        <i class="fas fa-envelope text-brand-500 text-xl" aria-hidden="true"></i>
       </div>
       <div class="text-center sm:text-left">
-        <h3 class="text-xl font-semibold text-gray-700 mb-1">Email</h3>
+        <h3 class="text-lg font-semibold text-gray-900 mb-1">Email</h3>
         <p class="text-gray-700">info@unitylan.co.za</p>
       </div>
     </div>
 
     <!-- Operating Hours -->
     <div class="flex flex-col sm:flex-row sm:items-start sm:space-x-4 space-y-4 sm:space-y-0">
-      <div class="bg-blue-500 w-12 h-12 rounded-full flex items-center justify-center mx-auto sm:mx-0">
-        <i class="fas fa-clock text-white text-xl"></i>
+      <div class="bg-brand-50 w-12 h-12 rounded-xl flex items-center justify-center mx-auto sm:mx-0 shrink-0">
+        <i class="fas fa-clock text-brand-500 text-xl" aria-hidden="true"></i>
       </div>
       <div class="text-center sm:text-left">
-        <h3 class="text-xl font-semibold text-gray-700 mb-1">Operating Hours</h3>
+        <h3 class="text-lg font-semibold text-gray-900 mb-1">Operating Hours</h3>
         <p class="text-gray-700">Mon-Fri: 9:00 AM - 5:00 PM</p>
         <p class="text-gray-700">Sat: 9:00 AM - 2:00 PM</p>
         <p class="text-gray-700">Sun: Closed</p>
@@ -73,12 +63,12 @@ footer_margin: mt-8
 
   <!-- Social Links -->
   <div class="mt-12">
-    <h3 class="text-xl font-semibold text-gray-700 mb-4">Connect With Us</h3>
-    <div class="flex justify-center md:justify-start space-x-4">
-      <a href="https://www.facebook.com/unitylan" target="_blank" rel="noopener" aria-label="UnityLan on Facebook" class="hover:text-gray-900 transition">
+    <h3 class="text-lg font-semibold text-gray-900 mb-4">Connect With Us</h3>
+    <div class="flex justify-center md:justify-start space-x-4 text-gray-500">
+      <a href="https://www.facebook.com/unitylan" target="_blank" rel="noopener" aria-label="UnityLan on Facebook" class="hover:text-brand-500 transition">
         <i class="fab fa-facebook text-3xl" aria-hidden="true"></i>
       </a>
-      <a href="https://www.instagram.com/unitylan/" target="_blank" rel="noopener" aria-label="UnityLan on Instagram" class="hover:text-gray-900 transition">
+      <a href="https://www.instagram.com/unitylan/" target="_blank" rel="noopener" aria-label="UnityLan on Instagram" class="hover:text-brand-500 transition">
         <i class="fab fa-instagram text-3xl" aria-hidden="true"></i>
       </a>
     </div>
@@ -89,26 +79,26 @@ footer_margin: mt-8
 <!-- Right Section with Form -->
 <div class="md:w-1/2 p-6">
 
-    <div class="mt-6">
+    <div class="mt-6 md:mt-0 bg-gray-50 rounded-2xl p-5 sm:p-7">
         <form id="contactForm" action="https://formspree.io/f/xqalrkkk" method="POST" class="space-y-4 w-full">
             <div class="flex space-x-4">
                 <div class="w-1/2">
-                    <label class="block text-gray-700 font-medium">First Name</label>
-                    <input type="text" name="first_name" autocomplete="off" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="First Name">
+                    <label for="contact-first-name" class="block text-sm text-gray-700 font-medium mb-1.5">First Name</label>
+                    <input type="text" id="contact-first-name" name="first_name" autocomplete="off" class="input" placeholder="First Name">
                 </div>
                 <div class="w-1/2">
-                    <label class="block text-gray-700 font-medium">Last Name</label>
-                    <input type="text" name="last_name" autocomplete="off" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Last Name">
+                    <label for="contact-last-name" class="block text-sm text-gray-700 font-medium mb-1.5">Last Name</label>
+                    <input type="text" id="contact-last-name" name="last_name" autocomplete="off" class="input" placeholder="Last Name">
                 </div>
             </div>
             <div class="flex flex-col gap-4 sm:flex-row sm:gap-0 sm:space-x-4">
                 <div class="w-full sm:w-1/2">
-                    <label class="block text-gray-700 font-medium">Email</label>
-                    <input type="email" name="email" autocomplete="off" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Your Email">
+                    <label for="contact-email" class="block text-sm text-gray-700 font-medium mb-1.5">Email</label>
+                    <input type="email" id="contact-email" name="email" autocomplete="off" class="input" placeholder="Your Email">
                 </div>
                 <div class="w-full sm:w-1/2">
-                    <label class="block text-gray-700 font-medium">Select Service</label>
-                    <select name="service" autocomplete="off" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white">
+                    <label for="contact-service" class="block text-sm text-gray-700 font-medium mb-1.5">Select Service</label>
+                    <select id="contact-service" name="service" autocomplete="off" class="input">
                         <option value="">Choose a Service</option>
                         <option value="web-development">Web Development</option>
                         <option value="ecommerce">E-Commerce</option>
@@ -119,19 +109,20 @@ footer_margin: mt-8
                 </div>
             </div>
             <div>
-                <label class="block text-gray-700 font-medium">Business Name (Optional)</label>
-                <input type="text" name="company" autocomplete="off" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Business Name">
+                <label for="contact-company" class="block text-sm text-gray-700 font-medium mb-1.5">Business Name (Optional)</label>
+                <input type="text" id="contact-company" name="company" autocomplete="off" class="input" placeholder="Business Name">
             </div>
             <div>
-                <label class="block text-gray-700 font-medium">Message</label>
-                <textarea name="message" autocomplete="off" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Your Message" rows="4"></textarea>
+                <label for="contact-message" class="block text-sm text-gray-700 font-medium mb-1.5">Message</label>
+                <textarea id="contact-message" name="message" autocomplete="off" class="input" placeholder="Your Message" rows="4"></textarea>
             </div>
-            <button type="submit" class="w-full bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transform transition duration-300 hover:scale-105">
+            <button type="submit" class="btn-primary w-full">
                 Send Message
             </button>
             <p id="formSuccess" class="hidden text-green-600 text-center font-medium mt-2"></p>
         </form>
     </div>
+</div>
 </div>
 </div>
 

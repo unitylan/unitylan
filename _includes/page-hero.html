@@ -1,0 +1,28 @@
+{%- comment -%}
+Centred photo hero for inner pages.
+  image     background photo (also set preload_image in front matter)
+  title     h1 text; may contain <br class="hidden sm:inline">
+  text      intro paragraph
+  eyebrow   optional small label above the title
+  cta_text / cta_href   optional primary button
+{%- endcomment -%}
+<section class="relative bg-cover bg-center min-h-[450px] flex items-center justify-center text-center" style="background-image: url('{{ include.image }}');">
+    <div class="absolute inset-0 bg-gradient-to-b from-gray-950/70 via-gray-950/50 to-gray-950/60"></div>
+
+    <div class="relative z-10 text-white container-site pt-28 pb-16">
+        {%- if include.eyebrow %}
+        <span class="eyebrow text-brand-100">{{ include.eyebrow }}</span>
+        {%- endif %}
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight{% if include.eyebrow %} mt-4{% endif %}">
+            {{ include.title }}
+        </h1>
+        {%- if include.text %}
+        <p class="text-base md:text-lg text-white/85 leading-relaxed mt-4 max-w-xl mx-auto">
+            {{ include.text }}
+        </p>
+        {%- endif %}
+        {%- if include.cta_text %}
+        <a href="{{ include.cta_href }}" class="btn-primary mt-8">{{ include.cta_text }}</a>
+        {%- endif %}
+    </div>
+</section>

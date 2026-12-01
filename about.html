@@ -5,56 +5,46 @@ description: "Discover UnityLan — a passionate team delivering innovative web 
 permalink: /about
 preload_image: /images/chip11.webp
 ---
-<!-- Hero Section -->
-<section class="relative bg-cover bg-center h-[450px] flex items-center justify-center text-center" style="background-image: url('/images/chip11.webp');">
-    <!-- Dark Overlay -->
-    <div class="absolute inset-0 bg-black bg-opacity-40"></div>
-  
-    <!-- Content -->
-    <div class="relative z-10 text-white px-4 md:px-12">
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
-        Driven by Purpose.<br class="hidden sm:inline"> Built on Expertise.
-      </h1>
-      <p class="text-sm sm:text-base md:text-lg mt-3 mb-6 max-w-xl mx-auto">
-        We’re a team of problem-solvers, designers, and developers passionate about helping businesses thrive through technology.
-      </p>
-    </div>
-  </section>  
+{% include page-hero.html
+    image='/images/chip11.webp'
+    title='Driven by Purpose.<br class="hidden sm:inline"> Built on Expertise.'
+    text='We’re a team of problem-solvers, designers, and developers passionate about helping businesses thrive through technology.' %}  
     
-<div class="flex flex-col lg:flex-row">
-    <!-- Left section: Mission and Vision (full width on mobile, 2/3 on desktop) -->
-    <div class="w-full lg:w-2/3 p-8">
+<section class="section">
+<div class="container-site flex flex-col lg:flex-row gap-10 lg:gap-14">
+    <!-- Left section: Mission and Vision (full width on mobile, wider column on desktop) -->
+    <div class="w-full lg:w-7/12">
 
         <!-- Our Story -->
         <div class="mb-12">
             <div class="geometric-heading-container">
                 <h2 class="geometric-heading">From Idea to Impact</h2>
             </div>  
-            <p class="text-lg text-gray-600">Founded in 2023, UnityLan was built on a simple belief—every business deserves a strong, beautiful presence online. We specialize in practical, affordable web solutions, including website design, e-commerce platforms, SEO, and ongoing support. Backed by a passionate team of developers, designers, and digital strategists, we’re here to bridge the gap between ideas and impact—crafting websites that are not only functional, but truly reflect the heart of each business we work with.</p>
+            <p class="lead mt-4">Founded in 2023, UnityLan was built on a simple belief—every business deserves a strong, beautiful presence online. We specialize in practical, affordable web solutions, including website design, e-commerce platforms, SEO, and ongoing support. Backed by a passionate team of developers, designers, and digital strategists, we’re here to bridge the gap between ideas and impact—crafting websites that are not only functional, but truly reflect the heart of each business we work with.</p>
         </div>
         
         <!-- Mission and Vision side by side -->
-        <div class="flex flex-col lg:flex-row justify-between mb-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
             <!-- Mission -->
-            <div class="w-full lg:w-1/2 lg:pr-4 mb-8 lg:mb-0">
+            <div class="card p-6 sm:p-7">
                 <div class="geometric-heading-container">
                     <h2 class="geometric-heading">Mission</h2>
                 </div>        
-                <p class="text-lg text-gray-600">At UnityLan, our mission is to deliver practical, affordable, and beautifully crafted web solutions that bridge the gap between businesses and the digital space. We’re committed to building lasting partnerships, delivering real value, and helping our clients thrive online.</p>
+                <p class="text-gray-600 leading-relaxed mt-4">At UnityLan, our mission is to deliver practical, affordable, and beautifully crafted web solutions that bridge the gap between businesses and the digital space. We’re committed to building lasting partnerships, delivering real value, and helping our clients thrive online.</p>
             </div>
 
             <!-- Vision -->
-            <div class="w-full lg:w-1/2 lg:pl-4">
+            <div class="card p-6 sm:p-7">
                 <div class="geometric-heading-container">
                     <h2 class="geometric-heading">Vision</h2>
                 </div>        
-                <p class="text-lg text-gray-600">To empower every business —big or small— with digital tools that bring their ideas to life and help them grow in a connected world.</p>
+                <p class="text-gray-600 leading-relaxed mt-4">To empower every business —big or small— with digital tools that bring their ideas to life and help them grow in a connected world.</p>
             </div>
         </div>
         
         <!-- Horizontal Line -->
         <div class="mb-12">
-            <div class="border-t-2 border-gray-400 w-2/3 mx-auto"></div>
+            <div class="border-t border-gray-200 w-2/3 mx-auto"></div>
         </div>
 
         <div class="geometric-heading-container">
@@ -62,59 +52,60 @@ preload_image: /images/chip11.webp
         </div>
 
         <!-- Values with Icons (Vertical) -->
-        <div class="flex flex-col items-center mt-4">
-            <div class="flex flex-col items-center justify-center text-center max-w-xs mx-auto mb-8" data-aos="fade-up" data-aos-duration="1000">
-                <i class="fas fa-eye text-5xl icon mb-4"></i>
-                <h3 class="text-xl font-semibold text-gray-800">Transparency</h3>
-                <p class="text-gray-600">We believe in complete openness with our clients. From clear timelines to transparent pricing, we ensure you're always in the know with no hidden surprises.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+            <div class="card card-hover p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-duration="1000">
+                <span class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-500 flex items-center justify-center text-2xl mb-4"><i class="fas fa-eye" aria-hidden="true"></i></span>
+                <h3 class="text-xl font-semibold text-gray-900">Transparency</h3>
+                <p class="text-gray-600 mt-2 leading-relaxed">We believe in complete openness with our clients. From clear timelines to transparent pricing, we ensure you're always in the know with no hidden surprises.</p>
             </div>
 
             <!-- Customer-Centricity -->
-            <div class="flex flex-col items-center justify-center text-center max-w-xs mx-auto mb-8" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
-                <i class="fas fa-heart text-5xl icon mb-4"></i>
-                <h3 class="text-xl font-semibold text-gray-800">Customer-Centricity</h3>
-                <p class="text-gray-600">Your success is our success. We tailor our solutions specifically to meet your unique needs, ensuring the best possible outcome for your business.</p>
+            <div class="card card-hover p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <span class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-500 flex items-center justify-center text-2xl mb-4"><i class="fas fa-heart" aria-hidden="true"></i></span>
+                <h3 class="text-xl font-semibold text-gray-900">Customer-Centricity</h3>
+                <p class="text-gray-600 mt-2 leading-relaxed">Your success is our success. We tailor our solutions specifically to meet your unique needs, ensuring the best possible outcome for your business.</p>
             </div>
 
             <!-- Quality -->
-            <div class="flex flex-col items-center justify-center text-center max-w-xs mx-auto mb-8" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
-                <i class="fas fa-check-circle text-5xl icon mb-4"></i>
-                <h3 class="text-xl font-semibold text-gray-800">Quality</h3>
-                <p class="text-gray-600">We prioritize excellence in every aspect, from clean code to exceptional user experience. Quality is at the heart of every project we deliver.</p>
+            <div class="card card-hover p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                <span class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-500 flex items-center justify-center text-2xl mb-4"><i class="fas fa-check-circle" aria-hidden="true"></i></span>
+                <h3 class="text-xl font-semibold text-gray-900">Quality</h3>
+                <p class="text-gray-600 mt-2 leading-relaxed">We prioritize excellence in every aspect, from clean code to exceptional user experience. Quality is at the heart of every project we deliver.</p>
             </div>
 
            <!-- Innovation -->
-            <div class="flex flex-col items-center justify-center text-center max-w-xs mx-auto mb-8" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
-                <i class="fas fa-lightbulb text-5xl icon mb-4"></i>
-                <h3 class="text-xl font-semibold text-gray-800">Innovation</h3>
-                <p class="text-gray-600">We embrace the latest technologies and forward-thinking solutions to ensure your website is future-ready and able to scale with your business.</p>
+            <div class="card card-hover p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+                <span class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-500 flex items-center justify-center text-2xl mb-4"><i class="fas fa-lightbulb" aria-hidden="true"></i></span>
+                <h3 class="text-xl font-semibold text-gray-900">Innovation</h3>
+                <p class="text-gray-600 mt-2 leading-relaxed">We embrace the latest technologies and forward-thinking solutions to ensure your website is future-ready and able to scale with your business.</p>
             </div>
         </div>
     </div>
     
-    <!-- Right section: Image Grid (full width on mobile, 1/2 on desktop) -->
-    <div class="w-full lg:w-1/2 p-4 lg:p-8">
-        <div class="grid grid-cols-2 gap-2 lg:gap-4 lg:sticky lg:top-32">
+    <!-- Right section: Image Grid (full width on mobile, narrower column on desktop) -->
+    <div class="w-full lg:w-5/12">
+        <div class="grid grid-cols-2 gap-2 lg:gap-4 lg:sticky lg:top-28">
             <!-- First Column: Single Large Image -->
             <div class="col-span-1">
-                <img width="1200" height="800" src="/images/work3.webp" alt="Work Image" class="w-full h-[200px] sm:h-[250px] md:h-[300px] lg:h-[600px] object-cover rounded-lg shadow-lg">
+                <img width="1200" height="800" src="/images/work3.webp" alt="Work Image" class="w-full h-[200px] sm:h-[250px] md:h-[300px] lg:h-[600px] object-cover rounded-2xl shadow-lg">
             </div>
             
             <!-- Second Column: Two Large Images -->
             <div class="col-span-1 flex flex-col gap-2 lg:gap-4">
-                <img width="1200" height="800" loading="lazy" src="/images/work4.webp" alt="Mission Image" class="w-full h-[95px] sm:h-[120px] md:h-[145px] lg:h-[290px] object-cover rounded-lg shadow-lg">
-                <img width="900" height="643" loading="lazy" src="/images/story.avif" alt="Story Image" class="w-full h-[95px] sm:h-[120px] md:h-[145px] lg:h-[290px] object-cover rounded-lg shadow-lg">
+                <img width="1200" height="800" loading="lazy" src="/images/work4.webp" alt="Mission Image" class="w-full h-[95px] sm:h-[120px] md:h-[145px] lg:h-[290px] object-cover rounded-2xl shadow-lg">
+                <img width="900" height="643" loading="lazy" src="/images/story.avif" alt="Story Image" class="w-full h-[95px] sm:h-[120px] md:h-[145px] lg:h-[290px] object-cover rounded-2xl shadow-lg">
             </div>
         </div>
     </div>
 </div>
+</section>
 
 <!-- Call to Action Section -->
-<section class="py-12 md:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class="section bg-white">
+    <div class="container-site">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div class="text-left">
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
                     Discover <span class="relative inline-block">
                         Our Story
                         <svg class="absolute -bottom-1 sm:-bottom-2 left-0 w-full" height="3" viewBox="0 0 200 4" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -122,23 +113,23 @@ preload_image: /images/chip11.webp
                         </svg>
                     </span> Together
                 </h2>
-                <p class="text-base sm:text-lg text-gray-600 mb-6">
+                <p class="lead mb-6">
                     Learn more about our journey, values, and how we can help transform your digital presence.
                 </p>
-                <a href="/contact" class="inline-flex items-center text-blue-600 font-semibold text-base sm:text-lg hover:text-blue-800 transition-colors">
+                <a href="/contact" class="btn-ghost text-brand-600 text-base sm:text-lg hover:text-brand-700">
                     Connect With Us
                     <svg class="w-4 h-4 sm:w-5 sm:h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                     </svg>
                 </a>
             </div>
-            <div class="bg-blue-50 rounded-2xl p-6 sm:p-8 text-center">
+            <div class="card p-6 sm:p-8 shadow-lg text-center">
                 <div class="flex justify-center mb-4">
                     <img width="584" height="427" loading="lazy" src="/images/about.webp" alt="Team Collaboration" class="w-24 h-24 sm:w-32 sm:h-32 object-cover">
                 </div>
-                <h3 class="text-lg sm:text-xl font-semibold text-gray-800 mb-2">Built For You</h3>
+                <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2">Built For You</h3>
                 <p class="text-sm sm:text-base text-gray-600 mb-4">See how we turn ideas into impactful results</p>
-                <a href="/portfolio" class="inline-block bg-blue-600 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors text-sm sm:text-base">
+                <a href="/portfolio" class="btn-primary text-sm sm:text-base">
                     View Our Work
                 </a>
             </div>

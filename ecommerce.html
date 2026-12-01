@@ -6,28 +6,19 @@ permalink: /ecommerce
 preload_image: /images/chip6.webp
 ---
   
-<!-- Hero Section -->
-<section class="relative bg-cover bg-center h-[450px] flex items-center justify-center text-center" style="background-image: url('/images/chip6.webp');">
-    <!-- Dark Overlay -->
-    <div class="absolute inset-0 bg-black bg-opacity-40"></div>
-  
-    <!-- Content -->
-    <div class="relative z-10 text-white px-4 md:px-12">
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
-        Custom Commerce.<br class="hidden sm:inline"> Built to Scale.
-      </h1>
-      <p class="text-sm sm:text-base md:text-lg mt-3 mb-6 max-w-xl mx-auto">
-        We create custom e-commerce solutions built for conversion—secure, seamless, and ready to grow with your business.      </p>
-    </div>
-  </section> 
+{% include page-hero.html
+    image='/images/chip6.webp'
+    title='Custom Commerce.<br class="hidden sm:inline"> Built to Scale.'
+    text='We create custom e-commerce solutions built for conversion—secure, seamless, and ready to grow with your business.' %} 
 
 <!-- ecom Services Section -->
-<div class="container mx-auto px-6 py-12">
-    <div class="text-center mb-10">
+<section class="section">
+  <div class="container-site">
+    <div class="text-center mb-12">
         <div class="geometric-heading-container">
             <h2 class="geometric-heading">Our eCommerce Web Development Services</h2>
         </div>    
-        <p class="text-gray-600 mt-2">Explore our eCommerce solutions designed to take your online store to the next level. Choose the plan that fits your business needs.</p>
+        <p class="lead mt-3 max-w-2xl mx-auto">Explore our eCommerce solutions designed to take your online store to the next level. Choose the plan that fits your business needs.</p>
     </div>
 
     <!-- eCommerce Service Packages Section -->
@@ -35,15 +26,15 @@ preload_image: /images/chip6.webp
         
         <!-- Basic eCommerce Package -->
         <div class="flex flex-col space-y-6 w-full md:w-1/3">
-            <div class="relative bg-cover bg-center h-96 rounded-lg shadow-lg" style="background-image: url('/images/plan5.avif');">
-                <div class="absolute inset-0 bg-black opacity-80 rounded-lg"></div>
+            <div class="relative bg-cover bg-center h-96 rounded-2xl shadow-lg overflow-hidden ring-1 ring-gray-900/5" style="background-image: url('/images/plan5.avif');">
+                <div class="absolute inset-0 bg-gradient-to-b from-gray-950/90 to-gray-950/75"></div>
                 <div class="relative p-6">
                     <!-- Icon -->
-                    <div class="absolute top-4 right-4 text-white bg-black rounded-full p-3 shadow-md transform translate-x-1/2 translate-y-[-50%]">
-                        <i class="fas fa-cart-arrow-down text-xl"></i>
+                    <div class="absolute top-6 right-6 text-white bg-brand-500 rounded-full w-11 h-11 flex items-center justify-center shadow-md shadow-brand-500/30">
+                        <i class="fas fa-cart-arrow-down text-base"></i>
                     </div>
                     <h3 class="text-xl font-semibold text-white">Basic eCommerce Package</h3>
-                    <ul class="list-disc pl-5 mt-4 text-white">
+                    <ul class="list-disc marker:text-brand-500 pl-5 mt-5 space-y-1.5 text-white/90">
                         <li>1-5 custom product pages</li>
                         <li>Custom Domain & Hosting</li>
                         <li>Mobile-Friendly Design</li>
@@ -61,15 +52,15 @@ preload_image: /images/chip6.webp
 
         <!-- Growth eCommerce Package -->
         <div class="flex flex-col space-y-6 w-full md:w-1/3">
-            <div class="relative bg-cover bg-center h-96 rounded-lg shadow-lg" style="background-image: url('/images/plan2.avif');">
-                <div class="absolute inset-0 bg-black opacity-80 rounded-lg"></div>
+            <div class="relative bg-cover bg-center h-96 rounded-2xl shadow-lg overflow-hidden ring-1 ring-gray-900/5" style="background-image: url('/images/plan2.avif');">
+                <div class="absolute inset-0 bg-gradient-to-b from-gray-950/90 to-gray-950/75"></div>
                 <div class="relative p-6">
                     <!-- Icon -->
-                    <div class="absolute top-4 right-4 text-white bg-black rounded-full p-3 shadow-md transform translate-x-1/2 translate-y-[-50%]">
-                        <i class="fas fa-level-up-alt text-xl"></i>
+                    <div class="absolute top-6 right-6 text-white bg-brand-500 rounded-full w-11 h-11 flex items-center justify-center shadow-md shadow-brand-500/30">
+                        <i class="fas fa-level-up-alt text-base"></i>
                     </div>
                     <h3 class="text-xl font-semibold text-white">Growth eCommerce Package</h3>
-                    <ul class="list-disc pl-5 mt-4 text-white">
+                    <ul class="list-disc marker:text-brand-500 pl-5 mt-5 space-y-1.5 text-white/90">
                         <li>5-20 product pages</li>
                         <li>Product filtering & sorting</li>
                         <li>Product listings (up to 120)</li>
@@ -88,15 +79,15 @@ preload_image: /images/chip6.webp
 
         <!-- Professional eCommerce Package -->
         <div class="flex flex-col space-y-6 w-full md:w-1/3">
-            <div class="relative bg-cover bg-center h-96 rounded-lg shadow-lg" style="background-image: url('/images/plan3.avif');">
-                <div class="absolute inset-0 bg-black opacity-80 rounded-lg"></div>
+            <div class="relative bg-cover bg-center h-96 rounded-2xl shadow-lg overflow-hidden ring-1 ring-gray-900/5" style="background-image: url('/images/plan3.avif');">
+                <div class="absolute inset-0 bg-gradient-to-b from-gray-950/90 to-gray-950/75"></div>
                 <div class="relative p-6">
                     <!-- Icon -->
-                    <div class="absolute top-4 right-4 text-white bg-black rounded-full p-3 shadow-md transform translate-x-1/2 translate-y-[-50%]">
-                        <i class="fas fa-rocket text-xl"></i>
+                    <div class="absolute top-6 right-6 text-white bg-brand-500 rounded-full w-11 h-11 flex items-center justify-center shadow-md shadow-brand-500/30">
+                        <i class="fas fa-rocket text-base"></i>
                     </div>
                     <h3 class="text-xl font-semibold text-white">Professional eCommerce Package</h3>
-                    <ul class="list-disc pl-5 mt-4 text-white">
+                    <ul class="list-disc marker:text-brand-500 pl-5 mt-5 space-y-1.5 text-white/90">
                         <li>20+ product pages</li>
                         <li>Unlimited Products & Categories</li>
                         <li>Multi-language integration (optional)</li>
@@ -112,58 +103,60 @@ preload_image: /images/chip6.webp
             </div>
         </div>
     </div>
-</div>
+  </div>
+</section>
 
 <!-- Features & Benefits - Horizontal Step-Based Flow -->
-<section class=" mx-auto py-12 px-6 bg-gray-50">
+<section class="section-alt">
+  <div class="container-site">
     <div class="geometric-heading-container">
         <h2 class="geometric-heading">How Our Services Benefit You</h2>
     </div>
-    <p class="text-gray-600 text-center mb-8">Discover how our eCommerce solutions can transform your online business with a streamlined setup, enhanced security, and powerful marketing tools.</p>
+    <p class="lead text-center mt-3 mb-8 max-w-3xl mx-auto">Discover how our eCommerce solutions can transform your online business with a streamlined setup, enhanced security, and powerful marketing tools.</p>
     
-    <div class="mt-8 flex flex-col md:flex-row items-stretch justify-between space-y-6 md:space-y-0 md:space-x-8">
+    <div class="mt-12 flex flex-col md:flex-row items-stretch justify-between space-y-6 md:space-y-0 md:space-x-8">
       
       <!-- Step 1: Fast Store Setup -->
       <div class="relative w-full md:w-1/3 flex flex-col items-center" data-aos="fade-up" data-aos-delay="0">
-        <div class="w-16 h-16 bg-blue-500 text-white flex items-center justify-center text-xl font-bold rounded-full">1</div>
-<h3 class="mt-4 text-xl font-semibold text-center">Custom Store Development</h3>
-<p class="text-gray-600 text-center">
+        <div class="w-16 h-16 bg-brand-500 text-white flex items-center justify-center text-xl font-display font-bold rounded-full shadow-md shadow-brand-500/30">1</div>
+<h3 class="mt-5 text-xl font-semibold text-gray-900 text-center">Custom Store Development</h3>
+<p class="text-gray-600 text-center mt-2 leading-relaxed">
   We provide a tailored setup experience built with clean, maintainable code. 
   Our approach allows for full customization, giving you complete control over design, features, and integrations. 
   Whether you're managing products, processing orders, or handling payments, everything is engineered to suit your specific business needs.
 </p>
-        <div class="hidden md:block absolute top-8 left-full w-16 border-t-4 border-blue-600"></div>
+        <div class="hidden md:block absolute top-8 left-full w-16 border-t-2 border-dashed border-brand-500/40"></div>
       </div>
   
       <!-- Step 2: Improved Security -->
       <div class="relative w-full md:w-1/3 flex flex-col items-center" data-aos="fade-up" data-aos-delay="100">
-        <div class="w-16 h-16 bg-blue-500 text-white flex items-center justify-center text-xl font-bold rounded-full">2</div>
-        <h3 class="mt-4 text-xl font-semibold text-center">Improved Security</h3>
-        <p class="text-gray-600 text-center">
+        <div class="w-16 h-16 bg-brand-500 text-white flex items-center justify-center text-xl font-display font-bold rounded-full shadow-md shadow-brand-500/30">2</div>
+        <h3 class="mt-5 text-xl font-semibold text-gray-900 text-center">Improved Security</h3>
+        <p class="text-gray-600 text-center mt-2 leading-relaxed">
           Our services guarantee a secure and reliable online store experience. 
           We handle all technical aspects, including secure hosting, ongoing updates, and data protection, 
           ensuring your site runs smoothly with fast load times and safe transactions, so you can focus on what matters most – your customers.
         </p>
-        <div class="hidden md:block absolute top-8 left-full w-16 border-t-4 border-blue-600"></div>
+        <div class="hidden md:block absolute top-8 left-full w-16 border-t-2 border-dashed border-brand-500/40"></div>
       </div>
   
       <!-- Step 3: Boost Sales & Marketing -->
       <div class="relative w-full md:w-1/3 flex flex-col items-center" data-aos="fade-up" data-aos-delay="200">
-        <div class="w-16 h-16 bg-blue-500 text-white flex items-center justify-center text-xl font-bold rounded-full">3</div>
-        <h3 class="mt-4 text-xl font-semibold text-center">Boost Sales & Marketing</h3>
-        <p class="text-gray-600 text-center">
+        <div class="w-16 h-16 bg-brand-500 text-white flex items-center justify-center text-xl font-display font-bold rounded-full shadow-md shadow-brand-500/30">3</div>
+        <h3 class="mt-5 text-xl font-semibold text-gray-900 text-center">Boost Sales & Marketing</h3>
+        <p class="text-gray-600 text-center mt-2 leading-relaxed">
           We provide all the essential marketing tools you need to grow your business: SEO optimization, 
           email campaigns, discount code management, and social media integrations. 
           These built-in features make it easy to attract more customers and drive sales without needing any third-party software or services.
         </p>
-        <div class="hidden md:block absolute top-8 left-full w-16 border-t-4 border-blue-600"></div>
+        <div class="hidden md:block absolute top-8 left-full w-16 border-t-2 border-dashed border-brand-500/40"></div>
       </div>
   
       <!-- Step 4: Grow with Ease -->
       <div class="relative w-full md:w-1/3 flex flex-col items-center" data-aos="fade-up" data-aos-delay="300">
-        <div class="w-16 h-16 bg-blue-500 text-white flex items-center justify-center text-xl font-bold rounded-full">4</div>
-        <h3 class="mt-4 text-xl font-semibold text-center">Grow with Ease</h3>
-        <p class="text-gray-600 text-center">
+        <div class="w-16 h-16 bg-brand-500 text-white flex items-center justify-center text-xl font-display font-bold rounded-full shadow-md shadow-brand-500/30">4</div>
+        <h3 class="mt-5 text-xl font-semibold text-gray-900 text-center">Grow with Ease</h3>
+        <p class="text-gray-600 text-center mt-2 leading-relaxed">
           Our services are designed to support your business at every stage of growth. 
           From startups to established brands, we offer features like inventory tracking, 
           multi-channel sales integrations (including marketplaces and social media platforms), 
@@ -172,30 +165,32 @@ preload_image: /images/chip6.webp
       </div>
   
     </div>
-  </section> 
+  </div>
+</section>
   
 <!-- Detailed Product Features & Integrations Section -->
-<section class="py-14">
+<section class="section">
+  <div class="container-site">
     <div class="text-center mb-12">
         <div class="geometric-heading-container">
             <h2 class="geometric-heading">eCommerce Features & Integrations</h2>
         </div>
-        <p class="text-gray-600 mt-2">Explore the powerful features and seamless integrations we offer in our eCommerce solutions to make your online store stand out.</p>
+        <p class="lead mt-3 max-w-2xl mx-auto">Explore the powerful features and seamless integrations we offer in our eCommerce solutions to make your online store stand out.</p>
     </div>
 
-    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         <!-- Feature Card 1: Product Management -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="card card-hover overflow-hidden">
             <div class="p-6">
                 <div class="flex items-center mb-4">
-                    <h3 class="ml-4 text-xl font-semibold text-gray-800">Product Management</h3>
+                    <h3 class="text-xl font-semibold text-gray-900">Product Management</h3>
                 </div>
                 <p class="text-gray-600 mb-4">Efficiently manage your entire product catalog, from adding new products to organizing categories, handling stock levels, and updating pricing details—all from an easy-to-use dashboard.</p>
                 
                 <!-- Half-Hour Line Divider -->
-                <hr class="border-t-2 border-gray-300 my-4 w-1/2 mx-auto">
+                <hr class="border-t-2 border-brand-100 my-4 w-1/2 mx-auto">
                 
-                <ul class="list-disc pl-5 text-gray-600">
+                <ul class="list-disc marker:text-brand-500 pl-5 space-y-1 text-gray-600">
                     <li>Bulk product import/export</li>
                     <li>Category and tag management</li>
                     <li>Inventory tracking and stock alerts</li>
@@ -205,17 +200,17 @@ preload_image: /images/chip6.webp
         </div>
 
         <!-- Feature Card 2: Payment Gateway Integration -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="card card-hover overflow-hidden">
             <div class="p-6">
                 <div class="flex items-center mb-4">
-                    <h3 class="ml-4 text-xl font-semibold text-gray-800">Payment Gateway Integration</h3>
+                    <h3 class="text-xl font-semibold text-gray-900">Payment Gateway Integration</h3>
                 </div>
                 <p class="text-gray-600 mb-4">Accept payments securely with integrated gateways like PayFast, Peach Payments, Yoco, Ozow, PayFlex, and more. Enable your customers to pay easily and confidently, with support for multiple currencies and payment methods.</p>
                 
                 <!-- Half-Hour Line Divider -->
-                <hr class="border-t-2 border-gray-300 my-4 w-1/2 mx-auto">
+                <hr class="border-t-2 border-brand-100 my-4 w-1/2 mx-auto">
                 
-                <ul class="list-disc pl-5 text-gray-600">
+                <ul class="list-disc marker:text-brand-500 pl-5 space-y-1 text-gray-600">
                     <li>PayFast, Peach Payments, Yoco, Ozow, PayFlex, and other gateways</li>
                     <li>Secure, PCI-compliant payments</li>
                     <li>Order tracking and payment processing</li>
@@ -224,19 +219,19 @@ preload_image: /images/chip6.webp
         </div>
 
         <!-- Feature Card 3: Third party -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="card card-hover overflow-hidden">
             <div class="p-6">
                 <!-- Card Header -->
                 <div class="flex items-center mb-4">
-                    <h3 class="ml-4 text-xl font-semibold text-gray-800">Third-Party Platforms</h3>
+                    <h3 class="text-xl font-semibold text-gray-900">Third-Party Platforms</h3>
                 </div>
                 <p class="text-gray-600 mb-4">Easily integrate with top eCommerce platforms that provide everything from product management to checkout and payment processing.</p>
                                 
                 <!-- Half-Hour Line Divider -->
-                <hr class="border-t-2 border-gray-300 my-4 w-1/2 mx-auto">
+                <hr class="border-t-2 border-brand-100 my-4 w-1/2 mx-auto">
                 
                 <!-- Bullet Points of Apps and Brief Descriptions -->
-                <ul class="list-disc pl-5 text-gray-600">
+                <ul class="list-disc marker:text-brand-500 pl-5 space-y-1 text-gray-600">
                     <li>Shopify and WordPress</li>
                     <li>Quick store setup with intuitive tools and templates.</li>
                     <li>Scalable platforms for businesses of all sizes.</li>                    
@@ -246,17 +241,17 @@ preload_image: /images/chip6.webp
         </div>
 
         <!-- Feature Card 4: Shipping Configuration -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="card card-hover overflow-hidden">
             <div class="p-6">
                 <div class="flex items-center mb-4">
-                    <h3 class="ml-4 text-xl font-semibold text-gray-800">Shipping Configuration</h3>
+                    <h3 class="text-xl font-semibold text-gray-900">Shipping Configuration</h3>
                 </div>
                 <p class="text-gray-600 mb-4">Offer various shipping options for your customers, including flat-rate, weight-based, and location-based shipping. Integrate with shipping carriers like The Courier Guy and Aramex for real-time shipping rates and tracking.</p>
                 
                 <!-- Half-Hour Line Divider -->
-                <hr class="border-t-2 border-gray-300 my-4 w-1/2 mx-auto">
+                <hr class="border-t-2 border-brand-100 my-4 w-1/2 mx-auto">
                 
-                <ul class="list-disc pl-5 text-gray-600">
+                <ul class="list-disc marker:text-brand-500 pl-5 space-y-1 text-gray-600">
                     <li>Custom shipping rates by weight or location</li>
                     <li>Real-time shipping rates from carriers</li>
                     <li>Automatic order tracking updates</li>
@@ -266,17 +261,17 @@ preload_image: /images/chip6.webp
         </div>
 
         <!-- Feature Card 5: Email Marketing Automation -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="card card-hover overflow-hidden">
             <div class="p-6">
                 <div class="flex items-center mb-4">
-                    <h3 class="ml-4 text-xl font-semibold text-gray-800">Email Marketing Automation</h3>
+                    <h3 class="text-xl font-semibold text-gray-900">Email Marketing Automation</h3>
                 </div>
                 <p class="text-gray-600 mb-4">Engage with customers through automated email campaigns such as abandoned cart recovery, order confirmation, promotions, and product recommendations based on purchase history.</p>
                 
                 <!-- Half-Hour Line Divider -->
-                <hr class="border-t-2 border-gray-300 my-4 w-1/2 mx-auto">
+                <hr class="border-t-2 border-brand-100 my-4 w-1/2 mx-auto">
                 
-                <ul class="list-disc pl-5 text-gray-600">
+                <ul class="list-disc marker:text-brand-500 pl-5 space-y-1 text-gray-600">
                     <li>Automated abandoned cart emails</li>
                     <li>Personalized product recommendations</li>
                     <li>Order confirmation and shipping updates</li>
@@ -286,17 +281,17 @@ preload_image: /images/chip6.webp
         </div>
 
         <!-- Feature Card 6: Analytics & Reporting -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="card card-hover overflow-hidden">
             <div class="p-6">
                 <div class="flex items-center mb-4">
-                    <h3 class="ml-4 text-xl font-semibold text-gray-800">Analytics & Reporting</h3>
+                    <h3 class="text-xl font-semibold text-gray-900">Analytics & Reporting</h3>
                 </div>
                 <p class="text-gray-600 mb-4">Gain valuable insights into your eCommerce performance with built-in analytics tools. Track sales, product performance, customer behavior, and more to make data-driven decisions.</p>
                 
                 <!-- Half-Hour Line Divider -->
-                <hr class="border-t-2 border-gray-300 my-4 w-1/2 mx-auto">
+                <hr class="border-t-2 border-brand-100 my-4 w-1/2 mx-auto">
                 
-                <ul class="list-disc pl-5 text-gray-600">
+                <ul class="list-disc marker:text-brand-500 pl-5 space-y-1 text-gray-600">
                     <li>Facebook Pixel and Google Analytics</li>
                     <li>Real-time sales tracking</li>
                     <li>Product and category performance reports</li>
@@ -305,14 +300,15 @@ preload_image: /images/chip6.webp
             </div>
         </div>
     </div>
+  </div>
 </section>
 
 <!-- Ecommerce CTA -->
-<section class="py-12 md:py-24 bg-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class="section bg-white">
+  <div class="container-site">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
       <div class="text-left">
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
           Launch <span class="relative inline-block">
             Your Store
             <svg class="absolute -bottom-1 sm:-bottom-2 left-0 w-full" height="3" viewBox="0 0 200 4" fill="none"
@@ -322,18 +318,18 @@ preload_image: /images/chip6.webp
             </svg>
           </span> Online
         </h2>
-        <p class="text-base sm:text-lg text-gray-600 mb-6">
+        <p class="lead mb-6">
           We create seamless eCommerce websites designed to sell and scale.
         </p>
       </div>
-      <div class="bg-blue-50 rounded-2xl p-6 sm:p-8">
-        <h3 class="text-lg sm:text-xl font-semibold text-gray-800 mb-4">Get Your Free Store Demo</h3>
+      <div class="card p-6 sm:p-8 shadow-lg">
+        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-5">Get Your Free Store Demo</h3>
         <form action="https://formspree.io/f/xdkdqnwo" method="POST" class="space-y-4 cta-form" data-fbevent="CompleteRegistration">
           <input type="hidden" name="subject" value="New Ecommerce Lead">
-          <input type="text" name="name" placeholder="Your Name"  class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
-          <input type="email" name="email" placeholder="Your Email"  class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
-          <textarea name="products" placeholder="What type of products will you sell?" rows="3" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none" required></textarea>
-          <button type="submit" class="w-full bg-blue-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+          <input type="text" name="name" placeholder="Your Name"  class="input" required>
+          <input type="email" name="email" placeholder="Your Email"  class="input" required>
+          <textarea name="products" placeholder="What type of products will you sell?" rows="3" class="input" required></textarea>
+          <button type="submit" class="btn-primary w-full">
             Request Demo
           </button>
         </form>

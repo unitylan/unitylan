@@ -6,63 +6,18 @@ permalink: /blog/
 preload_image: /images/form2.webp
 body_class: bg-gray-50
 ---
-<!-- Scripts -->
-<script>
-    // Mobile Menu Toggle
-    const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
-    const mobileMenu = document.getElementById("mobile-menu");
-    const mobileMenuClose = document.getElementById("mobile-menu-close");
-
-    mobileMenuToggle.addEventListener("click", () => {
-        mobileMenu.style.transform = "translateX(0)";
-    });
-
-    mobileMenuClose.addEventListener("click", () => {
-        mobileMenu.style.transform = "translateX(100%)";
-    });
-
-    // Accordion functionality for Services in Drawer
-    const servicesHeading = document.getElementById("services-heading");
-    const servicesSubheadings = document.getElementById("services-subheadings");
-    const servicesIcon = servicesHeading.querySelector("svg");
-
-    servicesHeading.addEventListener('click', () => {
-        // Toggle the visibility of the subheadings
-        servicesSubheadings.classList.toggle('hidden');
-
-        // Toggle the arrow direction
-        if (servicesSubheadings.classList.contains('hidden')) {
-            servicesIcon.style.transform = "rotate(0deg)"; // Point down
-        } else {
-            servicesIcon.style.transform = "rotate(180deg)"; // Point up
-        }
-    });
-</script>
-
-<!-- Hero Section -->
-<section class="relative bg-cover bg-center h-[450px] flex items-center justify-center text-center" style="background-image: url('/images/form2.webp');">
-    <!-- Dark Overlay -->
-    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
-
-    <!-- Content -->
-    <div class="relative z-10 text-white px-4 md:px-12">
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
-            Insights & Innovation.<br class="hidden sm:inline"> 
-            Your Digital Growth Guide.
-        </h1>
-        <p class="text-sm sm:text-base md:text-lg mt-3 mb-6 max-w-xl mx-auto">
-            Discover expert insights on web development, digital marketing, and business technology trends to accelerate your online success.
-        </p>
-    </div>
-</section>
+{% include page-hero.html
+    image='/images/form2.webp'
+    title='Insights & Innovation.<br class="hidden sm:inline"> Your Digital Growth Guide.'
+    text='Discover expert insights on web development, digital marketing, and business technology trends to accelerate your online success.' %}
 
 <!-- Blog Categories Section -->
-<section class="py-12 px-4 bg-gray-50">
-    <div class="max-w-7xl mx-auto">
+<section class="section-alt">
+    <div class="container-site">
         <div class="geometric-heading-container">
             <h2 class="geometric-heading">Explore Topics</h2>
         </div>
-        <p class="text-gray-600 text-center mt-3 text-sm">
+        <p class="lead text-center mt-3 max-w-2xl mx-auto">
             Dive into our curated content across key digital business areas
         </p>
 
@@ -70,44 +25,44 @@ body_class: bg-gray-50
         <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <!-- Web Development -->
             {%- assign topic_posts = site.posts | where: "topic", "web-development" %}
-            <button type="button" data-topic-filter="web-development" data-topic-name="Web Development" aria-controls="articles-grid" class="text-left bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+            <button type="button" data-topic-filter="web-development" data-topic-name="Web Development" aria-controls="articles-grid" class="text-left card card-hover p-6 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 aria-pressed:ring-2 aria-pressed:ring-blue-500">
+                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
                     <i class="fas fa-code text-blue-600 text-xl" aria-hidden="true"></i>
                 </div>
-                <h3 class="text-lg font-semibold text-gray-800 mb-2">Web Development</h3>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Web Development</h3>
                 <p class="text-gray-600 text-sm">Latest trends, frameworks, and best practices in modern web development</p>
                 <div class="mt-4 text-blue-600 text-sm font-medium">{{ topic_posts.size }} {% if topic_posts.size == 1 %}Article{% else %}Articles{% endif %}</div>
             </button>
 
             <!-- Digital Marketing -->
             {%- assign topic_posts = site.posts | where: "topic", "digital-marketing" %}
-            <button type="button" data-topic-filter="digital-marketing" data-topic-name="Digital Marketing" aria-controls="articles-grid" class="text-left bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-green-500">
-                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+            <button type="button" data-topic-filter="digital-marketing" data-topic-name="Digital Marketing" aria-controls="articles-grid" class="text-left card card-hover p-6 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 aria-pressed:ring-2 aria-pressed:ring-green-500">
+                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-4">
                     <i class="fas fa-chart-line text-green-600 text-xl" aria-hidden="true"></i>
                 </div>
-                <h3 class="text-lg font-semibold text-gray-800 mb-2">Digital Marketing</h3>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Digital Marketing</h3>
                 <p class="text-gray-600 text-sm">SEO strategies, social media tips, and conversion optimization techniques</p>
                 <div class="mt-4 text-green-600 text-sm font-medium">{{ topic_posts.size }} {% if topic_posts.size == 1 %}Article{% else %}Articles{% endif %}</div>
             </button>
 
             <!-- E-commerce -->
             {%- assign topic_posts = site.posts | where: "topic", "ecommerce" %}
-            <button type="button" data-topic-filter="ecommerce" data-topic-name="E-commerce" aria-controls="articles-grid" class="text-left bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-500">
-                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+            <button type="button" data-topic-filter="ecommerce" data-topic-name="E-commerce" aria-controls="articles-grid" class="text-left card card-hover p-6 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 aria-pressed:ring-2 aria-pressed:ring-purple-500">
+                <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4">
                     <i class="fas fa-shopping-cart text-purple-600 text-xl" aria-hidden="true"></i>
                 </div>
-                <h3 class="text-lg font-semibold text-gray-800 mb-2">E-commerce</h3>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">E-commerce</h3>
                 <p class="text-gray-600 text-sm">Online store optimization, payment solutions, and customer experience</p>
                 <div class="mt-4 text-purple-600 text-sm font-medium">{{ topic_posts.size }} {% if topic_posts.size == 1 %}Article{% else %}Articles{% endif %}</div>
             </button>
 
             <!-- Business Tips -->
             {%- assign topic_posts = site.posts | where: "topic", "business" %}
-            <button type="button" data-topic-filter="business" data-topic-name="Business Tips" aria-controls="articles-grid" class="text-left bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-orange-500">
-                <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+            <button type="button" data-topic-filter="business" data-topic-name="Business Tips" aria-controls="articles-grid" class="text-left card card-hover p-6 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 aria-pressed:ring-2 aria-pressed:ring-orange-500">
+                <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-4">
                     <i class="fas fa-lightbulb text-orange-600 text-xl" aria-hidden="true"></i>
                 </div>
-                <h3 class="text-lg font-semibold text-gray-800 mb-2">Business Tips</h3>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Business Tips</h3>
                 <p class="text-gray-600 text-sm">Growth strategies, productivity hacks, and industry insights</p>
                 <div class="mt-4 text-orange-600 text-sm font-medium">{{ topic_posts.size }} {% if topic_posts.size == 1 %}Article{% else %}Articles{% endif %}</div>
             </button>
@@ -116,24 +71,24 @@ body_class: bg-gray-50
 </section>
 
 <!-- Featured Article Section -->
-<section class="py-12 px-4 bg-white">
-    <div class="max-w-7xl mx-auto">
+<section class="section bg-white">
+    <div class="container-site">
         <div class="geometric-heading-container">
             <h2 class="geometric-heading">Featured Article</h2>
         </div>
-        <p class="text-gray-600 text-center mt-3 text-sm">
+        <p class="lead text-center mt-3 max-w-2xl mx-auto">
             Our latest insights and expert analysis
         </p>
 
         <!-- Featured Article Card (the post marked `featured: true`, else the newest) -->
         {%- assign featured = site.posts | where: "featured", true | first | default: site.posts.first %}
-        <div class="mt-12 bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div class="mt-12 card shadow-lg overflow-hidden">
             <div class="grid grid-cols-1 lg:grid-cols-2">
                 <!-- Image -->
                 <div class="relative h-64 lg:h-auto">
                     <img src="{{ featured.image }}" alt="{{ featured.title | escape }}" class="w-full h-full object-cover">
                     <div class="absolute top-4 left-4">
-                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium">Featured</span>
+                        <span class="bg-brand-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-md">Featured</span>
                     </div>
                 </div>
                 
@@ -143,7 +98,7 @@ body_class: bg-gray-50
                         <span class="{{ featured.badge_class | default: 'bg-blue-100 text-blue-600' }} px-2 py-1 rounded-full mr-3">{{ featured.category }}</span>
                         <span>{{ featured.date | date: "%B %-d, %Y" }}</span>
                     </div>
-                    <h3 class="text-2xl lg:text-3xl font-bold text-gray-800 mb-4">
+                    <h3 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
                         {{ featured.title }}
                     </h3>
                     <p class="text-gray-600 mb-6 leading-relaxed">
@@ -154,7 +109,7 @@ body_class: bg-gray-50
                             <i class="fas fa-clock mr-2" aria-hidden="true"></i>
                             <span>{{ featured.read_time }} min read</span>
                         </div>
-                        <a href="{{ featured.url }}" class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                        <a href="{{ featured.url }}" class="btn-primary px-5 py-2.5 text-sm">
                             Read More<span class="sr-only">: {{ featured.title }}</span>
                         </a>
                     </div>
@@ -165,37 +120,37 @@ body_class: bg-gray-50
 </section>
 
 <!-- Latest Articles Grid -->
-<section class="py-12 px-4 bg-gray-50">
-    <div class="max-w-7xl mx-auto">
+<section class="section-alt">
+    <div class="container-site">
         <div class="geometric-heading-container">
             <h2 class="geometric-heading">Latest Articles</h2>
         </div>
-        <p class="text-gray-600 text-center mt-3 text-sm">
+        <p class="lead text-center mt-3 max-w-2xl mx-auto">
             Stay updated with our newest content
         </p>
 
         <!-- Shown while a topic filter is active -->
         <div id="topic-filter-status" class="hidden mt-8 text-center text-sm text-gray-600" aria-live="polite">
             Showing <span id="topic-filter-name" class="font-semibold text-gray-800"></span> articles ·
-            <button type="button" id="topic-filter-clear" class="text-blue-600 hover:text-blue-800 underline">Show all</button>
+            <button type="button" id="topic-filter-clear" class="text-brand-600 hover:text-brand-700 underline">Show all</button>
         </div>
 
         <!-- Articles Grid (generated from _posts/; the featured post only appears here when filtering) -->
         <div id="articles-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {%- for post in site.posts %}
-            <article data-topic="{{ post.topic }}"{% if post.url == featured.url %} data-featured hidden{% endif %} class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+            <article data-topic="{{ post.topic }}"{% if post.url == featured.url %} data-featured hidden{% endif %} class="card card-hover overflow-hidden flex flex-col">
                 <div class="relative">
                     <img src="{{ post.image }}" alt="{{ post.title | escape }}" class="w-full h-48 object-cover" loading="lazy">
                     <div class="absolute top-4 left-4">
                         <span class="{{ post.badge_class | default: 'bg-blue-100 text-blue-600' }} px-2 py-1 rounded-full text-sm font-medium">{{ post.category }}</span>
                     </div>
                 </div>
-                <div class="p-6">
+                <div class="p-6 flex flex-col flex-1">
                     <div class="text-sm text-gray-500 mb-2">{{ post.date | date: "%B %-d, %Y" }}</div>
-                    <h3 class="text-xl font-semibold text-gray-800 mb-3">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3 leading-snug">
                         {{ post.title }}
                     </h3>
-                    <p class="text-gray-600 mb-4">
+                    <p class="text-gray-600 mb-5 flex-1">
                         {{ post.description }}
                     </p>
                     <div class="flex items-center justify-between">
@@ -203,7 +158,7 @@ body_class: bg-gray-50
                             <i class="fas fa-clock mr-2" aria-hidden="true"></i>
                             <span>{{ post.read_time }} min read</span>
                         </div>
-                        <a href="{{ post.url }}" class="text-blue-600 hover:text-blue-800 font-medium">Read More<span class="sr-only">: {{ post.title }}</span> →</a>
+                        <a href="{{ post.url }}" class="text-brand-600 hover:text-brand-700 font-semibold">Read More<span class="sr-only">: {{ post.title }}</span> →</a>
                     </div>
                 </div>
             </article>

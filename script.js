@@ -83,8 +83,16 @@ function filterPortfolio(category) {
     const empty = document.getElementById("portfolio-empty");
     if (empty) empty.classList.toggle("hidden", shown > 0);
     
-    document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("bg-blue-600", "text-white", "scale-105"));
-    document.getElementById(category + "-btn").classList.add("bg-blue-600", "text-white", "scale-105");
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        const active = btn.id === category + "-btn";
+        btn.classList.toggle("bg-brand-500", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("ring-brand-500", active);
+        btn.classList.toggle("bg-white", !active);
+        btn.classList.toggle("text-gray-700", !active);
+        btn.classList.toggle("ring-gray-200", !active);
+        btn.setAttribute("aria-pressed", String(active));
+    });
 }
 
 // Project data stored in JS
@@ -135,8 +143,8 @@ function openPopup(projectId) {
 
 const modalContent = document.getElementById("modalContent");
 modalContent.innerHTML = `
-    <div class="p-4 sm:p-6 max-h-screen ">
-        <h2 class="text-xl sm:text-2xl font-bold mb-2">${project.title}</h2>
+    <div class="p-2 sm:p-4 text-left">
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3">${project.title}</h2>
         <p class="text-gray-700 mb-4 text-sm sm:text-base">${project.overview}</p>
 
         <h3 class="font-semibold text-lg sm:text-xl mt-4">Behind the Scenes</h3>
@@ -153,11 +161,11 @@ modalContent.innerHTML = `
         <p class="text-gray-700 text-left mb-4 text-sm sm:text-base">${project.challenges}</p>
 
         <h3 class="font-semibold text-lg sm:text-xl mt-4">Screenshots / Demo</h3>
-        ${project.screenshots.map(img => `<img src="${img.src}" alt="${img.alt}" class="w-full h-auto rounded-lg mb-4">`).join("")}
+        ${project.screenshots.map(img => `<img src="${img.src}" alt="${img.alt}" class="w-full h-auto rounded-xl ring-1 ring-gray-900/5 mb-4">`).join("")}
 
         <div class="flex flex-wrap items-center gap-2 mb-4">
             ${project.links.map(link => `
-                <a href="${link.url}" class="text-blue-600 hover:underline inline-flex items-center mr-4" target="_blank">
+                <a href="${link.url}" class="text-brand-600 font-semibold hover:underline inline-flex items-center mr-4" target="_blank" rel="noopener">
                     ${link.text}
                     <svg class="w-4 h-4 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
@@ -166,7 +174,7 @@ modalContent.innerHTML = `
             `).join("")}
         </div>
 
-        <button class="mt-4 w-full sm:w-auto px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-700" onclick="closePopup()">Close</button>
+        <button type="button" class="btn-primary mt-4 w-full sm:w-auto" onclick="closePopup()">Close</button>
     </div>
 `;
 
@@ -214,7 +222,7 @@ function renderFAQs(faqs, containerId, prefix) {
         const faqId = `${prefix}-faq-answer-${index}`; // Unique ID
 
         const faqItem = document.createElement('div');
-        faqItem.classList.add('mb-4', 'p-4', 'bg-white', 'rounded-lg', 'shadow-md');
+        faqItem.classList.add('mb-4', 'p-5', 'bg-white', 'rounded-2xl', 'ring-1', 'ring-gray-900/5', 'shadow-sm');
 
         // Create the FAQ question header
         const faqHeader = document.createElement('h3');
@@ -223,7 +231,7 @@ function renderFAQs(faqs, containerId, prefix) {
 
         // Create the "+" icon
         const icon = document.createElement('span');
-        icon.classList.add('text-blue-600', 'text-2xl');
+        icon.classList.add('text-brand-500', 'text-2xl');
         icon.innerHTML = "+"; // Default icon
 
         faqHeader.innerHTML = faq.question;
@@ -233,7 +241,7 @@ function renderFAQs(faqs, containerId, prefix) {
         // Create the FAQ answer
         const faqAnswer = document.createElement('p');
         faqAnswer.id = faqId;
-        faqAnswer.classList.add('text-gray-600', 'mt-2', 'hidden'); // Start hidden
+        faqAnswer.classList.add('text-gray-600', 'mt-3', 'leading-relaxed', 'hidden'); // Start hidden
 
         faqAnswer.innerText = faq.answer;
 
@@ -266,12 +274,13 @@ function showFAQContent(contentType, clickedButton) {
 
     // Remove active class from all buttons
     document.querySelectorAll('.faq-btn').forEach(button => {
-        button.classList.remove('bg-blue-500', 'text-white');
+        button.classList.remove('bg-brand-500', 'text-white');
         button.classList.add('text-gray-800'); // Reset to default color
     });
 
-    // Highlight the clicked button
-    clickedButton.classList.add('bg-blue-500', 'text-white'); // Active button style
+    // Highlight the clicked button (drop the default colour so white text wins)
+    clickedButton.classList.remove('text-gray-800');
+    clickedButton.classList.add('bg-brand-500', 'text-white'); // Active button style
 
     // Render FAQ content dynamically
     if (contentType === 'web-dev') {
@@ -289,8 +298,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!webDevBtn || !mobileWebDevBtn) return; // page has no FAQ section
     
     // Set initial active state
-    webDevBtn.classList.add('bg-blue-500', 'text-white');
-    mobileWebDevBtn.classList.add('bg-blue-500', 'text-white');
+    [webDevBtn, mobileWebDevBtn].forEach(btn => {
+        btn.classList.remove('text-gray-800');
+        btn.classList.add('bg-brand-500', 'text-white');
+    });
     
     // Hide all FAQ sections first
     document.querySelectorAll('.faq-content').forEach(content => {

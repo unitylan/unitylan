@@ -21,14 +21,14 @@
 }
 
 /* Ensure "Services" aligns properly with other menu items */
-.group {
+#site-header .group {
     display: flex;
     align-items: center; /* Keeps it vertically centered */
     position: relative;
 }
 
 /* Adjust the "Services" text */
-.group > a {
+#site-header .group > a {
     display: flex;
     align-items: center;
     padding: 8px 0; /* Match padding with other nav items */
@@ -36,13 +36,13 @@
 }
 
 /* Keep dropdown open while hovering */
-.group:hover > ul,
-.group:focus-within > ul {
+#site-header .group:hover > ul,
+#site-header .group:focus-within > ul {
     display: block;
 }
 
 /* Dropdown menu fix */
-.group ul {
+#site-header .group ul {
     display: none;
     position: absolute;
     left: 0;
@@ -61,8 +61,8 @@
 }
 
 /* Keep dropdown visible for a short time after hover */
-.group:hover ul,
-.group:focus-within ul {
+#site-header .group:hover ul,
+#site-header .group:focus-within ul {
     display: block;
     pointer-events: auto;
     opacity: 1;
@@ -70,7 +70,7 @@
 }
 
 /* Extend hover area below the dropdown */
-.group ul::before {
+#site-header .group ul::before {
     content: "";
     position: absolute;
     top: -10px;

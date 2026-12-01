@@ -3,14 +3,14 @@ layout: default
 ---
 {%- assign post_url = page.url | prepend: site.url -%}
 <section class="pt-[112px] lg:pt-[152px] pb-12 md:pb-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="container-site">
         <!-- Breadcrumbs -->
         <nav aria-label="Breadcrumb" class="mb-6 text-sm text-gray-600">
             <ol class="flex items-center gap-2">
-                <li><a href="/" class="hover:text-gray-900">Home</a></li>
-                <li>/</li>
-                <li><a href="/blog/" class="hover:text-gray-900">News</a></li>
-                <li>/</li>
+                <li><a href="/" class="hover:text-brand-600">Home</a></li>
+                <li class="text-gray-300" aria-hidden="true">/</li>
+                <li><a href="/blog/" class="hover:text-brand-600">News</a></li>
+                <li class="text-gray-300" aria-hidden="true">/</li>
                 <li class="text-gray-800 line-clamp-1" aria-current="page">{{ page.title }}</li>
             </ol>
         </nav>
@@ -19,11 +19,11 @@ layout: default
             <!-- Main Article -->
             <article id="article-container" class="lg:col-span-8">
                 <div class="mb-8">
-                    <img src="{{ page.image }}" alt="{{ page.title | escape }}" class="rounded-2xl w-full h-64 md:h-80 object-cover shadow-lg">
+                    <img src="{{ page.image }}" alt="{{ page.title | escape }}" class="rounded-3xl w-full h-64 md:h-96 object-cover shadow-lg ring-1 ring-gray-900/5">
                 </div>
                 <!-- Each item stays on one line; items wrap as whole units on small screens -->
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-500 mb-6">
-                    <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-medium">{{ page.category }}</span>
+                    <span class="{{ page.badge_class | default: 'bg-brand-100 text-brand-600' }} px-3 py-1 rounded-full text-sm font-medium">{{ page.category }}</span>
                     <span class="whitespace-nowrap">
                         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
                         {%- if page.last_modified_at %} (updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %-d, %Y" }}</time>){% endif %}
@@ -31,15 +31,15 @@ layout: default
                     <span class="whitespace-nowrap"><i class="fas fa-user mr-1" aria-hidden="true"></i>{{ page.author | default: "UNITYLAN" }}</span>
                     <span class="whitespace-nowrap"><i class="fas fa-clock mr-1" aria-hidden="true"></i>{{ page.read_time }} min read</span>
                 </div>
-                <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">{{ page.title }}</h1>
-                <div id="blog-content" class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
+                <h1 class="text-3xl md:text-5xl font-bold text-gray-900 leading-tight mb-8">{{ page.title }}</h1>
+                <div id="blog-content" class="max-w-[70ch] text-lg text-gray-700 leading-relaxed">
 {{ content }}
                 </div>
 
                 <!-- Tags -->
                 <div class="mt-10 flex flex-wrap gap-2">
                     {%- for tag in page.tags %}
-                    <span class="inline-block bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">#{{ tag }}</span>
+                    <span class="inline-block bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm">#{{ tag }}</span>
                     {%- endfor %}
                 </div>
 
@@ -47,12 +47,12 @@ layout: default
                 <div class="mt-12 pt-8 border-t border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         {%- if page.previous %}
-                        <a href="{{ page.previous.url }}" class="group inline-flex items-center text-blue-600 hover:text-blue-800"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>{{ page.previous.title }}</a>
+                        <a href="{{ page.previous.url }}" class="inline-flex items-center font-medium text-brand-600 hover:text-brand-700"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>{{ page.previous.title }}</a>
                         {%- endif %}
                     </div>
                     <div class="text-right">
                         {%- if page.next %}
-                        <a href="{{ page.next.url }}" class="group inline-flex items-center text-blue-600 hover:text-blue-800">{{ page.next.title }}<svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></a>
+                        <a href="{{ page.next.url }}" class="inline-flex items-center font-medium text-brand-600 hover:text-brand-700">{{ page.next.title }}<svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></a>
                         {%- endif %}
                     </div>
                 </div>
@@ -63,14 +63,14 @@ layout: default
                 {%- assign related = site.posts | where_exp: "p", "p.url != page.url" -%}
                 {%- endif %}
                 <div class="mt-14">
-                    <h2 class="text-xl font-semibold mb-4">Related Posts</h2>
+                    <h2 class="text-xl font-semibold text-gray-900 mb-5">Related Posts</h2>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         {%- for r in related limit: 2 %}
-                        <a href="{{ r.url }}" class="block bg-white rounded-xl shadow hover:shadow-md transition overflow-hidden">
+                        <a href="{{ r.url }}" class="block card card-hover overflow-hidden">
                             <img src="{{ r.image }}" alt="{{ r.title | escape }}" class="w-full h-36 object-cover" loading="lazy">
                             <div class="p-4">
                                 <div class="text-xs text-gray-500 mb-1">{{ r.date | date: "%B %-d, %Y" }}</div>
-                                <div class="font-semibold text-gray-800 line-clamp-2">{{ r.title }}</div>
+                                <div class="font-display font-semibold text-gray-900 line-clamp-2">{{ r.title }}</div>
                             </div>
                         </a>
                         {%- endfor %}
@@ -80,22 +80,24 @@ layout: default
 
             <!-- Sidebar -->
             <aside class="lg:col-span-4 lg:pt-2">
+              <div class="lg:sticky lg:top-28">
                 <!-- Share -->
-                <div class="bg-gray-50 rounded-xl p-5 mb-6">
-                    <h2 class="text-sm font-semibold text-gray-800 mb-3">Share</h2>
+                <div class="card p-5 mb-6">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-900 mb-3">Share</h2>
                     <div class="flex items-center gap-3 text-gray-600 text-xl">
-                        <a href="https://twitter.com/intent/tweet?url={{ post_url | url_encode }}&text={{ page.title | url_encode }}" aria-label="Share on X (Twitter)" class="hover:text-blue-500 transition" target="_blank" rel="noopener"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
-                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ post_url | url_encode }}" aria-label="Share on Facebook" class="hover:text-blue-700 transition" target="_blank" rel="noopener"><i class="fab fa-facebook" aria-hidden="true"></i></a>
-                        <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ post_url | url_encode }}&title={{ page.title | url_encode }}" aria-label="Share on LinkedIn" class="hover:text-blue-600 transition" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                        <a href="https://twitter.com/intent/tweet?url={{ post_url | url_encode }}&text={{ page.title | url_encode }}" aria-label="Share on X (Twitter)" class="hover:text-brand-500 transition" target="_blank" rel="noopener"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ post_url | url_encode }}" aria-label="Share on Facebook" class="hover:text-brand-500 transition" target="_blank" rel="noopener"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                        <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ post_url | url_encode }}&title={{ page.title | url_encode }}" aria-label="Share on LinkedIn" class="hover:text-brand-500 transition" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
                         <button id="share-copy" type="button" data-url="{{ post_url }}" aria-label="Copy link" class="hover:text-gray-900 transition"><i class="fas fa-link" aria-hidden="true"></i></button>
                     </div>
                 </div>
 
                 <!-- Table of Contents -->
-                <div class="bg-gray-50 rounded-xl p-5 mb-6">
-                    <h2 class="text-sm font-semibold text-gray-800 mb-3">On this page</h2>
+                <div class="card p-5 mb-6">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-900 mb-3">On this page</h2>
                     <nav id="toc" aria-label="Table of contents" class="text-sm space-y-2"></nav>
                 </div>
+              </div>
             </aside>
         </div>
     </div>
@@ -120,15 +122,15 @@ layout: default
   // Consistent article styling (posts are written as plain HTML) and the table of contents.
   (function (root) {
     if (!root) return;
-    root.querySelectorAll('h2').forEach(h => h.classList.add('mt-8','mb-3','text-2xl','font-semibold','text-gray-900','scroll-mt-36'));
+    root.querySelectorAll('h2').forEach(h => h.classList.add('mt-10','mb-3','text-2xl','font-semibold','text-gray-900','scroll-mt-36'));
     root.querySelectorAll('h3').forEach(h => h.classList.add('mt-6','mb-2','text-xl','font-semibold','text-gray-900','scroll-mt-36'));
     root.querySelectorAll('p').forEach(p => p.classList.add('mb-4','leading-relaxed','text-gray-700'));
     root.querySelectorAll('ul').forEach(ul => ul.classList.add('my-4','pl-5','space-y-2','list-disc'));
     root.querySelectorAll('ol').forEach(ol => ol.classList.add('my-4','pl-5','space-y-2','list-decimal'));
     root.querySelectorAll('li').forEach(li => li.classList.add('leading-relaxed'));
-    root.querySelectorAll('a').forEach(a => a.classList.add('text-blue-600','hover:text-blue-800','underline-offset-2','hover:underline'));
-    root.querySelectorAll('img').forEach(img => img.classList.add('rounded-xl','shadow','my-6'));
-    root.querySelectorAll('blockquote').forEach(bq => bq.classList.add('border-l-4','border-blue-200','pl-4','italic','text-gray-600','bg-gray-50','py-2','rounded-r','my-6'));
+    root.querySelectorAll('a').forEach(a => a.classList.add('text-brand-600','hover:text-brand-700','underline','decoration-brand-500/30','underline-offset-2','hover:decoration-brand-500'));
+    root.querySelectorAll('img').forEach(img => img.classList.add('rounded-2xl','shadow','ring-1','ring-gray-900/5','my-6'));
+    root.querySelectorAll('blockquote').forEach(bq => bq.classList.add('border-l-4','border-brand-500','pl-4','italic','text-gray-600','bg-gray-50','py-2','rounded-r','my-6'));
     root.querySelectorAll('pre').forEach(pre => pre.classList.add('bg-gray-900','text-gray-100','rounded-lg','p-4','overflow-x-auto','my-6'));
     root.querySelectorAll('pre code').forEach(code => code.classList.add('bg-transparent','p-0'));
     root.querySelectorAll('code').forEach(code => {
@@ -142,7 +144,7 @@ layout: default
     headings.forEach((h, idx) => { if (!h.id) h.id = `section-${idx+1}`; });
     toc.innerHTML = headings.map(h => {
       const pad = h.tagName.toLowerCase() === 'h3' ? 'pl-4' : '';
-      return `<a href="#${h.id}" class="block ${pad} text-gray-700 hover:text-blue-600">${h.textContent}</a>`;
+      return `<a href="#${h.id}" class="block ${pad} text-gray-600 hover:text-brand-600 transition-colors">${h.textContent}</a>`;
     }).join('');
 
     const copyBtn = document.getElementById('share-copy');
