@@ -24,6 +24,7 @@ defaults:
       og_type: article
 
 exclude:
+  - business-templates
   - .enola
   - "*.md"
   - Gemfile

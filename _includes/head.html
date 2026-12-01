@@ -1,8 +1,10 @@
+{%- comment -%} seo_title: optional shorter title for search results (keep under 60 characters); the page heading keeps page.title. {%- endcomment -%}
+{%- assign seo_title = page.seo_title | default: page.title -%}
 {%- assign canonical = page.url | replace: 'index.html', '' | prepend: site.url -%}
 {%- assign share_image = page.image | default: site.default_image | prepend: site.url -%}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ page.title }}</title>
+    <title>{{ seo_title }}</title>
     <meta name="description" content="{{ page.description }}">
     {%- unless page.canonical == false %}
     <link rel="canonical" href="{{ canonical }}">
@@ -15,12 +17,12 @@
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="{{ page.og_type | default: 'website' }}">
     <meta property="og:site_name" content="{{ site.site_name }}">
-    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:title" content="{{ seo_title }}">
     <meta property="og:description" content="{{ page.description }}">
     <meta property="og:url" content="{{ canonical }}">
     <meta property="og:image" content="{{ share_image }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ page.title }}">
+    <meta name="twitter:title" content="{{ seo_title }}">
     <meta name="twitter:description" content="{{ page.description }}">
     <meta name="twitter:image" content="{{ share_image }}">
 
@@ -31,9 +33,14 @@
     <link rel="manifest" href="/images/favicon_io/site.webmanifest">
 
     <!-- Stylesheets and External Libraries -->
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Deferred so it doesn't block the first paint; AOS.init waits for DOMContentLoaded in script.js -->
+    <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Icons load without blocking rendering -->
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"></noscript>
     <link rel="stylesheet" href="/assets/css/tailwind.css">
     <link rel="stylesheet" href="/styles.css">
     {%- if page.preload_image %}
@@ -96,6 +103,7 @@
       "description": "Web development, ecommerce, digital marketing and IT consulting in Pretoria.",
       "url": "{{ site.url }}",
       "logo": "{{ site.url }}/images/logo.png",
+      "priceRange": "R1,500+",
       "image": "{{ site.url }}{{ site.default_image }}",
       "email": "info@unitylan.co.za",
       "openingHoursSpecification": [

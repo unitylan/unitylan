@@ -1,0 +1,11 @@
+{
+  "name": "unitylan-business-templates",
+  "private": true,
+  "description": "Generates UnityLan's client Word templates",
+  "scripts": {
+    "build": "node build_templates.js"
+  },
+  "dependencies": {
+    "docx": "^9.16.2"
+  }
+}

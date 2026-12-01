@@ -1,0 +1,29 @@
+{%- comment -%}
+Newest blog posts for one topic, shown on the matching service page.
+  topic   a post `topic` value (web-development, ecommerce, digital-marketing, business)
+  title   optional heading
+{%- endcomment -%}
+{%- assign guides = site.posts | where: "topic", include.topic -%}
+{%- if guides.size > 0 %}
+<section class="section-alt">
+    <div class="container-site">
+        <div class="geometric-heading-container">
+            <h2 class="geometric-heading">{{ include.title | default: "Related Guides" }}</h2>
+        </div>
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {%- for post in guides limit: 3 %}
+            <a href="{{ post.url }}" class="card card-hover overflow-hidden flex flex-col">
+                <img src="{{ post.image }}" alt="" class="w-full h-44 object-cover" loading="lazy">
+                <div class="p-6 flex flex-col flex-1">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-500">{{ post.category }}</span>
+                    <h3 class="mt-2 text-lg font-semibold text-gray-900 leading-snug">{{ post.title }}</h3>
+                    <p class="mt-2 text-sm text-gray-600 flex-1">{{ post.description }}</p>
+                    <span class="mt-4 text-sm font-semibold text-brand-600">Read the guide →</span>
+                </div>
+            </a>
+            {%- endfor %}
+        </div>
+        <p class="mt-10 text-center"><a href="/blog/" class="btn-ghost text-brand-600 hover:text-brand-700">All guides →</a></p>
+    </div>
+</section>
+{%- endif %}

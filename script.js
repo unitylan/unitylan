@@ -629,9 +629,13 @@ const elements = document.querySelectorAll('.fade-on-scroll');
     lazyBackgrounds.forEach(el => observer.observe(el));
   });
 
-AOS.init({
+// aos.js is loaded with `defer`, so it is only available once the document has parsed.
+document.addEventListener("DOMContentLoaded", () => {
+  if (!window.AOS) return; // CDN unavailable: content simply shows without animation
+  AOS.init({
     duration: 800,
     offset: 100,
     once: true, // ensures animation happens only once per element
     disable: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   });
+});
