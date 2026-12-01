@@ -11,6 +11,24 @@ module.exports = {
     './_posts/**/*.html',
     './script.js',
   ],
-  theme: { extend: {} },
+  theme: {
+    extend: {
+      fontFamily: {
+        // Headings only; body text stays on the system stack. Font is self-hosted
+        // (assets/fonts) so nothing loads from a third party before cookie consent.
+        display: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      colors: {
+        // Alias of the blue the site already uses, so components read as "brand".
+        brand: {
+          50: '#eff6ff',
+          100: '#dbeafe',
+          500: '#3b82f6',
+          600: '#2563eb',
+          700: '#1d4ed8',
+        },
+      },
+    },
+  },
   plugins: [],
 };

@@ -8,351 +8,311 @@ body_class: bg-gray-50
 ---
 
 <!-- Hero Section -->
-<section class="relative bg-cover bg-center sm:bg-center bg-[position:top] bg-no-repeat bg-cover h-[600px] flex items-center px-4 sm:px-6" style="background-image: url('/images/chip82.webp');">
-    <div class="absolute inset-0 bg-black bg-opacity-50"></div> <!-- Dark Overlay -->
+<section class="relative bg-cover bg-[position:top] sm:bg-center bg-no-repeat min-h-[600px] md:min-h-[640px] flex items-center" style="background-image: url('/images/chip82.webp');">
+    <!-- Overlay: darker on the text side, lighter towards the photo -->
+    <div class="absolute inset-0 bg-gradient-to-r from-gray-950/85 via-gray-950/60 to-gray-950/25"></div>
 
-    <div class="relative z-10 text-white max-w-full sm:max-w-lg md:max-w-xl">
-        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-snug mb-4">
-            <span class="wave-underline">Tailored</span> Tech. Real <span class="wave-underline">Growth</span>.
-        </h1>
-        <p class="text-sm sm:text-base md:text-lg mt-3 mb-6">Pretoria-based web design, e-commerce and digital marketing for growing South African businesses. Whether you're starting fresh or stepping up, we build an online presence that brings in customers.</p>
+    <div class="container-site relative z-10 w-full pt-28 pb-16">
+        <div class="text-white max-w-xl">
+            <span class="eyebrow text-brand-100">Pretoria · Web · E-commerce · Marketing</span>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-snug mt-4 mb-4">
+                <span class="wave-underline">Tailored</span> Tech. Real <span class="wave-underline">Growth</span>.
+            </h1>
+            <p class="text-base md:text-lg text-white/85 leading-relaxed mt-3 mb-8">Pretoria-based web design, e-commerce and digital marketing for growing South African businesses. Whether you're starting fresh or stepping up, we build an online presence that brings in customers.</p>
 
-        <!-- Button & Link Row -->
-        <div class="flex flex-wrap items-center gap-4 sm:gap-6 md:gap-8">
-            <a href="/contact"
-              class="inline-flex items-center px-5 sm:px-6 py-3 bg-blue-500 text-white rounded-full text-base sm:text-lg font-semibold hover:bg-blue-600 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-400">
-              Get Started
-              <svg class="ml-2 w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"></path>
-              </svg>
-            </a>
+            <!-- Button & Link Row -->
+            <div class="flex flex-wrap items-center gap-4 sm:gap-8">
+                <a href="/contact" class="btn-primary text-base sm:text-lg">
+                    Get Started
+                    <svg aria-hidden="true" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"></path>
+                    </svg>
+                </a>
 
-            <a href="/services" class="inline-flex items-center text-white font-semibold text-base sm:text-lg hover:text-blue-300 transition-colors">
-                Web Services
-                <svg class="w-4 h-4 sm:w-5 sm:h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
-            </a>
+                <a href="/services" class="btn-ghost text-white text-base sm:text-lg hover:text-brand-100">
+                    Web Services
+                    <svg aria-hidden="true" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
         </div>
     </div>
 </section>
-   
+
 <!-- Services Section -->
-<section id="products" class="p-6 sm:p-10 text-center">
-    <h2 class="geometric-heading">Our Services</h2>
-    <div class="mt-6">
-      <!-- Tab Buttons -->
-      <div class="flex justify-center bg-blue-300 rounded-full p-1 w-fit mx-auto sm:flex-nowrap sm:gap-0 max-sm:w-full max-sm:justify-between max-sm:max-w-[350px]">
-        <button id="services-btn" class="tab-button px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base font-semibold transition-all duration-300 rounded-full text-black hover:bg-blue-400 focus:bg-blue-500 focus:text-white max-sm:min-w-[100px]" onclick="showTab('services', event)">
-          Web Development
-        </button>
-        
-        <button id="ecommerce-btn" class="tab-button px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base font-semibold transition-all duration-300 rounded-full text-black hover:bg-blue-400 focus:bg-blue-500 focus:text-white max-sm:min-w-[100px]" onclick="showTab('ecommerce', event)">
-          E-Commerce
-        </button>
-        
-        <button id="itconsulting-btn" class="tab-button px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base font-semibold transition-all duration-300 rounded-full text-black hover:bg-blue-400 focus:bg-blue-500 focus:text-white max-sm:min-w-[100px]" onclick="showTab('itconsulting', event)">
-          Consulting
-        </button>
-      </div>
-      
-        
-      <!-- Services Tab -->
-      <div id="services" class="tab-content mt-6 hidden overflow-hidden relative">
-        <div class="flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide px-2">
-          <div class="bg-white p-6 rounded-lg shadow-md text-left min-w-[300px] snap-center">
-            <h3 class="text-xl font-semibold">Web Development</h3>
-            <p class="text-gray-600 mt-2">We design and build custom websites and web applications that blend aesthetic appeal with robust functionality. From responsive layouts to seamless user experiences, we ensure your digital presence not only looks great but performs flawlessly across all devices.</p>
-            <a href="/services" class="mt-4 inline-block bg-blue-500 text-white px-6 py-2 rounded-lg">Learn More</a>
-          </div>
-          <div class="p-6 rounded-lg shadow-md text-white bg-cover bg-center min-w-[300px] snap-center" style="background-image: url('/images/web.webp');">
-            <h3 class="inline-block text-xl font-semibold bg-black/60 px-3 py-1 rounded-md">Website Development</h3>
-          </div>
-          <div class="p-6 rounded-lg shadow-md text-white bg-cover bg-center min-w-[300px] snap-center" style="background-image: url('/images/ui.webp');">
-            <h3 class="inline-block text-xl font-semibold bg-black/60 px-3 py-1 rounded-md">UI Design & Redesign</h3>
-          </div>
-          <div class="p-6 rounded-lg shadow-md text-white bg-cover bg-center min-w-[300px] snap-center" style="background-image: url('/images/nex2.avif');">
-            <h3 class="inline-block text-xl font-semibold bg-black/60 px-3 py-1 rounded-md">SEO</h3>
-          </div>
-          <div class="p-6 rounded-lg shadow-md text-white bg-cover bg-center min-w-[300px] snap-center" style="background-image: url('/images/sup.webp');">
-            <h3 class="inline-block text-xl font-semibold bg-black/60 px-3 py-1 rounded-md">Support & Maintenance</h3>
-          </div>
-          <div class="p-6 rounded-lg shadow-md text-white bg-cover bg-center min-w-[300px] snap-center" style="background-image: url('/images/nex.webp');">
-            <h3 class="inline-block text-xl font-semibold bg-black/60 px-3 py-1 rounded-md">Responsive Layouts</h3>
-          </div>
-          <div class="p-6 rounded-lg shadow-md text-white bg-cover bg-center min-w-[300px] snap-center" style="background-image: url('/images/all.webp');">
-            <h3 class="inline-block text-xl font-semibold bg-black/60 px-3 py-1 rounded-md">Content Management Systems</h3>
-          </div>
+<section id="products" class="section text-center">
+    <div class="container-site">
+        <div class="geometric-heading-container">
+            <h2 class="geometric-heading">Our Services</h2>
         </div>
-        <div class="scroll-dots flex justify-center mt-4 gap-2 sm:hidden" data-target="services"></div>
-      </div>
-  
-      <!-- E-Commerce Tab -->
-      <div id="ecommerce" class="tab-content mt-6 hidden overflow-hidden relative">
-        <div class="flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide px-2">
-          <div class="bg-white p-6 rounded-lg shadow-md text-left min-w-[300px] snap-center">
-            <h3 class="text-xl font-semibold">E-Commerce</h3>
-            <p class="text-gray-600 mt-2">We develop scalable e-commerce platforms tailored to your business goals. From intuitive product catalogs and real-time inventory management to secure payment gateways and mobile-optimized shopping experiences—we create online stores that drive sales and customer loyalty.</p>
-            <a href="/ecommerce" class="mt-4 inline-block bg-blue-500 text-white px-6 py-2 rounded-lg">Learn More</a>
-          </div>
-          <div class="p-6 rounded-lg shadow-md text-white bg-cover bg-center min-w-[300px] snap-center" style="background-image: url('/images/ecom.webp');">
-            <h3 class="inline-block text-xl font-semibold bg-black/60 px-3 py-1 rounded-md">Online Store Setup</h3>
-          </div>
-          <div class="p-6 rounded-lg shadow-md text-white bg-cover bg-center min-w-[300px] snap-center" style="background-image: url('/images/paymentgate.webp');">
-            <h3 class="inline-block text-xl font-semibold bg-black/60 px-3 py-1 rounded-md">Payment Gateway Integration</h3>
-          </div>
-          <div class="p-6 rounded-lg shadow-md text-white bg-cover bg-center min-w-[300px] snap-center" style="background-image: url('/images/product.webp');">
-            <h3 class="inline-block text-xl font-semibold bg-black/60 px-3 py-1 rounded-md">Product Configuration</h3>
-          </div>
+
+        <!-- Tab Buttons (script.js: service tab section) -->
+        <div class="mt-8 flex justify-center bg-white ring-1 ring-gray-900/5 shadow-sm rounded-full p-1.5 w-fit mx-auto max-sm:w-full max-sm:justify-between max-sm:max-w-[360px]">
+            <button type="button" id="services-btn" data-tab="services" aria-controls="services" class="tab-button px-4 sm:px-6 py-2 sm:py-2.5 text-sm sm:text-base font-semibold transition-all duration-300 rounded-full text-gray-700 hover:text-brand-600 max-sm:min-w-[100px]">
+                Web Development
+            </button>
+            <button type="button" id="ecommerce-btn" data-tab="ecommerce" aria-controls="ecommerce" class="tab-button px-4 sm:px-6 py-2 sm:py-2.5 text-sm sm:text-base font-semibold transition-all duration-300 rounded-full text-gray-700 hover:text-brand-600 max-sm:min-w-[100px]">
+                E-Commerce
+            </button>
+            <button type="button" id="itconsulting-btn" data-tab="itconsulting" aria-controls="itconsulting" class="tab-button px-4 sm:px-6 py-2 sm:py-2.5 text-sm sm:text-base font-semibold transition-all duration-300 rounded-full text-gray-700 hover:text-brand-600 max-sm:min-w-[100px]">
+                Consulting
+            </button>
         </div>
-        <div class="scroll-dots flex justify-center mt-4 gap-2 sm:hidden" data-target="ecommerce"></div>
-      </div>
-  
-      <!-- IT Consulting Tab -->
-      <div id="itconsulting" class="tab-content mt-6 hidden overflow-hidden relative">
-        <div class="flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide px-2">
-          <div class="bg-white p-6 rounded-lg shadow-md text-left min-w-[300px] snap-center">
-            <h3 class="text-xl font-semibold">Consulting</h3>
-            <p class="text-gray-600 mt-2">We partner with businesses to align their technology with their vision. Whether you're upgrading infrastructure, integrating new systems, or planning long-term IT strategies, we provide hands-on consulting to boost efficiency, security, and scalability—so your operations are always a step ahead.</p>
-            <a href="/consulting" class="mt-4 inline-block bg-blue-500 text-white px-6 py-2 rounded-lg">Learn More</a>
-          </div>
-          <div class="p-6 rounded-lg shadow-md text-white bg-cover bg-center min-w-[300px] snap-center" style="background-image: url('/images/marketing.webp');">
-            <h3 class="inline-block text-xl font-semibold bg-black/60 px-3 py-1 rounded-md">Data Analytics</h3>
-          </div>
-          <div class="p-6 rounded-lg shadow-md text-white bg-cover bg-center min-w-[300px] snap-center" style="background-image: url('/images/customdesign.webp');">
-            <h3 class="inline-block text-xl font-semibold bg-black/60 px-3 py-1 rounded-md">Systems Integration</h3>
-          </div>
-          <div class="p-6 rounded-lg shadow-md text-white bg-cover bg-center min-w-[300px] snap-center" style="background-image: url('/images/cloud.webp');">
-            <h3 class="inline-block text-xl font-semibold bg-black/60 px-3 py-1 rounded-md">Security & Risk Management</h3>
-          </div>
+
+        <!-- Services Tab -->
+        <div id="services" class="tab-content mt-10 hidden relative">
+            <div class="flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide px-1 pb-4">
+                <div class="card p-7 text-left w-[300px] sm:w-[340px] shrink-0 snap-center flex flex-col">
+                    <h3 class="text-xl font-semibold text-gray-900">Web Development</h3>
+                    <p class="text-gray-600 mt-3 leading-relaxed flex-1">We design and build custom websites and web applications that blend aesthetic appeal with robust functionality. From responsive layouts to seamless user experiences, we ensure your digital presence not only looks great but performs flawlessly across all devices.</p>
+                    <a href="/services" class="btn-primary mt-6 self-start px-5 py-2.5 text-sm">Learn More</a>
+                </div>
+                <div class="card-image p-6 w-[260px] sm:w-[280px] min-h-[340px] shrink-0 snap-center" style="background-image: url('/images/web.webp');">
+                    <h3 class="text-xl font-semibold">Website Development</h3>
+                </div>
+                <div class="card-image p-6 w-[260px] sm:w-[280px] min-h-[340px] shrink-0 snap-center" style="background-image: url('/images/ui.webp');">
+                    <h3 class="text-xl font-semibold">UI Design & Redesign</h3>
+                </div>
+                <div class="card-image p-6 w-[260px] sm:w-[280px] min-h-[340px] shrink-0 snap-center" style="background-image: url('/images/nex2.avif');">
+                    <h3 class="text-xl font-semibold">SEO</h3>
+                </div>
+                <div class="card-image p-6 w-[260px] sm:w-[280px] min-h-[340px] shrink-0 snap-center" style="background-image: url('/images/sup.webp');">
+                    <h3 class="text-xl font-semibold">Support & Maintenance</h3>
+                </div>
+                <div class="card-image p-6 w-[260px] sm:w-[280px] min-h-[340px] shrink-0 snap-center" style="background-image: url('/images/nex.webp');">
+                    <h3 class="text-xl font-semibold">Responsive Layouts</h3>
+                </div>
+                <div class="card-image p-6 w-[260px] sm:w-[280px] min-h-[340px] shrink-0 snap-center" style="background-image: url('/images/all.webp');">
+                    <h3 class="text-xl font-semibold">Content Management Systems</h3>
+                </div>
+            </div>
+            <div class="scroll-dots flex justify-center mt-2 gap-2 sm:hidden" data-target="services"></div>
         </div>
-        <div class="scroll-dots flex justify-center mt-4 gap-2 sm:hidden" data-target="itconsulting"></div>
-      </div>
+
+        <!-- E-Commerce Tab -->
+        <div id="ecommerce" class="tab-content mt-10 hidden relative">
+            <div class="flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide px-1 pb-4">
+                <div class="card p-7 text-left w-[300px] sm:w-[340px] shrink-0 snap-center flex flex-col">
+                    <h3 class="text-xl font-semibold text-gray-900">E-Commerce</h3>
+                    <p class="text-gray-600 mt-3 leading-relaxed flex-1">We develop scalable e-commerce platforms tailored to your business goals. From intuitive product catalogs and real-time inventory management to secure payment gateways and mobile-optimized shopping experiences—we create online stores that drive sales and customer loyalty.</p>
+                    <a href="/ecommerce" class="btn-primary mt-6 self-start px-5 py-2.5 text-sm">Learn More</a>
+                </div>
+                <div class="card-image p-6 w-[260px] sm:w-[280px] min-h-[340px] shrink-0 snap-center" style="background-image: url('/images/ecom.webp');">
+                    <h3 class="text-xl font-semibold">Online Store Setup</h3>
+                </div>
+                <div class="card-image p-6 w-[260px] sm:w-[280px] min-h-[340px] shrink-0 snap-center" style="background-image: url('/images/paymentgate.webp');">
+                    <h3 class="text-xl font-semibold">Payment Gateway Integration</h3>
+                </div>
+                <div class="card-image p-6 w-[260px] sm:w-[280px] min-h-[340px] shrink-0 snap-center" style="background-image: url('/images/product.webp');">
+                    <h3 class="text-xl font-semibold">Product Configuration</h3>
+                </div>
+            </div>
+            <div class="scroll-dots flex justify-center mt-2 gap-2 sm:hidden" data-target="ecommerce"></div>
+        </div>
+
+        <!-- IT Consulting Tab -->
+        <div id="itconsulting" class="tab-content mt-10 hidden relative">
+            <div class="flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide px-1 pb-4">
+                <div class="card p-7 text-left w-[300px] sm:w-[340px] shrink-0 snap-center flex flex-col">
+                    <h3 class="text-xl font-semibold text-gray-900">Consulting</h3>
+                    <p class="text-gray-600 mt-3 leading-relaxed flex-1">We partner with businesses to align their technology with their vision. Whether you're upgrading infrastructure, integrating new systems, or planning long-term IT strategies, we provide hands-on consulting to boost efficiency, security, and scalability—so your operations are always a step ahead.</p>
+                    <a href="/consulting" class="btn-primary mt-6 self-start px-5 py-2.5 text-sm">Learn More</a>
+                </div>
+                <div class="card-image p-6 w-[260px] sm:w-[280px] min-h-[340px] shrink-0 snap-center" style="background-image: url('/images/marketing.webp');">
+                    <h3 class="text-xl font-semibold">Data Analytics</h3>
+                </div>
+                <div class="card-image p-6 w-[260px] sm:w-[280px] min-h-[340px] shrink-0 snap-center" style="background-image: url('/images/customdesign.webp');">
+                    <h3 class="text-xl font-semibold">Systems Integration</h3>
+                </div>
+                <div class="card-image p-6 w-[260px] sm:w-[280px] min-h-[340px] shrink-0 snap-center" style="background-image: url('/images/cloud.webp');">
+                    <h3 class="text-xl font-semibold">Security & Risk Management</h3>
+                </div>
+            </div>
+            <div class="scroll-dots flex justify-center mt-2 gap-2 sm:hidden" data-target="itconsulting"></div>
+        </div>
     </div>
-  </section>
-  
-  <!-- Scroll Dot Script -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const dotGroups = document.querySelectorAll('.scroll-dots');
-  
-      dotGroups.forEach(group => {
-        const targetId = group.getAttribute('data-target');
-        const scrollContainer = document.querySelector(`#${targetId} .flex.overflow-x-auto`);
-        const cards = scrollContainer?.querySelectorAll('.snap-center') || [];
-        const dots = [];
-  
-        // Create dots based on number of cards
-        cards.forEach((_, i) => {
-          const dot = document.createElement('span');
-          dot.className = `w-2 h-2 rounded-full transition-all bg-gray-300`;
-          if (i === 0) dot.classList.add('bg-gray-500'); // active
-          group.appendChild(dot);
-          dots.push(dot);
-        });
-  
-        // Scroll listener to update dots
-        scrollContainer?.addEventListener('scroll', () => {
-          const scrollLeft = scrollContainer.scrollLeft;
-          const cardWidth = cards[0].offsetWidth + parseInt(getComputedStyle(scrollContainer).gap || 16);
-          const activeIndex = Math.round(scrollLeft / cardWidth);
-  
-          dots.forEach((dot, i) => {
-            dot.classList.toggle('bg-gray-500', i === activeIndex);
-            dot.classList.toggle('bg-gray-300', i !== activeIndex);
-          });
-        });
-      });
-    });
-  </script>
-   
+</section>
+
 <!-- Infographic-Style Timeline -->
-<section class="p-10 bg-gray-100 relative overflow-hidden">
-    <div class="geometric-heading-container">
-        <h2 class="geometric-heading">Your Product Journey</h2>
-    </div>
-    <p class="text-gray-600 text-center mt-3 text-sm">
-        From initial consultation to final delivery, here's how we bring your project to life.
-    </p>
-    
-    <div class="mt-12 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 relative">
-        <!-- Step 1 -->
-        <div class="flex items-start gap-4 sm:gap-6" data-aos="fade-right" data-aos-delay="0">
-            <div class="w-12 h-12 sm:w-16 sm:h-16 bg-blue-500 text-white flex items-center justify-center text-xl sm:text-2xl font-bold rounded-full shadow-lg shrink-0 mt-1">
-                1
-            </div>
-            <div class="flex-1 min-w-[150px]">
-                <h3 class="text-base sm:text-lg font-semibold text-gray-800 leading-tight">Uncover your vision and chart the path to success.</h3>
-                <p class="text-gray-600 text-sm mt-1">We dive deep into your goals and challenges to craft a clear, actionable project roadmap tailored to your business.</p>
-            </div>
-            <img width="584" height="427" src="/images/step1.webp" alt="Consultation" class="w-20 h-20 sm:w-32 sm:h-32 object-cover rounded-lg shadow-md shrink-0">
+<section class="section-alt relative overflow-hidden">
+    <div class="container-site">
+        <div class="geometric-heading-container">
+            <h2 class="geometric-heading">Your Product Journey</h2>
         </div>
+        <p class="lead text-center mt-3 max-w-2xl mx-auto">
+            From initial consultation to final delivery, here's how we bring your project to life.
+        </p>
 
-        <!-- Step 2 -->
-        <div class="flex items-start gap-4 sm:gap-6" data-aos="fade-left" data-aos-delay="100">
-            <div class="w-12 h-12 sm:w-16 sm:h-16 bg-blue-500 text-white flex items-center justify-center text-xl sm:text-2xl font-bold rounded-full shadow-lg shrink-0 mt-1">
-                2
-            </div>
-            <div class="flex-1 min-w-[150px]">
-                <h3 class="text-base sm:text-lg font-semibold text-gray-800 leading-tight">Where creativity meets clarity.</h3>
-                <p class="text-gray-600 text-sm mt-1">Our team brings ideas to life through thoughtful wireframes and interactive prototypes that reflect your brand and captivate your audience.</p>
-            </div>
-            <img width="584" height="427" loading="lazy" src="/images/step2.webp" alt="Design" class="w-20 h-20 sm:w-32 sm:h-32 object-cover rounded-lg shadow-md shrink-0">
-        </div>
+        <ol class="mt-12 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            <!-- Step 1 -->
+            <li class="card p-5 sm:p-6 flex items-start gap-4 sm:gap-5" data-aos="fade-right" data-aos-delay="0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 bg-brand-500 text-white flex items-center justify-center text-lg sm:text-xl font-display font-bold rounded-full shadow-md shadow-brand-500/30 shrink-0">1</div>
+                <div class="flex-1 min-w-[140px]">
+                    <h3 class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">Uncover your vision and chart the path to success.</h3>
+                    <p class="text-gray-600 text-sm mt-2 leading-relaxed">We dive deep into your goals and challenges to craft a clear, actionable project roadmap tailored to your business.</p>
+                </div>
+                <img width="584" height="427" src="/images/step1.webp" alt="Consultation" class="w-20 h-20 sm:w-28 sm:h-28 object-cover rounded-xl shrink-0">
+            </li>
 
-        <!-- Step 3 -->
-        <div class="flex items-start gap-4 sm:gap-6" data-aos="fade-right" data-aos-delay="200">
-            <div class="w-12 h-12 sm:w-16 sm:h-16 bg-blue-500 text-white flex items-center justify-center text-xl sm:text-2xl font-bold rounded-full shadow-lg shrink-0 mt-1">
-                3
-            </div>
-            <div class="flex-1 min-w-[150px]">
-                <h3 class="text-base sm:text-lg font-semibold text-gray-800 leading-tight">Turning vision into a powerful, working product.</h3>
-                <p class="text-gray-600 text-sm mt-1">We develop robust, scalable solutions with rigorous testing to ensure peak performance and a seamless user experience.</p>
-            </div>
-            <img width="584" height="427" loading="lazy" src="/images/step3.webp" alt="Development" class="w-20 h-20 sm:w-32 sm:h-32 object-cover rounded-lg shadow-md shrink-0">
-        </div>
+            <!-- Step 2 -->
+            <li class="card p-5 sm:p-6 flex items-start gap-4 sm:gap-5" data-aos="fade-left" data-aos-delay="100">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 bg-brand-500 text-white flex items-center justify-center text-lg sm:text-xl font-display font-bold rounded-full shadow-md shadow-brand-500/30 shrink-0">2</div>
+                <div class="flex-1 min-w-[140px]">
+                    <h3 class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">Where creativity meets clarity.</h3>
+                    <p class="text-gray-600 text-sm mt-2 leading-relaxed">Our team brings ideas to life through thoughtful wireframes and interactive prototypes that reflect your brand and captivate your audience.</p>
+                </div>
+                <img width="584" height="427" loading="lazy" src="/images/step2.webp" alt="Design" class="w-20 h-20 sm:w-28 sm:h-28 object-cover rounded-xl shrink-0">
+            </li>
 
-        <!-- Step 4 -->
-        <div class="flex items-start gap-4 sm:gap-6" data-aos="fade-left" data-aos-delay="300">
-            <div class="w-12 h-12 sm:w-16 sm:h-16 bg-blue-500 text-white flex items-center justify-center text-xl sm:text-2xl font-bold rounded-full shadow-lg shrink-0 mt-1">
-                4
-            </div>
-            <div class="flex-1 min-w-[150px]">
-                <h3 class="text-base sm:text-lg font-semibold text-gray-800 leading-tight">Ready, set, go live.</h3>
-                <p class="text-gray-600 text-sm mt-1">From final polish to deployment, we ensure a smooth rollout—setting your product up for success from day one.</p>
-            </div>
-            <img width="584" height="427" loading="lazy" src="/images/step4.webp" alt="Launch" class="w-20 h-20 sm:w-32 sm:h-32 object-cover rounded-lg shadow-md shrink-0">
-        </div>
+            <!-- Step 3 -->
+            <li class="card p-5 sm:p-6 flex items-start gap-4 sm:gap-5" data-aos="fade-right" data-aos-delay="200">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 bg-brand-500 text-white flex items-center justify-center text-lg sm:text-xl font-display font-bold rounded-full shadow-md shadow-brand-500/30 shrink-0">3</div>
+                <div class="flex-1 min-w-[140px]">
+                    <h3 class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">Turning vision into a powerful, working product.</h3>
+                    <p class="text-gray-600 text-sm mt-2 leading-relaxed">We develop robust, scalable solutions with rigorous testing to ensure peak performance and a seamless user experience.</p>
+                </div>
+                <img width="584" height="427" loading="lazy" src="/images/step3.webp" alt="Development" class="w-20 h-20 sm:w-28 sm:h-28 object-cover rounded-xl shrink-0">
+            </li>
 
-        <!-- Step 5 -->
-        <div class="flex items-start gap-4 sm:gap-6" data-aos="fade-right" data-aos-delay="400">
-            <div class="w-12 h-12 sm:w-16 sm:h-16 bg-blue-500 text-white flex items-center justify-center text-xl sm:text-2xl font-bold rounded-full shadow-lg shrink-0 mt-1">
-                5
-            </div>
-            <div class="flex-1 min-w-[150px]">
-                <h3 class="text-base sm:text-lg font-semibold text-gray-800 leading-tight">We're with you, every step beyond launch.</h3>
-                <p class="text-gray-600 text-sm mt-1">Our job doesn't end at delivery. We provide reliable maintenance, updates, and support to keep you ahead of the curve.</p>
-            </div>
-            <img width="584" height="427" loading="lazy" src="/images/step5.webp" alt="Support" class="w-20 h-20 sm:w-32 sm:h-32 object-cover rounded-lg shadow-md shrink-0">
-        </div>
+            <!-- Step 4 -->
+            <li class="card p-5 sm:p-6 flex items-start gap-4 sm:gap-5" data-aos="fade-left" data-aos-delay="300">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 bg-brand-500 text-white flex items-center justify-center text-lg sm:text-xl font-display font-bold rounded-full shadow-md shadow-brand-500/30 shrink-0">4</div>
+                <div class="flex-1 min-w-[140px]">
+                    <h3 class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">Ready, set, go live.</h3>
+                    <p class="text-gray-600 text-sm mt-2 leading-relaxed">From final polish to deployment, we ensure a smooth rollout—setting your product up for success from day one.</p>
+                </div>
+                <img width="584" height="427" loading="lazy" src="/images/step4.webp" alt="Launch" class="w-20 h-20 sm:w-28 sm:h-28 object-cover rounded-xl shrink-0">
+            </li>
+
+            <!-- Step 5 -->
+            <li class="card p-5 sm:p-6 flex items-start gap-4 sm:gap-5 md:col-span-2 md:max-w-[calc(50%-1rem)] md:mx-auto md:w-full" data-aos="fade-up" data-aos-delay="400">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 bg-brand-500 text-white flex items-center justify-center text-lg sm:text-xl font-display font-bold rounded-full shadow-md shadow-brand-500/30 shrink-0">5</div>
+                <div class="flex-1 min-w-[140px]">
+                    <h3 class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">We're with you, every step beyond launch.</h3>
+                    <p class="text-gray-600 text-sm mt-2 leading-relaxed">Our job doesn't end at delivery. We provide reliable maintenance, updates, and support to keep you ahead of the curve.</p>
+                </div>
+                <img width="584" height="427" loading="lazy" src="/images/step5.webp" alt="Support" class="w-20 h-20 sm:w-28 sm:h-28 object-cover rounded-xl shrink-0">
+            </li>
+        </ol>
     </div>
 </section>
 
 <!-- Portfolio Section -->
-<section id="portfolio" class="py-12 px-4 bg-gray-50">
-    <div class="max-w-7xl mx-auto">
+<section id="portfolio" class="section">
+    <div class="container-site">
         <div class="geometric-heading-container">
             <h2 class="geometric-heading">Featured Projects</h2>
         </div>
-        <p class="text-gray-600 text-center mt-3 text-sm">
+        <p class="lead text-center mt-3 max-w-2xl mx-auto">
             Discover how we've helped businesses transform their digital presence
         </p>
-        
-        <!-- Bento Grid Layout with 3 Items -->
-        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <!-- Portfolio Item 1 (Light Theme) -->
-            <div class="relative overflow-hidden rounded-lg shadow-lg bg-white col-span-1 hover:scale-105 transition-transform duration-300">
-                <img width="1920" height="1103" loading="lazy" src="/images/hr.webp" alt="Fatsolelo HR Consulting website" class="w-full h-56 object-cover rounded-lg">
-                <div class="absolute inset-0 bg-black opacity-40 rounded-lg"></div>
-                <a href="/portfolio" class="absolute bottom-4 left-4 text-black text-lg font-semibold bg-white border border-white px-4 py-1 rounded-full hover:bg-white hover:text-black transition-colors duration-300">
-                    HR Consulting
-                </a>
-            </div>
 
-            <!-- Portfolio Item 2 (Dark Theme) -->
-            <div class="relative overflow-hidden rounded-lg shadow-lg bg-gray-800 col-span-1 hover:scale-105 transition-transform duration-300">
-                <img width="1920" height="1049" loading="lazy" src="/images/lefika.webp" alt="LefikaHearts NPC website" class="w-full h-56 object-cover rounded-lg">
-                <div class="absolute inset-0 bg-black opacity-40 rounded-lg"></div>
-                <a href="/portfolio" class="absolute bottom-4 left-4 text-black text-lg font-semibold bg-white border border-white px-4 py-1 rounded-full hover:bg-white hover:text-black transition-colors duration-300">
-                    NGO/PBO
-                </a>
-            </div>
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 max-w-5xl mx-auto">
+            <!-- Portfolio Item 1 -->
+            <a href="/portfolio" class="card card-hover overflow-hidden block">
+                <div class="overflow-hidden">
+                    <img width="1920" height="1103" loading="lazy" src="/images/hr.webp" alt="Fatsolelo HR Consulting website" class="w-full h-56 md:h-64 object-cover transition-transform duration-500 hover:scale-105">
+                </div>
+                <div class="p-5 flex items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-semibold text-gray-900">Fatsolelo</h3>
+                        <p class="text-sm text-gray-500">HR Consulting</p>
+                    </div>
+                    <span class="text-brand-500" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </span>
+                </div>
+            </a>
 
-            <!-- Portfolio Item 3 (Light Theme) 
-            <div class="relative overflow-hidden rounded-lg shadow-lg bg-white col-span-1 hover:scale-105 transition-transform duration-300">
-                <img loading="lazy" src="/images/rfts.webp" alt="Portfolio Item 3" class="w-full h-56 object-cover rounded-lg">
-                <div class="absolute inset-0 bg-black opacity-40 rounded-lg"></div>
-                <button class="absolute bottom-4 left-4 text-black text-lg font-semibold bg-white border border-white px-4 py-1 rounded-full hover:bg-white hover:text-black transition-colors duration-300">
-                    Farming
-                </button>
-            </div> -->
+            <!-- Portfolio Item 2 -->
+            <a href="/portfolio" class="card card-hover overflow-hidden block">
+                <div class="overflow-hidden">
+                    <img width="1920" height="1049" loading="lazy" src="/images/lefika.webp" alt="LefikaHearts NPC website" class="w-full h-56 md:h-64 object-cover transition-transform duration-500 hover:scale-105">
+                </div>
+                <div class="p-5 flex items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-semibold text-gray-900">LefikaHearts</h3>
+                        <p class="text-sm text-gray-500">NGO/PBO</p>
+                    </div>
+                    <span class="text-brand-500" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </span>
+                </div>
+            </a>
         </div>
     </div>
 </section>
 
 <!-- Digital Marketing Section -->
-<section class="py-16 px-4 bg-gray-100">
- <div class="max-w-7xl mx-auto px-6 lg:px-8">
+<section class="section-alt">
+    <div class="container-site">
         <div class="geometric-heading-container">
             <h2 class="geometric-heading">Digital Marketing</h2>
         </div>
-        <p class="text-gray-600 text-center mt-3 text-sm">
-            Elevate your brand with our comprehensive digital marketing solutions.  
+        <p class="lead text-center mt-3 max-w-2xl mx-auto">
+            Elevate your brand with our comprehensive digital marketing solutions.
         </p>
 
-    <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-      
-      <!-- Image on the Left -->
-      <div>
-        <img width="1920" height="1281" loading="lazy" src="/images/marketing2.webp" 
-             alt="Digital Marketing" 
-             class="rounded-2xl shadow-lg object-cover w-full h-full">
-      </div>
-      
-      <!-- Text on the Right -->
-      <div class="text-gray-700">
-        <p class="text-lg leading-relaxed">
-          Welcome to a world where your brand connects effortlessly with the right people.  
-          Our digital marketing solutions are designed to help you stand out, 
-          build meaningful engagement, and turn clicks into loyal customers.  
-        </p>
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <!-- Image on the Left -->
+            <div>
+                <img width="1920" height="1281" loading="lazy" src="/images/marketing2.webp"
+                     alt="Digital Marketing"
+                     class="rounded-2xl shadow-lg ring-1 ring-gray-900/5 object-cover w-full h-full">
+            </div>
 
-        <p class="mt-4 text-lg leading-relaxed">
-          From <span class="font-semibold text-blue-600">SEO optimization</span> and 
-          <span class="font-semibold text-blue-600">social media management</span>  
-          to <span class="font-semibold text-blue-600">content creation</span> and 
-          <span class="font-semibold text-blue-600">targeted advertising</span>, 
-          we craft strategies that not only grow your visibility but also 
-          create lasting impact for your business.  
-        </p>
+            <!-- Text on the Right -->
+            <div class="text-gray-700">
+                <p class="text-lg leading-relaxed">
+                    Welcome to a world where your brand connects effortlessly with the right people.
+                    Our digital marketing solutions are designed to help you stand out,
+                    build meaningful engagement, and turn clicks into loyal customers.
+                </p>
 
-        <a href="/marketing" 
-           class="inline-block mt-6 px-8 py-3 bg-blue-500 text-white font-semibold rounded-xl shadow hover:bg-blue-700 transition">
-          Learn More
-        </a>
-      </div>
+                <p class="mt-4 text-lg leading-relaxed">
+                    From <span class="font-semibold text-brand-600">SEO optimization</span> and
+                    <span class="font-semibold text-brand-600">social media management</span>
+                    to <span class="font-semibold text-brand-600">content creation</span> and
+                    <span class="font-semibold text-brand-600">targeted advertising</span>,
+                    we craft strategies that not only grow your visibility but also
+                    create lasting impact for your business.
+                </p>
 
+                <a href="/marketing" class="btn-primary mt-8">
+                    Learn More
+                </a>
+            </div>
+        </div>
     </div>
-  </div>
 </section>
-
 
 {% include testimonials.html %}
 
 <!-- Contact Section -->
-<section class="py-12 md:py-24 bg-white relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+<section class="section bg-white relative overflow-hidden">
+    <div class="container-site">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <!-- Left Content -->
             <div class="relative order-2 lg:order-1">
-                <div class="absolute -top-4 -left-4 w-16 h-16 md:w-24 md:h-24 bg-blue-100 rounded-full opacity-50"></div>
+                <div class="absolute -top-4 -left-4 w-16 h-16 md:w-24 md:h-24 bg-brand-100 rounded-full opacity-50"></div>
                 <div class="absolute -bottom-4 -right-4 w-20 h-20 md:w-32 md:h-32 bg-indigo-100 rounded-full opacity-50"></div>
                 <div class="relative text-center lg:text-left">
                     <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4 md:mb-6">Let's Build Something Amazing Together</h2>
-                    <p class="text-base md:text-lg text-gray-600 mb-6 md:mb-8 max-w-xl mx-auto lg:mx-0">
-                        Whether you're looking to launch a new project or enhance your existing digital presence, 
+                    <p class="lead mb-8 max-w-xl mx-auto lg:mx-0">
+                        Whether you're looking to launch a new project or enhance your existing digital presence,
                         we're here to help you succeed. Our team of experts is ready to bring your vision to life.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center lg:justify-start">
-                        <a href="/contact" class="inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 bg-blue-500 text-white rounded-xl text-base md:text-lg font-semibold hover:bg-blue-700 transition-all transform hover:scale-105">
+                        <a href="/contact" class="btn-primary md:text-lg md:px-8 md:py-4">
                             Start Your Project
-                            <svg class="ml-2 w-4 h-4 md:w-5 md:h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg aria-hidden="true" class="w-4 h-4 md:w-5 md:h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
                             </svg>
                         </a>
-                        <a href="/portfolio" class="inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 bg-gray-100 text-gray-900 rounded-xl text-base md:text-lg font-semibold hover:bg-gray-200 transition-all transform hover:scale-105">
+                        <a href="/portfolio" class="btn-secondary md:text-lg md:px-8 md:py-4">
                             View Portfolio
-                            <svg class="ml-2 w-4 h-4 md:w-5 md:h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg aria-hidden="true" class="w-4 h-4 md:w-5 md:h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                             </svg>
                         </a>
@@ -362,45 +322,45 @@ body_class: bg-gray-50
 
             <!-- Right Content -->
             <div class="relative order-1 lg:order-2">
-                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-4 md:p-8 shadow-xl relative overflow-hidden">
+                <div class="bg-gradient-to-br from-brand-50 to-indigo-50 rounded-3xl p-4 md:p-8 shadow-xl ring-1 ring-gray-900/5 relative overflow-hidden">
                     <!-- Background Image with Overlay -->
                     <div class="absolute inset-0 z-0">
-                        <img width="1200" height="800" loading="lazy" src="/images/form.webp" alt="Background" class="w-full h-full object-cover opacity-20">
+                        <img width="1200" height="800" loading="lazy" src="/images/form.webp" alt="" class="w-full h-full object-cover opacity-20">
                         <div class="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-indigo-700/20"></div>
                     </div>
                     <!-- Content -->
                     <div class="relative z-10">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
-                            <div class="bg-white/90 backdrop-blur-sm p-4 md:p-6 rounded-xl shadow-sm">
-                                <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-3 md:mb-4">
-                                    <svg class="w-5 h-5 md:w-6 md:h-6 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
+                            <div class="card p-5 md:p-6">
+                                <div class="w-11 h-11 md:w-12 md:h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-4">
+                                    <svg aria-hidden="true" class="w-5 h-5 md:w-6 md:h-6 text-brand-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                                     </svg>
                                 </div>
                                 <h3 class="text-base md:text-lg font-semibold text-gray-900 mb-1 md:mb-2">Fast Delivery</h3>
                                 <p class="text-xs md:text-sm text-gray-600">Quick turnaround times without compromising quality</p>
                             </div>
-                            <div class="bg-white/90 backdrop-blur-sm p-4 md:p-6 rounded-xl shadow-sm">
-                                <div class="w-10 h-10 md:w-12 md:h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-3 md:mb-4">
-                                    <svg class="w-5 h-5 md:w-6 md:h-6 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <div class="card p-5 md:p-6">
+                                <div class="w-11 h-11 md:w-12 md:h-12 bg-indigo-100 rounded-xl flex items-center justify-center mb-4">
+                                    <svg aria-hidden="true" class="w-5 h-5 md:w-6 md:h-6 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                                     </svg>
                                 </div>
                                 <h3 class="text-base md:text-lg font-semibold text-gray-900 mb-1 md:mb-2">Secure Solutions</h3>
                                 <p class="text-xs md:text-sm text-gray-600">Enterprise-grade security for your peace of mind</p>
                             </div>
-                            <div class="bg-white/90 backdrop-blur-sm p-4 md:p-6 rounded-xl shadow-sm">
-                                <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-3 md:mb-4">
-                                    <svg class="w-5 h-5 md:w-6 md:h-6 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <div class="card p-5 md:p-6">
+                                <div class="w-11 h-11 md:w-12 md:h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-4">
+                                    <svg aria-hidden="true" class="w-5 h-5 md:w-6 md:h-6 text-brand-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
                                     </svg>
                                 </div>
                                 <h3 class="text-base md:text-lg font-semibold text-gray-900 mb-1 md:mb-2">Custom Solutions</h3>
                                 <p class="text-xs md:text-sm text-gray-600">Tailored to your specific business needs</p>
                             </div>
-                            <div class="bg-white/90 backdrop-blur-sm p-4 md:p-6 rounded-xl shadow-sm">
-                                <div class="w-10 h-10 md:w-12 md:h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-3 md:mb-4">
-                                    <svg class="w-5 h-5 md:w-6 md:h-6 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <div class="card p-5 md:p-6">
+                                <div class="w-11 h-11 md:w-12 md:h-12 bg-indigo-100 rounded-xl flex items-center justify-center mb-4">
+                                    <svg aria-hidden="true" class="w-5 h-5 md:w-6 md:h-6 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
                                     </svg>
                                 </div>
@@ -414,5 +374,3 @@ body_class: bg-gray-50
         </div>
     </div>
 </section>
-
-<!-- Footer -->
