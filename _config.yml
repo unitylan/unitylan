@@ -1,5 +1,9 @@
 # Jekyll config for GitHub Pages: shared layout/includes and clean URLs.
 url: "https://unitylan.co.za"
+# Explicit so GitHub Pages' metadata plugin doesn't guess a project-page path.
+baseurl: ""
+# No GitHub Pages theme (it would add an unused assets/css/style.css).
+theme: null
 site_name: "UnityLan"
 default_image: /images/chip82.webp
 
@@ -15,7 +19,7 @@ defaults:
   - scope: { path: "", type: posts }
     values:
       layout: post
-      header: false
+      solid_header: true
       body_class: bg-gray-50
       og_type: article
 

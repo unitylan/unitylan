@@ -40,37 +40,54 @@
     <link rel="preload" as="image" href="{{ page.preload_image }}" />
     {%- endif %}
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPZMT5KH47"></script>
+    <!-- Analytics (GA4 + Meta Pixel) load only after the visitor accepts cookies;
+         see _includes/cookie-banner.html. Until then gtag()/fbq() calls are just queued. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      gtag('consent', 'default', {
+        analytics_storage: 'denied', ad_storage: 'denied',
+        ad_user_data: 'denied', ad_personalization: 'denied'
+      });
 
-      gtag('config', 'G-LPZMT5KH47');
-    </script>
+      // Meta Pixel stub without the script loader.
+      !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
 
-    <!-- Meta Pixel Code -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1136462284993288');
-    fbq('track', 'PageView');
+      window.loadTracking = function () {
+        if (window.trackingLoaded) return;
+        window.trackingLoaded = true;
+
+        gtag('consent', 'update', {
+          analytics_storage: 'granted', ad_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        gtag('js', new Date());
+        gtag('config', 'G-LPZMT5KH47');
+
+        // init must come before any events queued earlier on the page
+        var queued = fbq.queue.splice(0);
+        fbq('init', '1136462284993288');
+        fbq('track', 'PageView');
+        queued.forEach(function (args) { fbq.apply(null, args); });
+
+        ['https://www.googletagmanager.com/gtag/js?id=G-LPZMT5KH47',
+         'https://connect.facebook.net/en_US/fbevents.js'].forEach(function (src) {
+          var t = document.createElement('script');
+          t.async = true; t.src = src;
+          document.head.appendChild(t);
+        });
+      };
+
+      try {
+        if (localStorage.getItem('cookieConsent') === 'accepted') window.loadTracking();
+      } catch (e) {}
     </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1136462284993288&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
     {%- if page.url == "/" %}
 
     <!-- Local business schema (ProfessionalService is a LocalBusiness type).
-         Add "telephone" and "openingHours" here once confirmed. -->
+         Opening hours match the contact page; add "telephone" once there is a public number. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -81,6 +98,10 @@
       "logo": "{{ site.url }}/images/logo.png",
       "image": "{{ site.url }}{{ site.default_image }}",
       "email": "info@unitylan.co.za",
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "17:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00" }
+      ],
       "areaServed": [
         { "@type": "City", "name": "Pretoria" },
         { "@type": "Country", "name": "South Africa" }
@@ -98,7 +119,7 @@
       },
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "33 Silvergrass St, Montana",
+        "streetAddress": "640 Stephan Road, Magalieskruin",
         "addressLocality": "Pretoria",
         "addressRegion": "Gauteng",
         "postalCode": "0182",

@@ -6,7 +6,7 @@
     <!-- Mobile-only horizontal layout -->
     <div class="flex items-center justify-between w-full md:hidden">
         <!-- Logo -->
-        <img loading="lazy" src="/images/logo2.webp" alt="UnityLan Logo" class="w-[150px] max-h-full object-contain">
+        <img width="496" height="182" loading="lazy" src="/images/logo2.webp" alt="UnityLan Logo" class="w-[150px] max-h-full object-contain">
   
         <!-- Social Media (mobile only) -->
         <div class="flex space-x-4 text-gray-600 text-xl">
@@ -17,7 +17,7 @@
   
     <!-- Logo for desktop -->
     <div class="hidden md:block">
-        <img loading="lazy" src="/images/logo2.webp" alt="UnityLan Logo" class="w-[200px] max-h-full object-contain">
+        <img width="496" height="182" loading="lazy" src="/images/logo2.webp" alt="UnityLan Logo" class="w-[200px] max-h-full object-contain">
         <p class="text-sm text-gray-600 mt-2">{{ page.footer_blurb | default: "UnityLan provides innovative web development, digital marketing, and IT consulting services to help businesses thrive in the digital world." }}</p>
     </div>
   
@@ -69,5 +69,7 @@
     <!-- Copyright -->
     <div class="text-center text-sm text-gray-600 border-t border-gray-300 mt-6 pt-4">
         &copy; {{ site.time | date: "%Y" }} UnityLan. All rights reserved.
+        <span class="hidden sm:inline mx-2" aria-hidden="true">·</span>
+        <button type="button" id="cookieSettingsLink" class="block mx-auto mt-1 sm:inline sm:mt-0 underline hover:text-gray-900">Cookie settings</button>
     </div>
 </footer>

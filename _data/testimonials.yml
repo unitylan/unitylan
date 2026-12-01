@@ -1,0 +1,8 @@
+# Client testimonials shown on the homepage. The section stays hidden while this list is empty.
+# Only add real quotes you have permission to publish. Example:
+#
+# - quote: "UnityLan rebuilt our website in three weeks and enquiries doubled."
+#   name: "Jane Doe"
+#   role: "Founder, Example Co."
+#   url: "https://example.co.za"   # optional link to the client's site
+[]

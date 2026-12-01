@@ -4,15 +4,13 @@ document.addEventListener("DOMContentLoaded", function() {
   const ctaForms = document.querySelectorAll(".cta-form");
 
   ctaForms.forEach(form => {
-    const fields = form.querySelectorAll("input, textarea");
+    // Only fields marked `required` in the HTML must be filled (e.g. a website URL stays optional)
+    const fields = form.querySelectorAll("input[required], textarea[required], select[required]");
 
     // Create a message container
     let messageBox = document.createElement("div");
     messageBox.className = "text-center mt-4 text-sm";
     form.appendChild(messageBox);
-
-    // Make all fields required
-    fields.forEach(field => field.setAttribute("required", "true"));
 
     form.addEventListener("submit", function(e) {
       e.preventDefault(); // Stop redirect
@@ -28,7 +26,7 @@ document.addEventListener("DOMContentLoaded", function() {
       });
 
       if (!valid) {
-        messageBox.textContent = "Please fill out all fields.";
+        messageBox.textContent = "Please fill out the required fields.";
         messageBox.classList.add("text-red-500");
         return;
       }
@@ -71,13 +69,19 @@ document.addEventListener("DOMContentLoaded", function() {
 //portfolio tab filter
 function filterPortfolio(category) {
     let projects = document.querySelectorAll(".portfolio-item");
+    let shown = 0;
     projects.forEach(project => {
         if (category === 'all' || project.classList.contains(category)) {
             project.classList.remove("hidden");
+            shown++;
         } else {
             project.classList.add("hidden");
         }
     });
+
+    // Say so when a category has no projects yet instead of leaving a blank grid
+    const empty = document.getElementById("portfolio-empty");
+    if (empty) empty.classList.toggle("hidden", shown > 0);
     
     document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("bg-blue-600", "text-white", "scale-105"));
     document.getElementById(category + "-btn").classList.add("bg-blue-600", "text-white", "scale-105");
@@ -90,7 +94,7 @@ const projects = {
         overview: "Fatsolelo HR Consulting is a clean, professional website built to give the business a strong online presence. The site showcases core services and makes it easy for clients to book appointments & showcase new career listings — ideal for busy professionals who need a simple, effective way to connect with their audience.",
         techStack: ["HTML & Tailwind CSS – for responsive, modern UI", "JavaScript – for interactivity", "Google Sheets – to allow easy content updates without touching code", "Social Media Integrations – allowing visitors to easily connect with the brand across social platforms"],
         keyFeatures: ["Service showcase with clear layout", "Easy appointment booking form", "Responsive design for mobile & desktop", "Enabling the client to update content directly without needing technical help", "Making it easy for users to connect with the business across platforms like Facebook, LinkedIn, and Twitter"],
-        challenges: "One of the challenges was integrating a user-friendly booking form with real-time validation. We focused on ensuring that the form was easy to complete, mobile-friendly, and error-free. Plus, We learned a lot about making the site responsive across various devices to ensure a seamless experience for all users.",
+        challenges: "One of the challenges was integrating a user-friendly booking form with real-time validation. We focused on ensuring that the form was easy to complete, mobile-friendly, and error-free. We also put extra care into making the site responsive across devices to ensure a seamless experience for all users.",
         screenshots: [
             { src: "/images/hr.webp", alt: "Fatsolelo Screenshot" }
         ],
@@ -103,7 +107,7 @@ const projects = {
     lefika: {
         title: "LefikaHearts NPC – NGO Organisation",
         overview: "Lefika Hearts is a registered non-profit organisation dedicated to building stronger, more resilient communities through compassion, empowerment, and sustainable development.",
-        techStack: ["HTML, PHP & Tailwind CSS – for responsive, modern UI", "JavaScript – for interactivity", "Wordpress – for client managed CRM", "Social Media Integrations – allowing visitors to easily connect with the brand across social platforms"],
+        techStack: ["HTML, PHP & Tailwind CSS – for responsive, modern UI", "JavaScript – for interactivity", "WordPress – so the client can manage content themselves", "Social Media Integrations – allowing visitors to easily connect with the brand across social platforms"],
         keyFeatures: [
   "Showcase core programs like education support, food security & wellness initiatives",
   "Highlight community upliftment and empowerment impact stories",
@@ -112,12 +116,14 @@ const projects = {
   "Connect visitors with opportunities to donate, volunteer, and engage across platforms"
 ],
 
-        challenges: "One of the challenges was creating a custom theme that housed the website developed in html. We focused on ensuring that the theme was a child of a main theme while still making sure it uses wordpress elements as well as html. In future we plan on intergrating a payment gateway for donrs to make donation securely and with ease.",
+        challenges: "One of the challenges was building a custom WordPress child theme around a hand-coded HTML design, so the site keeps its look while the client still manages content in WordPress. Next, we plan to integrate a payment gateway so donors can give securely and easily.",
         screenshots: [
             { src: "/images/lefika.webp", alt: "LefikaHeart Screenshot" }
         ],
+        // Live link hidden: lefikahearts.org.za answers 403 Forbidden (checked Dec 2026).
+        // Restore once the client's site is reachable again.
         links: [
-            { url: "https://lefikahearts.org.za", text: "View Live Demo" },
+            // { url: "https://lefikahearts.org.za", text: "View Live Demo" },
         ],
     }
 };
@@ -183,18 +189,18 @@ const webDevFAQs = [
     { question: "How long does a project take?", answer: "Project timelines vary depending on complexity. A basic website may take 1-2 weeks, while larger, custom projects can take 4-6 weeks. We provide detailed timelines before starting." },
     { question: "Do you offer website redesign services?", answer: "Yes! If you already have a website but need improvements in design, speed, or SEO, we can revamp it while ensuring a seamless transition." },
     { question: "Do you provide ongoing maintenance?", answer: "Yes! We offer website maintenance plans to keep your site updated, secure, and running smoothly." },
-    { question: "Can I request changes during the project?", answer: "Yes! We offer two major revision rounds during the design phase and another before launch. Additional changes outside the scope may require extra time and cost." },
+    { question: "Can I request changes during the project?", answer: "Yes. Each package includes revision rounds (from 1 on the Basic package to 3 on the Professional package). Additional changes outside the agreed scope may require extra time and cost." },
     { question: "How do you handle content for the website?", answer: "You can provide the content, or we can assist with copywriting, images, and SEO-friendly content as an add-on service." },
     { question: "What happens after the website is launched?", answer: "We offer training on how to manage the site and optional maintenance plans for security updates, backups, and future improvements." },
 ];
 
 // FAQ data for E-Commerce
 const ecomFAQs = [
-    { question: "How long does a project take?", answer: "Project timelines vary depending on complexity. A basic website may take 4–6 weeks, while larger, custom projects can take 8–12 weeks. We provide detailed timelines before starting." },
+    { question: "How long does a project take?", answer: "Project timelines vary depending on complexity. A basic store may take 4–6 weeks, while larger, custom stores can take 8–12 weeks. We provide detailed timelines before starting." },
     { question: "What e-commerce platforms do you work with?", answer: "We work with Shopify, WordPress, and custom-built e-commerce solutions to provide the best platform for your business." },
     { question: "What payment gateways do you support?", answer: "We integrate popular payment gateways, including PayFast, Peach Payments, Ozow, Yoco, and more, based on your business needs." },
     { question: "Can you build a custom online store?", answer: "Yes! If you need a unique e-commerce experience, we build custom online stores with advanced features, tailored product pages, and personalized customer journeys." },
-    { question: "What is included in an e-commerce project?", answer: "View our e-commerce page for more info." },
+    { question: "What is included in an e-commerce project?", answer: "Every store includes a custom domain and hosting, a mobile-friendly design, product listings, checkout with a payment gateway, analytics and basic SEO, plus post-launch support. Larger packages add filtering, abandoned-cart recovery, email marketing and inventory management. See the e-commerce page for the full package comparison." },
     { question: "Do you integrate third-party tools like email marketing and analytics?", answer: "Yes, we can integrate Facebook Pixel/MailChimp to help with marketing and sales tracking." },
     { question: "Can I manage my store easily after launch?", answer: "Absolutely! We provide an admin panel where you can update products, track orders, and manage customers without coding knowledge." },
 ];
@@ -391,13 +397,13 @@ document.addEventListener("DOMContentLoaded", function() {
 
     if (mobileMenuToggle && mobileMenu && mobileMenuClose) {
         mobileMenuToggle.addEventListener("click", () => {
-            mobileMenu.classList.remove("translate-x-full", "opacity-0", "pointer-events-none");
+            mobileMenu.classList.remove("invisible", "translate-x-full", "opacity-0", "pointer-events-none");
             mobileMenu.classList.add("translate-x-0", "opacity-100", "pointer-events-auto");
             mobileMenuToggle.setAttribute("aria-expanded", "true");
             mobileMenuClose.focus();
         });
 
-        mobileMenuClose.addEventListener("click", () => {
+        const closeMobileMenu = () => {
             // Start closing transition
             mobileMenu.classList.remove("translate-x-0", "opacity-100", "pointer-events-auto");
             mobileMenu.classList.add("translate-x-full");
@@ -405,9 +411,17 @@ document.addEventListener("DOMContentLoaded", function() {
             mobileMenuToggle.focus();
 
             // Wait for the slide transition to finish, then hide it completely
+            // (invisible also takes its links out of the tab order)
             setTimeout(() => {
-                mobileMenu.classList.add("opacity-0", "pointer-events-none");
+                mobileMenu.classList.add("opacity-0", "pointer-events-none", "invisible");
             }, transitionDuration);
+        };
+
+        mobileMenuClose.addEventListener("click", closeMobileMenu);
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && mobileMenuToggle.getAttribute("aria-expanded") === "true") {
+                closeMobileMenu();
+            }
         });
     }
 
@@ -434,7 +448,7 @@ document.addEventListener("DOMContentLoaded", function() {
 // Header scroll effect
 window.addEventListener("scroll", function () {
     const header = document.getElementById("site-header");
-    if (!header) return; // article pages have no site header
+    if (!header || header.hasAttribute("data-solid")) return; // solid headers stay white
     const links = header.querySelectorAll(".nav-link");
     
     if (window.scrollY > 50) {
@@ -518,9 +532,14 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(response => {
             if (response.ok) {
                 form.reset();
-                
-                // Redirect to a clean URL
-                window.location.href = window.location.pathname + "?submitted=true";
+
+                // Count the lead only once Formspree has accepted it
+                if (typeof fbq === "function") fbq("track", "Lead");
+
+                // Redirect to a clean URL (short pause so the pixel event can be sent)
+                setTimeout(() => {
+                    window.location.href = window.location.pathname + "?submitted=true";
+                }, 300);
             } else {
                 alert("Something went wrong. Please try again.");
             }

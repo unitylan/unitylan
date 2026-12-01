@@ -31,49 +31,52 @@ preload_image: /images/chip.webp
     <div class="mt-4 flex flex-wrap justify-center gap-2 sm:gap-0 sm:space-x-4">
         <button id="all-btn" class="filter-btn bg-blue-600 text-white px-5 py-2 rounded-full shadow-lg transform transition hover:scale-110" onclick="filterPortfolio('all')">All</button>
         <button id="ecommerce-btn" class="filter-btn px-5 py-2 rounded-full shadow-lg bg-blue-300 transform transition hover:scale-110" onclick="filterPortfolio('ecommerce')">E-commerce</button>
-        <button id="agriculture-btn" class="filter-btn px-5 py-2 rounded-full shadow-lg bg-blue-300 transform transition hover:scale-110" onclick="filterPortfolio('agriculture')">Digital Marketing</button>
-        <button id="construction-btn" class="filter-btn px-5 py-2 rounded-full shadow-lg bg-blue-300 transform transition hover:scale-110" onclick="filterPortfolio('construction')">Websites</button>
-        <button id="transportation-btn" class="filter-btn px-5 py-2 rounded-full shadow-lg bg-blue-300 transform transition hover:scale-110" onclick="filterPortfolio('transportation')">Consulting</button>
+        <button id="digital-marketing-btn" class="filter-btn px-5 py-2 rounded-full shadow-lg bg-blue-300 transform transition hover:scale-110" onclick="filterPortfolio('digital-marketing')">Digital Marketing</button>
+        <button id="websites-btn" class="filter-btn px-5 py-2 rounded-full shadow-lg bg-blue-300 transform transition hover:scale-110" onclick="filterPortfolio('websites')">Websites</button>
+        <button id="consulting-btn" class="filter-btn px-5 py-2 rounded-full shadow-lg bg-blue-300 transform transition hover:scale-110" onclick="filterPortfolio('consulting')">Consulting</button>
     </div>
 
     <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Portfolio Items  
         <div class="portfolio-item ecommerce bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:scale-105 cursor-pointer" onclick="togglePopup('project1')">
-            <img src="/images/store.webp" alt="E-commerce Project" class="w-full h-48 object-cover">
+            <img width="1920" height="1093" src="/images/store.webp" alt="E-commerce Project" class="w-full h-48 object-cover">
             <div class="p-6">
                 <h3 class="text-xl font-semibold">Recoil Outfitters(sample)</h3>
                 <p class="text-gray-600 mt-2">An online shop built to showcase products, process secure payments, and manage orders with ease.</p>
             </div>
         </div>
         <div class="portfolio-item agriculture bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:scale-105 cursor-pointer" onclick="togglePopup('project2')">
-            <img loading="lazy" src="/images/Farming.webp" alt="Farming Website" class="w-full h-48 object-cover">
+            <img width="1920" height="1093" loading="lazy" src="/images/Farming.webp" alt="Farming Website" class="w-full h-48 object-cover">
             <div class="p-6">
                 <h3 class="text-xl font-semibold">DeBeer Farm(sample)</h3>
                 <p class="text-gray-600 mt-2">A site to display livestock, manage sales, and connect with local buyers.</p>
             </div>
         </div>
         <div class="portfolio-item construction bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:scale-105 cursor-pointer" onclick="togglePopup('project3')">
-            <img loading="lazy" src="/images/Plumbing.webp" alt="Farming Website" class="w-full h-48 object-cover">
+            <img width="1920" height="1093" loading="lazy" src="/images/Plumbing.webp" alt="Farming Website" class="w-full h-48 object-cover">
             <div class="p-6">
                 <h3 class="text-xl font-semibold">Mokoena Plumbing(sample)</h3>
                 <p class="text-gray-600 mt-2">A service-focused website to showcase offerings and enable easy appointment bookings.</p>
             </div>
         </div> -->
 <!-- Portfolio Item -->
-<div class="portfolio-item construction bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:scale-105 cursor-pointer" onclick="openPopup('hrConsulting')">
-    <img loading="lazy" src="/images/hr.webp" alt="Fatsolelo" class="w-full h-48 object-cover">
+<div class="portfolio-item websites bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:scale-105 cursor-pointer" onclick="openPopup('hrConsulting')">
+    <img width="1920" height="1103" loading="lazy" src="/images/hr.webp" alt="Fatsolelo HR Consulting website" class="w-full h-48 object-cover">
     <div class="p-6">
         <h3 class="text-xl font-semibold">Fatsolelo HR Consulting</h3>
         <p class="text-gray-600 mt-2">A service-focused website to showcase offerings, enable easy appointment bookings and content management system.</p>
     </div>
 </div>
-<div class="portfolio-item construction bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:scale-105 cursor-pointer" onclick="openPopup('lefika')">
-            <img loading="lazy" src="/images/lefika.webp" alt="NGO?PBO Website" class="w-full h-48 object-cover">
+<div class="portfolio-item websites bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:scale-105 cursor-pointer" onclick="openPopup('lefika')">
+            <img width="1920" height="1049" loading="lazy" src="/images/lefika.webp" alt="LefikaHearts NPC website" class="w-full h-48 object-cover">
             <div class="p-6">
                 <h3 class="text-xl font-semibold">LefikaHearts NPC</h3>
                 <p class="text-gray-600 mt-2">A platform designed to raise awareness, showcase initiatives, and provide a seamless way for individuals to get involved, donate, or book appointments.</p>
             </div>
         </div>
+<p id="portfolio-empty" class="hidden col-span-full text-center text-gray-600 py-10">
+    No projects in this category yet. <button type="button" class="text-blue-600 hover:text-blue-800 underline" onclick="filterPortfolio('all')">See all projects</button>
+</p>
 
 <!-- Reusable Modal -->
 <div id="projectModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
@@ -139,7 +142,7 @@ preload_image: /images/chip.webp
 
         <!-- Right Side - Image -->
         <div class="relative h-[300px] md:h-[500px] w-full overflow-hidden" data-aos="fade-left" data-aos-duration="1000">
-            <img loading="lazy" src="/images/work6.webp" alt="Our Team" class="w-full h-full object-cover rounded-lg shadow-xl">
+            <img width="1200" height="1800" loading="lazy" src="/images/work6.webp" alt="Our Team" class="w-full h-full object-cover rounded-lg shadow-xl">
         </div>
     </div>
 </section>
@@ -237,7 +240,7 @@ preload_image: /images/chip.webp
             </div>
             <div class="bg-blue-50 rounded-2xl p-6 sm:p-8 text-center">
                 <div class="flex justify-center mb-4">
-                    <img loading="lazy" src="/images/vision.webp" alt="Team Collaboration" class="w-24 h-24 sm:w-32 sm:h-32 object-cover">
+                    <img width="612" height="407" loading="lazy" src="/images/vision.webp" alt="Team Collaboration" class="w-24 h-24 sm:w-32 sm:h-32 object-cover">
                 </div>
                 <h3 class="text-lg sm:text-xl font-semibold text-gray-800 mb-2">Unleash Your Vision</h3>
                 <p class="text-sm sm:text-base text-gray-600 mb-4">Schedule a free consultation today</p>

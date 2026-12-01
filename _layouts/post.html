@@ -2,7 +2,7 @@
 layout: default
 ---
 {%- assign post_url = page.url | prepend: site.url -%}
-<section class="py-12 md:py-24 bg-white">
+<section class="pt-[112px] lg:pt-[152px] pb-12 md:pb-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Breadcrumbs -->
         <nav aria-label="Breadcrumb" class="mb-6 text-sm text-gray-600">
@@ -21,13 +21,15 @@ layout: default
                 <div class="mb-8">
                     <img src="{{ page.image }}" alt="{{ page.title | escape }}" class="rounded-2xl w-full h-64 md:h-80 object-cover shadow-lg">
                 </div>
-                <div class="flex flex-wrap items-center gap-3 text-sm text-gray-500 mb-6">
-                    <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-medium mr-2">{{ page.category }}</span>
-                    <time class="text-gray-500" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-                    <span class="mx-2">•</span>
-                    <span class="text-gray-500">{{ page.author | default: "UNITYLAN" }}</span>
-                    <span class="mx-2">•</span>
-                    <span class="text-gray-500">{{ page.read_time }} min read</span>
+                <!-- Each item stays on one line; items wrap as whole units on small screens -->
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-500 mb-6">
+                    <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-medium">{{ page.category }}</span>
+                    <span class="whitespace-nowrap">
+                        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+                        {%- if page.last_modified_at %} (updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %-d, %Y" }}</time>){% endif %}
+                    </span>
+                    <span class="whitespace-nowrap"><i class="fas fa-user mr-1" aria-hidden="true"></i>{{ page.author | default: "UNITYLAN" }}</span>
+                    <span class="whitespace-nowrap"><i class="fas fa-clock mr-1" aria-hidden="true"></i>{{ page.read_time }} min read</span>
                 </div>
                 <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">{{ page.title }}</h1>
                 <div id="blog-content" class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
@@ -107,6 +109,7 @@ layout: default
   "description": {{ page.description | jsonify }},
   "image": "{{ site.url }}{{ page.image }}",
   "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
   "author": { "@type": "Organization", "name": "UnityLan", "url": "{{ site.url }}" },
   "publisher": { "@type": "Organization", "name": "UnityLan", "logo": { "@type": "ImageObject", "url": "{{ site.url }}/images/logo.png" } },
   "mainEntityOfPage": "{{ post_url }}"
@@ -117,8 +120,8 @@ layout: default
   // Consistent article styling (posts are written as plain HTML) and the table of contents.
   (function (root) {
     if (!root) return;
-    root.querySelectorAll('h2').forEach(h => h.classList.add('mt-8','mb-3','text-2xl','font-semibold','text-gray-900','scroll-mt-24'));
-    root.querySelectorAll('h3').forEach(h => h.classList.add('mt-6','mb-2','text-xl','font-semibold','text-gray-900','scroll-mt-24'));
+    root.querySelectorAll('h2').forEach(h => h.classList.add('mt-8','mb-3','text-2xl','font-semibold','text-gray-900','scroll-mt-36'));
+    root.querySelectorAll('h3').forEach(h => h.classList.add('mt-6','mb-2','text-xl','font-semibold','text-gray-900','scroll-mt-36'));
     root.querySelectorAll('p').forEach(p => p.classList.add('mb-4','leading-relaxed','text-gray-700'));
     root.querySelectorAll('ul').forEach(ul => ul.classList.add('my-4','pl-5','space-y-2','list-disc'));
     root.querySelectorAll('ol').forEach(ol => ol.classList.add('my-4','pl-5','space-y-2','list-decimal'));

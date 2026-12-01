@@ -66,47 +66,51 @@ body_class: bg-gray-50
             Dive into our curated content across key digital business areas
         </p>
 
-        <!-- Category Cards -->
+        <!-- Category Cards: filter the article grid below by each post's `topic` -->
         <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <!-- Web Development -->
-            <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 cursor-pointer">
+            {%- assign topic_posts = site.posts | where: "topic", "web-development" %}
+            <button type="button" data-topic-filter="web-development" data-topic-name="Web Development" aria-controls="articles-grid" class="text-left bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                    <i class="fas fa-code text-blue-600 text-xl"></i>
+                    <i class="fas fa-code text-blue-600 text-xl" aria-hidden="true"></i>
                 </div>
                 <h3 class="text-lg font-semibold text-gray-800 mb-2">Web Development</h3>
                 <p class="text-gray-600 text-sm">Latest trends, frameworks, and best practices in modern web development</p>
-                <div class="mt-4 text-blue-600 text-sm font-medium">2 Articles</div>
-            </div>
+                <div class="mt-4 text-blue-600 text-sm font-medium">{{ topic_posts.size }} {% if topic_posts.size == 1 %}Article{% else %}Articles{% endif %}</div>
+            </button>
 
             <!-- Digital Marketing -->
-            <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 cursor-pointer">
+            {%- assign topic_posts = site.posts | where: "topic", "digital-marketing" %}
+            <button type="button" data-topic-filter="digital-marketing" data-topic-name="Digital Marketing" aria-controls="articles-grid" class="text-left bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-green-500">
                 <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                    <i class="fas fa-chart-line text-green-600 text-xl"></i>
+                    <i class="fas fa-chart-line text-green-600 text-xl" aria-hidden="true"></i>
                 </div>
                 <h3 class="text-lg font-semibold text-gray-800 mb-2">Digital Marketing</h3>
                 <p class="text-gray-600 text-sm">SEO strategies, social media tips, and conversion optimization techniques</p>
-                <div class="mt-4 text-green-600 text-sm font-medium">2 Articles</div>
-            </div>
+                <div class="mt-4 text-green-600 text-sm font-medium">{{ topic_posts.size }} {% if topic_posts.size == 1 %}Article{% else %}Articles{% endif %}</div>
+            </button>
 
             <!-- E-commerce -->
-            <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 cursor-pointer">
+            {%- assign topic_posts = site.posts | where: "topic", "ecommerce" %}
+            <button type="button" data-topic-filter="ecommerce" data-topic-name="E-commerce" aria-controls="articles-grid" class="text-left bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-500">
                 <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                    <i class="fas fa-shopping-cart text-purple-600 text-xl"></i>
+                    <i class="fas fa-shopping-cart text-purple-600 text-xl" aria-hidden="true"></i>
                 </div>
                 <h3 class="text-lg font-semibold text-gray-800 mb-2">E-commerce</h3>
                 <p class="text-gray-600 text-sm">Online store optimization, payment solutions, and customer experience</p>
-                <div class="mt-4 text-purple-600 text-sm font-medium">1 Articles</div>
-            </div>
+                <div class="mt-4 text-purple-600 text-sm font-medium">{{ topic_posts.size }} {% if topic_posts.size == 1 %}Article{% else %}Articles{% endif %}</div>
+            </button>
 
             <!-- Business Tips -->
-            <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 cursor-pointer">
+            {%- assign topic_posts = site.posts | where: "topic", "business" %}
+            <button type="button" data-topic-filter="business" data-topic-name="Business Tips" aria-controls="articles-grid" class="text-left bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-orange-500">
                 <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
-                    <i class="fas fa-lightbulb text-orange-600 text-xl"></i>
+                    <i class="fas fa-lightbulb text-orange-600 text-xl" aria-hidden="true"></i>
                 </div>
                 <h3 class="text-lg font-semibold text-gray-800 mb-2">Business Tips</h3>
                 <p class="text-gray-600 text-sm">Growth strategies, productivity hacks, and industry insights</p>
-                <div class="mt-4 text-orange-600 text-sm font-medium">2 Articles</div>
-            </div>
+                <div class="mt-4 text-orange-600 text-sm font-medium">{{ topic_posts.size }} {% if topic_posts.size == 1 %}Article{% else %}Articles{% endif %}</div>
+            </button>
         </div>
     </div>
 </section>
@@ -170,11 +174,16 @@ body_class: bg-gray-50
             Stay updated with our newest content
         </p>
 
-        <!-- Articles Grid (generated from _posts/) -->
-        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Shown while a topic filter is active -->
+        <div id="topic-filter-status" class="hidden mt-8 text-center text-sm text-gray-600" aria-live="polite">
+            Showing <span id="topic-filter-name" class="font-semibold text-gray-800"></span> articles ·
+            <button type="button" id="topic-filter-clear" class="text-blue-600 hover:text-blue-800 underline">Show all</button>
+        </div>
+
+        <!-- Articles Grid (generated from _posts/; the featured post only appears here when filtering) -->
+        <div id="articles-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {%- for post in site.posts %}
-            {%- if post.url == featured.url %}{% continue %}{% endif %}
-            <article class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+            <article data-topic="{{ post.topic }}"{% if post.url == featured.url %} data-featured hidden{% endif %} class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
                 <div class="relative">
                     <img src="{{ post.image }}" alt="{{ post.title | escape }}" class="w-full h-48 object-cover" loading="lazy">
                     <div class="absolute top-4 left-4">
@@ -203,6 +212,36 @@ body_class: bg-gray-50
 
     </div>
 </section>
+
+<script>
+  // Topic cards filter the article grid.
+  (function () {
+    const grid = document.getElementById('articles-grid');
+    const status = document.getElementById('topic-filter-status');
+    const statusName = document.getElementById('topic-filter-name');
+    const articles = grid.querySelectorAll('article');
+
+    function applyFilter(topic, name) {
+      articles.forEach(article => {
+        article.hidden = topic ? article.dataset.topic !== topic : article.hasAttribute('data-featured');
+      });
+      document.querySelectorAll('[data-topic-filter]').forEach(card => {
+        card.setAttribute('aria-pressed', String(card.dataset.topicFilter === topic));
+      });
+      status.classList.toggle('hidden', !topic);
+      statusName.textContent = name || '';
+    }
+
+    document.querySelectorAll('[data-topic-filter]').forEach(card => {
+      card.setAttribute('aria-pressed', 'false');
+      card.addEventListener('click', () => {
+        applyFilter(card.dataset.topicFilter, card.dataset.topicName);
+        status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+    document.getElementById('topic-filter-clear').addEventListener('click', () => applyFilter(null));
+  })();
+</script>
 
 <script>
   fbq('track', 'ViewContent');

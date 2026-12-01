@@ -12,7 +12,8 @@ body_class: bg-gray-50
     (function () {
         var renamed = {
             '/consulting': '/consulting',
-            '/discount': '/free-website',
+            '/discount': '/', // free-website offer has ended
+            '/free-website': '/',
             '/blog': '/blog/'
         };
         var path = window.location.pathname.replace(/\.html$/i, '').replace(/\/+$/, '');
