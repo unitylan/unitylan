@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html %}
+</head>
+<body class="{{ page.body_class | default: 'bg-gray-100' }}">
+
+{% unless page.header == false %}{% include header.html %}{% endunless %}
+
+{{ content }}
+
+{% include footer.html %}
+
+<script src="/script.js"></script>
+</body>
+</html>

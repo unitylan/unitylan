@@ -1,0 +1,17 @@
+# Jekyll config for GitHub Pages: shared layout/includes and clean URLs.
+url: "https://unitylan.co.za"
+site_name: "UnityLan"
+default_image: /images/chip82.webp
+
+plugins:
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+
+exclude:
+  - .enola
+  - "*.md"
+  - Gemfile
+  - Gemfile.lock

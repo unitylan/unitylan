@@ -1,63 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Read the latest news and insights from UnityLan. Stay updated with web development trends, digital marketing strategies, and business technology tips.">
-    <title>News - Web Development & Digital Marketing Insights | UnityLan</title>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-    <!-- animation -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <!-- Font Awesome for Icons -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon_io/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon_io/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon_io/favicon-16x16.png">
-    <link rel="manifest" href="images/favicon_io/site.webmanifest">    
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preload" as="image" href="images/chip11.webp" />
-
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LPZMT5KH47"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-LPZMT5KH47');
-</script>
-
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1136462284993288');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1136462284993288&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
- 
-</head>
-<body class="bg-gray-50">
-
+---
+layout: default
+title: "News - Web Development & Digital Marketing Insights | UnityLan"
+description: "Read the latest news and insights from UnityLan. Stay updated with web development trends, digital marketing strategies, and business technology tips."
+permalink: /news
+preload_image: /images/chip11.webp
+body_class: bg-gray-50
+header: false
+# Articles are switched by ?id=, so one canonical would merge them all.
+canonical: false
+---
 <!-- Main Content Section -->
 <section class="py-12 md:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Breadcrumbs -->
         <nav aria-label="Breadcrumb" class="mb-6 text-sm text-gray-600">
             <ol class="flex items-center gap-2">
-                <li><a href="index.html" class="hover:text-gray-900">Home</a></li>
+                <li><a href="/" class="hover:text-gray-900">Home</a></li>
                 <li>/</li>
-                <li><a href="blog.html" class="hover:text-gray-900">News</a></li>
+                <li><a href="/blog" class="hover:text-gray-900">News</a></li>
                 <li>/</li>
                 <li id="breadcrumb-current" class="text-gray-800 line-clamp-1">Article</li>
             </ol>
@@ -498,7 +458,7 @@ src="https://www.facebook.com/tr?id=1136462284993288&ev=PageView&noscript=1"
       })(container);
 
       if (Array.isArray(blog.tags) && blog.tags.length) {
-        tagsEl.innerHTML = blog.tags.map(tag => `<a href="blog.html#tag-${tag.toLowerCase().replace(/\s+/g,'-')}" class="inline-block bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm">#${tag}</a>`).join(' ');
+        tagsEl.innerHTML = blog.tags.map(tag => `<a href="/blog#tag-${tag.toLowerCase().replace(/\s+/g,'-')}" class="inline-block bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm">#${tag}</a>`).join(' ');
       }
 
       const headings = Array.from(container.querySelectorAll('h2, h3'));
@@ -533,7 +493,7 @@ src="https://www.facebook.com/tr?id=1136462284993288&ev=PageView&noscript=1"
       }
 
       relatedGrid.innerHTML = related.map(([rid, r]) => `
-        <a href="news.html?id=${rid}" class="block bg-white rounded-xl shadow hover:shadow-md transition overflow-hidden">
+        <a href="/news?id=${rid}" class="block bg-white rounded-xl shadow hover:shadow-md transition overflow-hidden">
           <img src="${r.image}" alt="${r.title}" class="w-full h-36 object-cover">
           <div class="p-4">
             <div class="text-xs text-gray-500 mb-1">${r.date}</div>
@@ -547,10 +507,10 @@ src="https://www.facebook.com/tr?id=1136462284993288&ev=PageView&noscript=1"
       const nextId = idx < allIds.length-1 ? allIds[idx+1] : null;
       prevNextEl.innerHTML = `
         <div>
-          ${prevId ? `<a href=\"news.html?id=${prevId}\" class=\"group inline-flex items-center text-blue-600 hover:text-blue-800\"><svg class=\"w-4 h-4 mr-2\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 19l-7-7 7-7\"></path></svg>Previous</a>` : ''}
+          ${prevId ? `<a href=\"/news?id=${prevId}\" class=\"group inline-flex items-center text-blue-600 hover:text-blue-800\"><svg class=\"w-4 h-4 mr-2\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 19l-7-7 7-7\"></path></svg>Previous</a>` : ''}
         </div>
         <div class="text-right">
-          ${nextId ? `<a href=\"news.html?id=${nextId}\" class=\"group inline-flex items-center text-blue-600 hover:text-blue-800\">Next<svg class=\"w-4 h-4 ml-2\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 5l7 7-7 7\"></path></svg></a>` : ''}
+          ${nextId ? `<a href=\"/news?id=${nextId}\" class=\"group inline-flex items-center text-blue-600 hover:text-blue-800\">Next<svg class=\"w-4 h-4 ml-2\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 5l7 7-7 7\"></path></svg></a>` : ''}
         </div>`;
 
       /*authorCard.innerHTML = `
@@ -568,7 +528,7 @@ src="https://www.facebook.com/tr?id=1136462284993288&ev=PageView&noscript=1"
         <div class="text-center py-16">
           <h1 class="text-3xl font-bold text-gray-800 mb-4">Article Not Found</h1>
           <p class="text-gray-600 mb-8">The article you're looking for doesn't exist or has been removed.</p>
-          <a href="blog.html" class="inline-flex items-center bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition-colors">
+          <a href="/blog" class="inline-flex items-center bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition-colors">
             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
             </svg>
@@ -581,83 +541,7 @@ src="https://www.facebook.com/tr?id=1136462284993288&ev=PageView&noscript=1"
 
 
 <!-- Footer -->
-<footer class="bg-white text-gray-800 p-10 mt-0">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left">
-  
-  <!-- Company Info & Social (mobile horizontal only) -->
-  <div class="flex flex-col md:items-start">
-    <!-- Mobile-only horizontal layout -->
-    <div class="flex items-center justify-between w-full md:hidden">
-        <!-- Logo -->
-        <img src="images/logo2.webp" alt="UnityLan Logo" class="w-[150px] max-h-full object-contain">
-  
-        <!-- Social Media (mobile only) -->
-        <div class="flex space-x-4 text-gray-600 text-xl">
-            <a href="https://www.instagram.com/unitylan/" class="hover:text-gray-900 transition"><i class="fab fa-instagram text-2xl"></i></a>
-            <a href="https://www.facebook.com/unitylan" class="hover:text-gray-900 transition"><i class="fab fa-facebook text-2xl"></i></a>
-        </div>
-    </div>
-  
-    <!-- Logo for desktop -->
-    <div class="hidden md:block">
-        <img src="images/logo2.webp" alt="UnityLan Logo" class="w-[200px] max-h-full object-contain">
-        <p class="text-sm text-gray-600 mt-2">UnityLan provides innovative web development, digital marketing, and IT consulting services to help businesses thrive in the digital world.</p>
-    </div>
-  
-    <!-- Divider (mobile only) -->
-    <hr class="border-t border-gray-300 w-full mt-4 md:hidden">
-  </div>
-  
-        <!-- Quick Links -->
-        <div>
-            <h3 class="text-lg font-semibold">Company</h3>
-            <ul class="text-sm text-gray-600 space-y-2 mt-3">
-                <li><a href="index.html" class="hover:text-gray-900">Home</a></li>
-                <li><a href="about.html" class="hover:text-gray-900">About Us</a></li>
-                <li><a href="portfolio.html" class="hover:text-gray-900">Portfolio</a></li>
-                <li><a href="blog.html" class="hover:text-gray-900">News</a></li>
-                <li><a href="contact.html" class="hover:text-gray-900">Contact</a></li>
-            </ul>
-        </div>
-  
-        <!-- Services -->
-        <div>
-            <h3 class="text-lg font-semibold">Services</h3>
-            <ul class="text-sm text-gray-600 space-y-2 mt-3">
-                <li><a href="services.html" class="hover:text-gray-900">Web Development</a></li>
-                <li><a href="marketing.html" class="hover:text-gray-900">Digital Marketing</a></li>
-                <li><a href="ecommerce.html" class="hover:text-gray-900">E-commerce</a></li>
-                <li><a href="Consulting.html" class="hover:text-gray-900">IT Consulting</a></li>
-            </ul>
-        </div>
-  
-        <!-- Contact Info -->
-        <div>
-            <h3 class="text-lg font-semibold">Contact Us</h3>
-            <a href="mailto:info@unitylan.co.za" onclick="fbq('track', 'Contact');" class="mt-4 inline-block bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-600 transition">
-                Email Us
-            </a>
-  
-            <!-- Social Media Links (Desktop Only) -->
-            <div class="mt-4 hidden md:block">
-                <h3 class="text-lg font-semibold">Follow Us</h3>
-                <div class="flex justify-center md:justify-start space-x-4 mt-2">
-                    <a href="https://www.instagram.com/unitylan/" class="hover:text-gray-900 transition"><i class="fab fa-instagram text-3xl"></i></a>
-                    <a href="https://www.facebook.com/unitylan" class="hover:text-gray-900 transition"><i class="fab fa-facebook text-3xl"></i></a>
-                </div>
-            </div>
-        </div>
-    </div>
-  
-    <!-- Copyright -->
-    <div class="text-center text-sm text-gray-600 border-t border-gray-300 mt-6 pt-4">
-        &copy; 2025 UnityLan. All rights reserved.
-    </div>
-</footer>
 
-<script src="script.js"></script>
 <script>
   fbq('track', 'ViewContent');
 </script>
-</body>
-</html>
